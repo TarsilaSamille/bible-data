@@ -591,19 +591,20 @@
     "es": "no"
   },
   "es": {
-    "root": "es",
+    "root": "ser",
     "en": "is",
     "translit": "es",
     "pt": "é",
     "id": "adalah",
     "color": "#ff6b6b",
-    "pos": "AUX",
+    "pos": "AUX/VERB",
     "verses": [
       "1:4",
       "2:3",
       "2:8",
       "2:14"
-    ]
+    ],
+    "es": "es"
   },
   "momento": {
     "root": "momento",
@@ -874,11 +875,11 @@
   "mucho": {
     "root": "mucho",
     "translit": "mucho",
-    "en": "much; very; greatly",
+    "en": "much; very; many",
     "pt": "muito",
     "es": "mucho",
     "id": "banyak; sangat",
-    "pos": "ADV/DET",
+    "pos": "ADV/DET/PRON",
     "verses": [
       "1:6",
       "1:9"
@@ -903,11 +904,11 @@
   },
   "poco": {
     "root": "poco",
-    "en": "little; slightly",
+    "en": "little; few",
     "translit": "poco",
     "pt": "pouco",
     "id": "sedikit",
-    "pos": "ADV/PRON",
+    "pos": "ADV/DET/PRON",
     "pos_counts": {
       "ADV": 2,
       "PRON": 1
@@ -1725,16 +1726,16 @@
   },
   "había": {
     "root": "haber",
-    "en": "had",
+    "en": "had; there was",
     "translit": "había",
-    "pt": "havia",
-    "id": "telah",
-    "pos": "AUX",
+    "pt": "havia; tinha",
+    "id": "telah; ada",
+    "pos": "AUX/VERB",
     "verses": [
       "1:12",
       "2:16"
     ],
-    "es": "había"
+    "es": "había; existía"
   },
   "enviado": {
     "root": "enviar",
@@ -1816,9 +1817,9 @@
     "root": "estar",
     "en": "I am",
     "translit": "estoy",
-    "id": "aku",
+    "id": "aku berada",
     "pt": "estou",
-    "pos": "AUX",
+    "pos": "AUX/VERB",
     "verses": [
       "1:13",
       "2:4"
@@ -1977,11 +1978,11 @@
   "haya": {
     "root": "haber",
     "translit": "haya",
-    "en": "may there be; may have",
+    "en": "may have; may there be",
     "pt": "haja; tenha",
-    "es": "haya",
+    "es": "haya; exista",
     "id": "ada; kiranya ada",
-    "pos": "AUX",
+    "pos": "AUX/VERB",
     "verses": [
       "2:3"
     ]
@@ -2112,7 +2113,7 @@
     "id": "engkau adalah",
     "color": "#ff6b6b",
     "es": "eres",
-    "pos": "AUX"
+    "pos": "AUX/VERB"
   },
   "espíritu": {
     "root": "espíritu",
@@ -2395,17 +2396,18 @@
     "es": "segunda"
   },
   "será": {
-    "root": "será",
+    "root": "ser",
     "en": "will be",
     "translit": "será",
     "pt": "será",
-    "id": "akan",
-    "pos": "AUX",
+    "id": "akan menjadi",
+    "pos": "AUX/VERB",
     "verses": [
       "2:9",
       "2:12",
       "2:13"
-    ]
+    ],
+    "es": "será"
   },
   "mayor": {
     "root": "mayor",
@@ -4061,11 +4063,11 @@
   "ha": {
     "root": "haber",
     "translit": "ha",
-    "en": "has",
+    "en": "has; there is",
     "pt": "tem; há",
-    "es": "ha",
-    "id": "telah",
-    "pos": "AUX",
+    "es": "ha; tiene",
+    "id": "telah; ada",
+    "pos": "AUX/VERB",
     "verses": [
       "1:2",
       "1:5",
@@ -4245,9 +4247,9 @@
     "translit": "tanto",
     "en": "so much; as much",
     "pt": "tanto",
-    "id": "begitu banyak; sebanyak",
+    "id": "sebanyak; begitu",
     "es": "tanto",
-    "pos": "ADV/DET"
+    "pos": "ADV/DET/PRON"
   },
   "ante": {
     "root": "ante",
@@ -4288,7 +4290,7 @@
     "pt": "sou",
     "id": "aku adalah",
     "es": "soy",
-    "pos": "AUX"
+    "pos": "AUX/VERB"
   },
   "caiga": {
     "root": "caer",
@@ -7594,15 +7596,16 @@
     "id": "ketiga"
   },
   "sea": {
-    "root": "sea",
+    "root": "ser",
     "translit": "sea",
-    "en": "be",
+    "en": "be; may be",
     "pt": "seja",
-    "id": "adalah",
-    "pos": "AUX",
+    "id": "jadilah; biarlah",
+    "pos": "AUX/VERB",
     "verses": [
       "1:2"
-    ]
+    ],
+    "es": "sea"
   },
   "roben": {
     "root": "roben",
@@ -8217,12 +8220,12 @@
     "id": "berbicara"
   },
   "hacedor": {
-    "root": "hacedor",
+    "root": "hacer",
     "translit": "hacedor",
-    "en": "maker; doer",
+    "en": "maker; creator; doer",
     "pt": "fazedor; criador; praticante",
-    "es": "hacedor; creador",
-    "id": "pencipta; pelaku",
+    "es": "hacedor; creador; practicante",
+    "id": "pembuat; pencipta; pelaku",
     "pos": "NOUN"
   },
   "hermoso": {
@@ -16807,7 +16810,9 @@
     "translit": "serán",
     "en": "will be",
     "pt": "serão",
-    "id": "akan"
+    "id": "akan menjadi",
+    "es": "serán",
+    "pos": "AUX/VERB"
   },
   "tienen": {
     "root": "tienen",
@@ -20079,11 +20084,11 @@
   "seré": {
     "root": "ser",
     "translit": "seré",
-    "en": "I shall be",
+    "en": "I will be",
     "pt": "serei",
     "es": "seré",
     "id": "aku akan menjadi",
-    "pos": "AUX",
+    "pos": "AUX/VERB",
     "verses": [
       "1:8"
     ]

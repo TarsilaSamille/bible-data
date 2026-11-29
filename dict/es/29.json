@@ -9,13 +9,13 @@
     "pos": "DET/PRON"
   },
   "es": {
-    "root": "es",
+    "root": "ser",
     "en": "is",
     "translit": "es",
     "pt": "é",
     "id": "adalah",
     "color": "#ff6b6b",
-    "pos": "AUX",
+    "pos": "AUX/VERB",
     "pos_counts": {
       "AUX": 7,
       "NOUN": 1
@@ -26,7 +26,8 @@
       "2:11",
       "2:13",
       "2:14"
-    ]
+    ],
+    "es": "es"
   },
   "la": {
     "root": "el; la",
@@ -862,11 +863,11 @@
   "ha": {
     "root": "haber",
     "translit": "ha",
-    "en": "has",
+    "en": "has; there is",
     "pt": "tem; há",
-    "es": "ha",
-    "id": "telah",
-    "pos": "AUX",
+    "es": "ha; tiene",
+    "id": "telah; ada",
+    "pos": "AUX/VERB",
     "verses": [
       "1:2",
       "2:23",
@@ -1377,7 +1378,8 @@
     "en": "been",
     "pt": "sido",
     "es": "sido",
-    "id": "telah menjadi"
+    "id": "telah menjadi",
+    "pos": "AUX/VERB"
   },
   "arrasados": {
     "root": "arrasados",
@@ -2705,11 +2707,11 @@
   "hubo": {
     "root": "haber",
     "translit": "hubo",
-    "en": "was",
-    "pt": "houve",
-    "es": "hubo",
-    "id": "ada",
-    "pos": "AUX",
+    "en": "there was; had",
+    "pt": "houve; teve",
+    "es": "hubo; existió",
+    "id": "terjadi; ada",
+    "pos": "AUX/VERB",
     "verses": [
       "2:2"
     ]
@@ -2738,11 +2740,11 @@
   "habrá": {
     "root": "haber",
     "translit": "habrá",
-    "en": "there will be",
+    "en": "there will be; will have",
     "pt": "haverá; existirá",
-    "es": "habrá",
+    "es": "habrá; existirá",
     "id": "akan ada",
-    "pos": "AUX",
+    "pos": "AUX/VERB",
     "verses": [
       "2:2",
       "2:3",
@@ -4847,19 +4849,20 @@
     ]
   },
   "será": {
-    "root": "será",
+    "root": "ser",
     "en": "will be",
     "translit": "será",
     "pt": "será",
-    "id": "akan",
-    "pos": "AUX",
+    "id": "akan menjadi",
+    "pos": "AUX/VERB",
     "verses": [
       "2:3",
       "2:20",
       "2:26",
       "2:27",
       "2:32"
-    ]
+    ],
+    "es": "será"
   },
   "avergonzado": {
     "root": "avergonzar",
@@ -4890,9 +4893,9 @@
     "root": "estar",
     "en": "I am",
     "translit": "estoy",
-    "id": "aku",
+    "id": "aku berada",
     "pt": "estou",
-    "pos": "AUX",
+    "pos": "AUX/VERB",
     "verses": [
       "2:27"
     ],
@@ -4931,7 +4934,7 @@
     "translit": "soy",
     "pt": "sou",
     "id": "aku adalah",
-    "pos": "AUX",
+    "pos": "AUX/VERB",
     "pos_counts": {
       "AUX": 2,
       "PROPN": 1
@@ -4945,15 +4948,15 @@
   },
   "hay": {
     "root": "haber",
-    "en": "there is",
+    "en": "there is; there are",
     "translit": "hay",
-    "pt": "há",
+    "pt": "há; existe",
     "id": "ada",
-    "pos": "AUX",
+    "pos": "VERB/AUX",
     "verses": [
       "2:27"
     ],
-    "es": "hay"
+    "es": "hay; existe"
   },
   "otro": {
     "root": "otro",
@@ -6687,7 +6690,9 @@
     "en": "will be",
     "translit": "serán",
     "pt": "serão",
-    "id": "akan"
+    "id": "akan menjadi",
+    "es": "serán",
+    "pos": "AUX/VERB"
   },
   "habitadas": {
     "root": "habitar",
@@ -7250,9 +7255,9 @@
     "translit": "tanto",
     "en": "so much; as much",
     "pt": "tanto",
-    "id": "begitu banyak; sebanyak",
+    "id": "sebanyak; begitu",
     "es": "tanto",
-    "pos": "ADV/DET"
+    "pos": "ADV/DET/PRON"
   },
   "eres": {
     "root": "ser",
@@ -7262,7 +7267,7 @@
     "id": "engkau adalah",
     "color": "#ff6b6b",
     "es": "eres",
-    "pos": "AUX"
+    "pos": "AUX/VERB"
   },
   "estaba": {
     "root": "estar",
@@ -9760,11 +9765,11 @@
   "poco": {
     "root": "poco",
     "translit": "poco",
-    "en": "little; slightly",
+    "en": "little; few",
     "pt": "pouco",
     "id": "sedikit",
     "es": "poco",
-    "pos": "ADV/PRON"
+    "pos": "ADV/DET/PRON"
   },
   "seguro": {
     "root": "seguro",
@@ -10509,11 +10514,13 @@
     "id": "ketiga"
   },
   "sea": {
-    "root": "sea",
+    "root": "ser",
     "translit": "sea",
-    "en": "be",
+    "en": "be; may be",
     "pt": "seja",
-    "id": "adalah"
+    "id": "jadilah; biarlah",
+    "es": "sea",
+    "pos": "AUX/VERB"
   },
   "roben": {
     "root": "roben",
@@ -11128,12 +11135,12 @@
     "id": "berbicara"
   },
   "hacedor": {
-    "root": "hacedor",
+    "root": "hacer",
     "translit": "hacedor",
-    "en": "maker; doer",
+    "en": "maker; creator; doer",
     "pt": "fazedor; criador; praticante",
-    "es": "hacedor; creador",
-    "id": "pencipta; pelaku",
+    "es": "hacedor; creador; practicante",
+    "id": "pembuat; pencipta; pelaku",
     "pos": "NOUN"
   },
   "hermoso": {
@@ -24418,15 +24425,15 @@
     "root": "haber",
     "def": "",
     "translit": "había",
-    "pos": "AUX",
+    "pos": "AUX/VERB",
     "verses": [
       "1:4",
       "3:21"
     ],
-    "en": "had",
-    "pt": "havia",
-    "es": "había",
-    "id": "telah"
+    "en": "had; there was",
+    "pt": "havia; tinha",
+    "es": "había; existía",
+    "id": "telah; ada"
   },
   "joven": {
     "root": "joven",

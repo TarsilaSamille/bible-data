@@ -678,11 +678,11 @@
   "ha": {
     "root": "haber",
     "translit": "ha",
-    "en": "has",
+    "en": "has; there is",
     "pt": "tem; há",
-    "es": "ha",
-    "id": "telah",
-    "pos": "AUX",
+    "es": "ha; tiene",
+    "id": "telah; ada",
+    "pos": "AUX/VERB",
     "verses": [
       "1:8",
       "3:4",
@@ -858,20 +858,21 @@
     "es": "poder"
   },
   "es": {
-    "root": "es",
+    "root": "ser",
     "en": "is",
     "translit": "es",
     "pt": "é",
     "id": "adalah",
     "color": "#ff6b6b",
-    "pos": "AUX",
+    "pos": "AUX/VERB",
     "verses": [
       "2:5",
       "2:8",
       "2:12",
       "2:13",
       "2:19"
-    ]
+    ],
+    "es": "es"
   },
   "decir": {
     "root": "decir",
@@ -1093,11 +1094,11 @@
   "mucho": {
     "root": "mucho",
     "translit": "mucho",
-    "en": "much; very; greatly",
+    "en": "much; very; many",
     "pt": "muito",
     "es": "mucho",
     "id": "banyak; sangat",
-    "pos": "ADV/DET",
+    "pos": "ADV/DET/PRON",
     "verses": [
       "2:17"
     ]
@@ -2422,8 +2423,8 @@
     "en": "so much; as much",
     "translit": "tanto",
     "pt": "tanto",
-    "id": "begitu banyak; sebanyak",
-    "pos": "ADV/DET",
+    "id": "sebanyak; begitu",
+    "pos": "ADV/DET/PRON",
     "pos_counts": {
       "NOUN": 2,
       "ADV": 1
@@ -3104,8 +3105,8 @@
     "en": "be; may be",
     "pt": "sejam",
     "es": "sean",
-    "id": "kiranya menjadi",
-    "pos": "AUX",
+    "id": "jadilah; biarlah mereka",
+    "pos": "AUX/VERB",
     "verses": [
       "1:1",
       "3:13"
@@ -3837,7 +3838,7 @@
     "pt": "sido",
     "es": "sido",
     "id": "telah menjadi",
-    "pos": "AUX",
+    "pos": "AUX/VERB",
     "verses": [
       "1:7",
       "1:8",
@@ -4140,12 +4141,12 @@
     "pt": "fornecer"
   },
   "falta": {
-    "root": "falta; faltar",
+    "root": "faltar",
     "translit": "falta",
-    "en": "lacks; lack (noun)",
-    "pt": "faltar (3ª sg); falta (substantivo)",
-    "es": "falta",
-    "id": "kekurangan; kesalahan; kurang",
+    "en": "lack; lacks; fault",
+    "pt": "falta; carece; ausência",
+    "es": "falta; carece; ausencia",
+    "id": "kekurangan; kurang; kesalahan",
     "pos": "NOUN/VERB"
   },
   "preparen": {
@@ -4274,18 +4275,19 @@
     ]
   },
   "sea": {
-    "root": "sea",
-    "en": "be",
+    "root": "ser",
+    "en": "be; may be",
     "translit": "sea",
     "pt": "seja",
-    "id": "adalah",
-    "pos": "AUX",
+    "id": "jadilah; biarlah",
+    "pos": "AUX/VERB",
     "verses": [
       "3:5",
       "5:10",
       "5:23",
       "5:28"
-    ]
+    ],
+    "es": "sea"
   },
   "intachable": {
     "root": "intachable",
@@ -5131,10 +5133,11 @@
   "hayan": {
     "root": "haber",
     "translit": "hayan",
-    "en": "have",
+    "en": "may have",
     "pt": "hajam; tenham",
-    "es": "hayan",
-    "id": "telah"
+    "es": "hayan; tengan",
+    "id": "telah; kiranya ada",
+    "pos": "AUX/VERB"
   },
   "descenderá": {
     "root": "descender",
@@ -5519,11 +5522,11 @@
   "somos": {
     "root": "ser",
     "translit": "somos",
-    "en": "are",
+    "en": "we are",
     "pt": "somos",
     "es": "somos",
-    "id": "adalah; kami adalah",
-    "pos": "AUX",
+    "id": "kami adalah",
+    "pos": "AUX/VERB",
     "verses": [
       "5:5",
       "5:8"
@@ -6624,7 +6627,7 @@
     "id": "engkau adalah",
     "color": "#ff6b6b",
     "es": "eres",
-    "pos": "AUX"
+    "pos": "AUX/VERB"
   },
   "contra": {
     "root": "contra",
@@ -6658,7 +6661,7 @@
     "pt": "sou",
     "id": "aku adalah",
     "es": "soy",
-    "pos": "AUX"
+    "pos": "AUX/VERB"
   },
   "caiga": {
     "root": "caer",
@@ -9100,10 +9103,10 @@
   "poco": {
     "root": "poco",
     "translit": "poco",
-    "en": "little; slightly",
+    "en": "little; few",
     "pt": "pouco",
     "id": "sedikit",
-    "pos": "ADV/PRON",
+    "pos": "ADV/DET/PRON",
     "verses": [
       "2:17",
       "5:14"
@@ -10445,12 +10448,12 @@
     "id": "berbicara"
   },
   "hacedor": {
-    "root": "hacedor",
+    "root": "hacer",
     "translit": "hacedor",
-    "en": "maker; doer",
+    "en": "maker; creator; doer",
     "pt": "fazedor; criador; praticante",
-    "es": "hacedor; creador",
-    "id": "pencipta; pelaku",
+    "es": "hacedor; creador; practicante",
+    "id": "pembuat; pencipta; pelaku",
     "pos": "NOUN"
   },
   "hermoso": {
@@ -19071,7 +19074,9 @@
     "translit": "serán",
     "en": "will be",
     "pt": "serão",
-    "id": "akan"
+    "id": "akan menjadi",
+    "es": "serán",
+    "pos": "AUX/VERB"
   },
   "perseguir": {
     "root": "perseguir",
@@ -19139,11 +19144,13 @@
     "id": "melanggar"
   },
   "será": {
-    "root": "será",
+    "root": "ser",
     "translit": "será",
     "en": "will be",
     "pt": "será",
-    "id": "akan"
+    "id": "akan menjadi",
+    "es": "será",
+    "pos": "AUX/VERB"
   },
   "superar": {
     "root": "superar",
@@ -20928,7 +20935,7 @@
     "pt": "estais",
     "es": "estáis",
     "id": "kamu berada",
-    "pos": "AUX",
+    "pos": "AUX/VERB",
     "pos_counts": {
       "NOUN": 1,
       "VERB": 1
@@ -22106,11 +22113,11 @@
   "seamos": {
     "root": "ser",
     "translit": "seamos",
-    "en": "we may be",
+    "en": "let us be; we may be",
     "pt": "sejamos",
     "es": "seamos",
-    "id": "kita menjadi",
-    "pos": "AUX",
+    "id": "hendaklah kita menjadi",
+    "pos": "AUX/VERB",
     "verses": [
       "5:6",
       "5:8"
@@ -22958,14 +22965,14 @@
     "root": "estar",
     "def": "",
     "translit": "estamos",
-    "pos": "AUX",
+    "pos": "AUX/VERB",
     "verses": [
       "3:3"
     ],
     "en": "we are",
     "pt": "estamos",
     "es": "estamos",
-    "id": "kami"
+    "id": "kami berada"
   },
   "volvió": {
     "root": "volver",
