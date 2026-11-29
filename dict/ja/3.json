@@ -600,10 +600,10 @@
   "の": {
     "root": "の",
     "translit": "no",
-    "pos": "ADP",
-    "en": "of; belonging to",
-    "pt": "de; do; da",
-    "es": "de; del; de la",
+    "pos": "ADP/PART",
+    "en": "of; possessive; nominalizer",
+    "pt": "de; do; da; o que",
+    "es": "de; del; lo que",
     "id": "dari; milik; yang",
     "pos_counts": {
       "助詞": 1,
@@ -663,10 +663,10 @@
   "これ": {
     "root": "これ",
     "translit": "kore",
-    "pos": "PRON",
-    "en": "this",
-    "pt": "isto; este",
-    "es": "esto; este",
+    "pos": "PRON/DET",
+    "en": "this; this one",
+    "pt": "isto; este; esta",
+    "es": "esto; este; esta",
     "id": "ini",
     "pos_counts": {
       "代名詞": 1,
@@ -683,7 +683,7 @@
   "に": {
     "root": "に",
     "translit": "ni",
-    "pos": "ADP",
+    "pos": "ADP/PART",
     "en": "in; at; to; for; by",
     "pt": "em; no; na; para; a",
     "es": "en; a; para",
@@ -869,11 +869,11 @@
   "うち": {
     "root": "うち",
     "translit": "uchi",
-    "pos": "NOUN",
-    "en": "inside; within; among; while; house",
+    "pos": "NOUN/ADP/SCONJ",
+    "en": "within; among; while; home",
     "pt": "dentro; entre; enquanto; casa",
     "es": "dentro; entre; mientras; casa",
-    "id": "dalam; di antara; sementara; rumah",
+    "id": "dalam; sementara; rumah",
     "pos_counts": {
       "名詞": 1,
       "NOUN": 118
@@ -932,11 +932,11 @@
   "も": {
     "root": "も",
     "translit": "mo",
-    "pos": "PART",
+    "pos": "PART/ADP",
     "en": "also; too; even; neither",
     "pt": "também; até; nem",
     "es": "también; incluso; ni",
-    "id": "juga; bahkan; pun",
+    "id": "juga; pun; bahkan",
     "pos_counts": {
       "助詞": 1,
       "ADP": 177,
@@ -1012,11 +1012,11 @@
   "とき": {
     "root": "とき",
     "translit": "toki",
-    "pos": "NOUN",
-    "en": "time; when; occasion",
-    "pt": "tempo; quando; ocasião",
-    "es": "tiempo; cuando; ocasión",
-    "id": "waktu; ketika; saat",
+    "pos": "NOUN/SCONJ",
+    "en": "time; occasion; when",
+    "pt": "tempo; ocasião; quando",
+    "es": "tiempo; ocasión; cuando",
+    "id": "waktu; ketika",
     "pos_counts": {
       "名詞": 1,
       "NOUN": 72,
@@ -1092,9 +1092,9 @@
     ]
   },
   "として": {
-    "root": "として",
+    "root": "とする",
     "translit": "toshite",
-    "pos": "ADP",
+    "pos": "ADP+VERB",
     "en": "as; in the capacity of",
     "pt": "como; na qualidade de",
     "es": "como; en calidad de",
@@ -1103,11 +1103,11 @@
   "ささげなければ": {
     "root": "ささげる",
     "translit": "sasagenakereba",
-    "pos": "VERB",
-    "en": "must offer",
-    "pt": "deve oferecer",
-    "es": "debe ofrecer",
-    "id": "harus mempersembahkan"
+    "pos": "VERB+AUX+SCONJ",
+    "en": "if not offer; must offer",
+    "pt": "se não oferecer; deve oferecer",
+    "es": "si no ofrece; debe ofrecer",
+    "id": "jika tidak mempersembahkan; harus"
   },
   "ならない": {
     "root": "なる",
@@ -1121,7 +1121,7 @@
   "もし": {
     "root": "もし",
     "translit": "moshi",
-    "pos": "ADV",
+    "pos": "ADV/SCONJ",
     "en": "if; in case",
     "pt": "se; caso",
     "es": "si; en caso de",
@@ -1233,11 +1233,11 @@
   "全": {
     "root": "全",
     "translit": "zen",
-    "pos": "DET/ADJ",
+    "pos": "DET/ADJ/NOUN",
     "en": "all; whole; entire",
     "pt": "todo; inteiro; completo",
     "es": "todo; entero; completo",
-    "id": "seluruh; semua; segenap",
+    "id": "seluruh; semua",
     "pos_counts": {
       "名詞": 1,
       "NOUN": 37
@@ -1273,9 +1273,9 @@
   "前": {
     "root": "前",
     "translit": "mae",
-    "pos": "NOUN",
-    "en": "before; in front of; front",
-    "pt": "diante de; frente; antes",
+    "pos": "NOUN/ADP/ADV",
+    "en": "front; before; in front of",
+    "pt": "frente; diante de; antes",
     "es": "delante; frente; antes",
     "id": "depan; di hadapan; sebelum",
     "pos_counts": {
@@ -1414,11 +1414,11 @@
   "そう": {
     "root": "そう",
     "translit": "sou",
-    "pos": "ADV",
-    "en": "so; in that way; thus",
-    "pt": "assim; desse modo",
-    "es": "así; de ese modo",
-    "id": "demikian; begitu",
+    "pos": "ADV/AUX",
+    "en": "so; thus; seems",
+    "pt": "assim; desse modo; parece",
+    "es": "así; de ese modo; parece",
+    "id": "demikian; begitu; tampak",
     "pos_counts": {
       "副詞": 1,
       "ADV": 15
@@ -1434,10 +1434,10 @@
   "すれば": {
     "root": "する",
     "translit": "sureba",
-    "pos": "VERB",
-    "en": "if do",
-    "pt": "se fizer",
-    "es": "si hace",
+    "pos": "VERB+SCONJ",
+    "en": "if one does; when doing",
+    "pt": "se fizer; fazendo",
+    "es": "si hace; si hiciera",
     "id": "jika melakukan"
   },
   "受け入れられて": {
@@ -1515,7 +1515,7 @@
   "と": {
     "root": "と",
     "translit": "to",
-    "pos": "ADP/CCONJ",
+    "pos": "ADP/CCONJ/SCONJ",
     "en": "and; with; that; when",
     "pt": "e; com; que; quando",
     "es": "y; con; que; cuando",
@@ -1805,11 +1805,11 @@
   "かけなければ": {
     "root": "かける",
     "translit": "kakenakereba",
-    "pos": "VERB",
-    "en": "if one does not hang",
+    "pos": "VERB+AUX+SCONJ",
+    "en": "if not hang; if not place",
     "pt": "se não pendurar; se não puser",
-    "es": "si no cuelga",
-    "id": "jika tidak menggantung"
+    "es": "si no cuelga; si no pone",
+    "id": "jika tidak menggantungkan"
   },
   "皮": {
     "root": "皮",
@@ -1893,12 +1893,12 @@
     "id": "jika tidak; kecuali"
   },
   "上": {
-    "root": "上; 上がる",
+    "root": "上",
     "translit": "ue",
-    "pos": "NOUN/VERB",
-    "en": "above; upon; top; to ascend",
+    "pos": "NOUN/ADP/VERB",
+    "en": "above; on; top; go up",
     "pt": "acima; sobre; topo; subir",
-    "es": "arriba; sobre; cima; subir",
+    "es": "encima; sobre; subir",
     "id": "atas; di atas; naik",
     "pos_counts": {
       "名詞": 1,
@@ -1982,11 +1982,11 @@
   "もの": {
     "root": "もの",
     "translit": "mono",
-    "pos": "NOUN",
+    "pos": "NOUN/PART",
     "en": "thing; person; one who",
     "pt": "coisa; pessoa; aquele que",
-    "es": "cosa; persona",
-    "id": "hal; orang",
+    "es": "cosa; persona; el que",
+    "id": "benda; orang; yang",
     "pos_counts": {
       "名詞": 1,
       "NOUN": 515,
@@ -2043,7 +2043,7 @@
   "共": {
     "root": "共",
     "translit": "tomo",
-    "pos": "NOUN/ADV",
+    "pos": "NOUN/ADV/ADP",
     "en": "together; with; companion",
     "pt": "junto; com; companheiro",
     "es": "junto; con; compañero",
@@ -2171,11 +2171,11 @@
   "すべて": {
     "root": "すべて",
     "translit": "subete",
-    "pos": "NOUN/ADV",
+    "pos": "DET/PRON/ADV",
     "en": "all; everything; wholly",
     "pt": "tudo; todos; inteiramente",
     "es": "todo; todos; enteramente",
-    "id": "semua; segala; seluruhnya",
+    "id": "segala; semua; seluruhnya",
     "pos_counts": {
       "名詞": 1,
       "ADV": 69,
@@ -2201,11 +2201,11 @@
   "しなければ": {
     "root": "する",
     "translit": "shinakereba",
-    "pos": "VERB",
-    "en": "must do",
-    "pt": "deve fazer",
-    "es": "debe hacer",
-    "id": "harus melakukan"
+    "pos": "VERB+AUX+SCONJ",
+    "en": "if not do; must do",
+    "pt": "se não fizer; deve fazer",
+    "es": "si no hace; debe hacer",
+    "id": "jika tidak melakukan; harus"
   },
   "火祭": {
     "root": "火祭",
@@ -2665,11 +2665,11 @@
   "ただし": {
     "root": "ただし",
     "translit": "tadashi",
-    "pos": "CCONJ",
-    "en": "however",
-    "pt": "porém",
-    "es": "sin embargo",
-    "id": "namun",
+    "pos": "CCONJ/ADV",
+    "en": "however; provided that",
+    "pt": "porém; todavia; contanto que",
+    "es": "pero; sin embargo",
+    "id": "tetapi; namun",
     "pos_counts": {
       "接続詞": 1,
       "CCONJ": 18
@@ -2825,11 +2825,11 @@
   "もと": {
     "root": "もと",
     "translit": "moto",
-    "pos": "NOUN",
-    "en": "origin; base; under; beside",
-    "pt": "origem; base; junto a",
-    "es": "origen; base; junto a",
-    "id": "asal; dasar; di dekat",
+    "pos": "NOUN/ADP",
+    "en": "under; beside; origin; base",
+    "pt": "junto a; sob; origem; base",
+    "es": "junto a; origen; base",
+    "id": "di bawah; dekat; asal",
     "pos_counts": {
       "名詞": 1,
       "NOUN": 32
@@ -3060,8 +3060,8 @@
   "ささげるならば": {
     "root": "ささげる",
     "translit": "sasagerunaraba",
-    "pos": "VERB",
-    "en": "if offer",
+    "pos": "VERB+SCONJ",
+    "en": "if one offers",
     "pt": "se oferecer",
     "es": "si ofrece",
     "id": "jika mempersembahkan"
@@ -3069,10 +3069,10 @@
   "それ": {
     "root": "それ",
     "translit": "sore",
-    "pos": "PRON",
+    "pos": "PRON/DET",
     "en": "that; it",
-    "pt": "isso; esse",
-    "es": "eso; ese",
+    "pt": "isso; esse; essa",
+    "es": "eso; ese; esa",
     "id": "itu",
     "pos_counts": {
       "代名詞": 1,
@@ -3330,11 +3330,11 @@
   "こと": {
     "root": "こと",
     "translit": "koto",
-    "pos": "NOUN",
-    "en": "thing",
-    "pt": "coisa",
-    "es": "cosa",
-    "id": "hal",
+    "pos": "NOUN/PART",
+    "en": "thing; matter; fact",
+    "pt": "coisa; fato; ato",
+    "es": "cosa; hecho; asunto",
+    "id": "hal; perkara",
     "pos_counts": {
       "名詞": 1,
       "NOUN": 120
@@ -3371,10 +3371,10 @@
   "しかし": {
     "root": "しかし",
     "translit": "shikashi",
-    "pos": "CCONJ",
-    "en": "but; however",
+    "pos": "CCONJ/ADV",
+    "en": "but; however; nevertheless",
     "pt": "mas; porém; contudo",
-    "es": "pero; mas; sin embargo",
+    "es": "pero; sin embargo",
     "id": "tetapi; namun",
     "pos_counts": {
       "接続詞": 1,
@@ -3391,8 +3391,8 @@
   "ささげて": {
     "root": "ささげる",
     "translit": "sasagete",
-    "pos": "VERB",
-    "en": "offering",
+    "pos": "VERB+SCONJ",
+    "en": "offering; having offered",
     "pt": "oferecendo",
     "es": "ofreciendo",
     "id": "mempersembahkan"
@@ -3441,11 +3441,11 @@
   "つけなければ": {
     "root": "つける",
     "translit": "tsukenakereba",
-    "pos": "VERB",
-    "en": "must attach",
-    "pt": "deve colocar",
-    "es": "debe poner",
-    "id": "harus menaruh"
+    "pos": "VERB+AUX+SCONJ",
+    "en": "if not put; must attach",
+    "pt": "se não colocar; deve colocar",
+    "es": "si no pone; debe poner",
+    "id": "jika tidak menaruh; harus"
   },
   "神": {
     "root": "神",
@@ -3601,10 +3601,10 @@
   "あれば": {
     "root": "ある",
     "translit": "areba",
-    "pos": "VERB",
+    "pos": "VERB+SCONJ",
     "en": "if there is; if one has",
     "pt": "se houver; se tiver",
-    "es": "si hay; si tiene",
+    "es": "si hay; si hubiera",
     "id": "jika ada"
   },
   "雌雄": {
@@ -3645,17 +3645,17 @@
   "ほふらなければ": {
     "root": "ほふる",
     "translit": "hofuranakereba",
-    "pos": "VERB",
-    "en": "unless one slaughters",
+    "pos": "VERB+AUX+SCONJ",
+    "en": "if not slaughter; must slaughter",
     "pt": "se não degolar; se não imolar",
-    "es": "si no degüella",
-    "id": "jika tidak menyembelih"
+    "es": "si no degüella; debe inmolar",
+    "id": "jika tidak menyembelih; harus"
   },
   "そして": {
     "root": "そして",
     "translit": "soshite",
-    "pos": "CCONJ",
-    "en": "and; and then",
+    "pos": "CCONJ/ADV",
+    "en": "and; then; and then",
     "pt": "e; então; depois",
     "es": "y; entonces; luego",
     "id": "dan; lalu; kemudian",
@@ -3674,10 +3674,10 @@
   "すなわち": {
     "root": "すなわち",
     "translit": "sunawachi",
-    "pos": "CCONJ",
-    "en": "that is; namely",
+    "pos": "CCONJ/ADV",
+    "en": "namely; that is to say",
     "pt": "isto é; ou seja; a saber",
-    "es": "es decir; esto es; a saber",
+    "es": "es decir; o sea; a saber",
     "id": "yaitu; yakni",
     "pos_counts": {
       "接続詞": 1,
@@ -3734,8 +3734,8 @@
   "つ": {
     "root": "つ",
     "translit": "tsu",
-    "pos": "PART",
-    "en": "general counter for objects",
+    "pos": "NOUN/PART",
+    "en": "counter for general items",
     "pt": "unidade; peça",
     "es": "unidad; pieza",
     "id": "buah; satuan",
@@ -4013,7 +4013,7 @@
   "みな": {
     "root": "みな",
     "translit": "mina",
-    "pos": "NOUN/PRON",
+    "pos": "PRON/ADV/NOUN",
     "en": "all; everyone; everything",
     "pt": "todos; tudo",
     "es": "todos; todo",
@@ -4155,10 +4155,10 @@
   "よ": {
     "root": "よ",
     "translit": "yo",
-    "pos": "PART",
-    "en": "O; indeed; surely",
+    "pos": "PART/INTJ",
+    "en": "O; indeed; emphatic particle",
     "pt": "ó; na verdade; certamente",
-    "es": "oh; ciertamente",
+    "es": "oh; en verdad",
     "id": "hai; sesungguhnya",
     "pos_counts": {
       "助詞": 1,
@@ -4349,11 +4349,11 @@
   "時": {
     "root": "時",
     "translit": "toki",
-    "pos": "NOUN",
-    "en": "time; hour; season; when",
+    "pos": "NOUN/SCONJ",
+    "en": "time; hour; when",
     "pt": "tempo; hora; época; quando",
-    "es": "tiempo; hora; época; cuando",
-    "id": "waktu; saat; ketika",
+    "es": "tiempo; cuando",
+    "id": "waktu; ketika",
     "pos_counts": {
       "名詞": 1,
       "NOUN": 42
@@ -4613,11 +4613,11 @@
   "中": {
     "root": "中",
     "translit": "naka",
-    "pos": "NOUN",
-    "en": "inside; middle; among",
-    "pt": "dentro; meio; interior",
+    "pos": "NOUN/ADP",
+    "en": "inside; middle; within",
+    "pt": "dentro; meio; interior; entre",
     "es": "dentro; medio; interior",
-    "id": "dalam; tengah; di antara",
+    "id": "dalam; di dalam; tengah",
     "pos_counts": {
       "名詞": 1,
       "NOUN": 18
@@ -4811,11 +4811,11 @@
   "外": {
     "root": "外",
     "translit": "soto",
-    "pos": "NOUN",
-    "en": "outside",
-    "pt": "fora",
-    "es": "fuera",
-    "id": "luar",
+    "pos": "NOUN/ADP",
+    "en": "outside; exterior",
+    "pt": "fora; exterior; lado de fora",
+    "es": "fuera; exterior",
+    "id": "luar; di luar",
     "pos_counts": {
       "名詞": 1,
       "NOUN": 20
@@ -5326,11 +5326,11 @@
   "こなければ": {
     "root": "くる",
     "translit": "konakereba",
-    "pos": "VERB",
-    "en": "if not come",
-    "pt": "se não vier",
-    "es": "si no viene",
-    "id": "jika tidak datang"
+    "pos": "VERB+AUX+SCONJ",
+    "en": "if not come; must come",
+    "pt": "se não vier; deve vir",
+    "es": "si no viene; debe venir",
+    "id": "jika tidak datang; harus"
   },
   "証人": {
     "root": "証人",
@@ -5783,12 +5783,12 @@
     ]
   },
   "について": {
-    "root": "について",
+    "root": "につく",
     "translit": "nitsuite",
-    "pos": "ADP",
+    "pos": "ADP+VERB",
     "en": "about; concerning; regarding",
     "pt": "acerca de; a respeito de; sobre",
-    "es": "acerca de; sobre",
+    "es": "acerca de; respecto a",
     "id": "tentang; mengenai"
   },
   "得た": {
@@ -5946,11 +5946,11 @@
   "ところ": {
     "root": "ところ",
     "translit": "tokoro",
-    "pos": "NOUN",
-    "en": "place; spot",
-    "pt": "lugar; sítio",
-    "es": "lugar; sitio",
-    "id": "tempat",
+    "pos": "NOUN/SCONJ",
+    "en": "place; spot; where; when",
+    "pt": "lugar; sítio; ponto; quando",
+    "es": "lugar; sitio; cuando",
+    "id": "tempat; ketika",
     "pos_counts": {
       "名詞": 1,
       "NOUN": 43,
@@ -6012,11 +6012,11 @@
   "第": {
     "root": "第",
     "translit": "dai",
-    "pos": "PART",
-    "en": "ordinal number prefix",
-    "pt": "número; ordem",
-    "es": "número; orden",
-    "id": "ke-",
+    "pos": "PART/NUM",
+    "en": "ordinal prefix; number",
+    "pt": "ordinal; número; ordem",
+    "es": "ordinal; número",
+    "id": "ke-; urutan",
     "pos_counts": {
       "接頭辞": 1,
       "NOUN": 4
@@ -6070,11 +6070,11 @@
   "エパ": {
     "root": "エパ",
     "translit": "epa",
-    "pos": "NOUN/PROPN",
-    "en": "ephah; Ephah",
-    "pt": "efa; Efá",
-    "es": "efa; Efa",
-    "id": "efa; Efa",
+    "pos": "NOUN",
+    "en": "ephah; dry measure",
+    "pt": "efa; medida de grãos",
+    "es": "efa; medida de grano",
+    "id": "efa; takaran",
     "pos_counts": {
       "名詞": 1,
       "NOUN": 8
@@ -6198,11 +6198,11 @@
   "したがい": {
     "root": "従う",
     "translit": "shitagai",
-    "pos": "VERB",
-    "en": "according to; obey",
-    "pt": "conforme; obedecer",
-    "es": "conforme; obedecer",
-    "id": "menurut",
+    "pos": "VERB/ADP",
+    "en": "according to; obeying; following",
+    "pt": "conforme; obedecendo; seguindo",
+    "es": "conforme; obedeciendo; siguiendo",
+    "id": "menurut; menaati",
     "pos_counts": {
       "動詞": 1,
       "VERB": 2,
@@ -6394,11 +6394,11 @@
   "しかも": {
     "root": "しかも",
     "translit": "shikamo",
-    "pos": "CCONJ",
-    "en": "moreover",
-    "pt": "além disso",
-    "es": "además",
-    "id": "terlebih lagi",
+    "pos": "CCONJ/ADV",
+    "en": "moreover; furthermore; and yet",
+    "pt": "além disso; ainda mais",
+    "es": "además; es más",
+    "id": "lagipula; terlebih lagi",
     "pos_counts": {
       "接続詞": 1,
       "CCONJ": 1
@@ -6485,13 +6485,13 @@
     ]
   },
   "かすめた": {
-    "root": "かすめる",
+    "root": "掠める",
     "translit": "kasumeta",
-    "pos": "VERB",
+    "pos": "VERB+AUX",
     "en": "plundered; robbed; snatched",
     "pt": "saqueou; roubou; arrebatou",
     "es": "saqueó; robó",
-    "id": "merampas; menjarah"
+    "id": "menjarah; merampas"
   },
   "隣人": {
     "root": "隣人",
@@ -6866,10 +6866,10 @@
   "そこ": {
     "root": "そこ",
     "translit": "soko",
-    "pos": "PRON",
-    "en": "there",
-    "pt": "aí; ali",
-    "es": "ahí; allí",
+    "pos": "PRON/ADV",
+    "en": "there; that place",
+    "pt": "ali; aí; nesse lugar",
+    "es": "allí; ahí",
     "id": "di situ; di sana",
     "pos_counts": {
       "代名詞": 1,
@@ -7242,11 +7242,11 @@
   "さ": {
     "root": "さ",
     "translit": "sa",
-    "pos": "PART",
-    "en": "indeed; state; quality",
+    "pos": "PART/NOUN",
+    "en": "indeed; -ness",
     "pt": "certamente; qualidade",
     "es": "ciertamente; cualidad",
-    "id": "sungguh; keadaan",
+    "id": "sungguh; sifat",
     "pos_counts": {
       "助詞": 1,
       "PART": 39,
@@ -7341,13 +7341,13 @@
     "id": "kaucurahkan"
   },
   "ささぐべき": {
-    "root": "ささげる",
+    "root": "ささぐ",
     "translit": "sasagubeki",
-    "pos": "VERB",
-    "en": "should offer",
-    "pt": "deve oferecer",
-    "es": "debe ofrecer",
-    "id": "harus mempersembahkan"
+    "pos": "VERB+AUX",
+    "en": "ought to offer",
+    "pt": "que deve oferecer; deve oferecer",
+    "es": "que debe ofrecer",
+    "id": "yang harus dipersembahkan"
   },
   "半ば": {
     "root": "半ば",
@@ -7466,11 +7466,11 @@
   "かかったならば": {
     "root": "かかる",
     "translit": "kakattanaraba",
-    "pos": "VERB",
+    "pos": "VERB+AUX+SCONJ",
     "en": "if it falls upon; if caught",
     "pt": "se cair sobre; se for apanhado",
     "es": "si cae sobre",
-    "id": "jika menimpa"
+    "id": "jika terkena; tertimpa"
   },
   "かかった": {
     "root": "かかる",
@@ -7560,9 +7560,9 @@
     "id": "resplandecer"
   },
   "いって": {
-    "root": "いう",
+    "root": "いく",
     "translit": "itte",
-    "pos": "VERB",
+    "pos": "VERB/AUX",
     "en": "saying; going",
     "pt": "dizendo; indo",
     "es": "diciendo; yendo",
@@ -7731,12 +7731,12 @@
     "id": "mencampur"
   },
   "かわいた": {
-    "root": "かわく",
+    "root": "乾く",
     "translit": "kawaita",
-    "pos": "VERB",
-    "en": "dried; became thirsty",
-    "pt": "secou; teve sede",
-    "es": "se secó; tuvo sed",
+    "pos": "VERB/ADJ",
+    "en": "dried; dry; thirsted",
+    "pt": "secou; seco; teve sede",
+    "es": "secó; seco; tuvo sed",
     "id": "kering; haus"
   },
   "ひとしく": {
@@ -7854,12 +7854,12 @@
     ]
   },
   "ささげた": {
-    "root": "ささげる",
+    "root": "捧げる",
     "translit": "sasageta",
-    "pos": "VERB",
-    "en": "offered",
-    "pt": "ofereceu",
-    "es": "ofreció",
+    "pos": "VERB+AUX",
+    "en": "offered; presented",
+    "pt": "ofereceu; apresentou",
+    "es": "ofreció; presentó",
     "id": "mempersembahkan"
   },
   "少し": {
@@ -8033,10 +8033,10 @@
   },
   "触": {
     "root": "触れる",
-    "translit": "shoku",
+    "translit": "fureru",
     "pos": "VERB",
-    "en": "touch",
-    "pt": "tocar",
+    "en": "to touch; to contact",
+    "pt": "tocar; encostar",
     "es": "tocar",
     "id": "menyentuh",
     "pos_counts": {
@@ -8156,8 +8156,8 @@
   "せよ": {
     "root": "する",
     "translit": "seyo",
-    "pos": "VERB",
-    "en": "do",
+    "pos": "VERB/AUX",
+    "en": "do; make",
     "pt": "faze",
     "es": "haz",
     "id": "lakukanlah",
@@ -8432,7 +8432,7 @@
   "ささげられた": {
     "root": "ささげる",
     "translit": "sasagerareta",
-    "pos": "VERB",
+    "pos": "VERB+AUX",
     "en": "was offered",
     "pt": "foi oferecido",
     "es": "fue ofrecido",
@@ -8530,9 +8530,9 @@
   "おいて": {
     "root": "おく",
     "translit": "oite",
-    "pos": "ADP/VERB",
-    "en": "in; at; placing; leaving",
-    "pt": "em; pondo; deixando",
+    "pos": "ADP/VERB/AUX",
+    "en": "in; at; putting; leaving",
+    "pt": "em; quanto a; pondo; deixando",
     "es": "en; poniendo; dejando",
     "id": "di; pada; meletakkan"
   },
@@ -8561,10 +8561,10 @@
   "二頭": {
     "root": "二頭",
     "translit": "nitou",
-    "pos": "NOUN",
-    "en": "two head",
-    "pt": "duas cabeças",
-    "es": "dos cabezas",
+    "pos": "NUM+NOUN",
+    "en": "two head of cattle",
+    "pt": "duas cabeças de gado; dois animais",
+    "es": "dos cabezas de ganado",
     "id": "dua ekor"
   },
   "う": {
@@ -8649,11 +8649,11 @@
   "むかって": {
     "root": "むかう",
     "translit": "mukatte",
-    "pos": "VERB",
-    "en": "facing; toward; heading to",
-    "pt": "voltado para; dirigindo-se a",
-    "es": "hacia; dirigiéndose a",
-    "id": "menghadap; menuju"
+    "pos": "VERB/ADP",
+    "en": "toward; facing",
+    "pt": "voltado para; em direção a",
+    "es": "hacia; frente a",
+    "id": "menghadap; ke arah"
   },
   "洗": {
     "root": "洗う",
@@ -8957,11 +8957,11 @@
   "かつ": {
     "root": "かつ",
     "translit": "katsu",
-    "pos": "CCONJ",
+    "pos": "CCONJ/ADV",
     "en": "and; moreover; also",
     "pt": "e; além disso; também",
     "es": "y; además; también",
-    "id": "dan; lagi pula; serta",
+    "id": "dan; lagipula",
     "pos_counts": {
       "接続詞": 1,
       "CCONJ": 8
@@ -8977,11 +8977,11 @@
   "もろもろ": {
     "root": "もろもろ",
     "translit": "moromoro",
-    "pos": "DET/NOUN",
+    "pos": "DET/ADJ/NOUN",
     "en": "all; various; diverse",
     "pt": "todos; vários; diversos",
     "es": "todos; varios; diversos",
-    "id": "segala; berbagai-bagai",
+    "id": "segala; berbagai",
     "pos_counts": {
       "名詞": 1,
       "NOUN": 19
@@ -9052,10 +9052,10 @@
     "id": "sejuk"
   },
   "こさせ": {
-    "root": "こさせる",
+    "root": "くる",
     "translit": "kosase",
-    "pos": "VERB",
-    "en": "cause to come",
+    "pos": "VERB+AUX",
+    "en": "to cause to come; to bring",
     "pt": "fazer vir",
     "es": "hacer venir",
     "id": "menyuruh datang"
@@ -9324,20 +9324,20 @@
   "七日": {
     "root": "七日",
     "translit": "nanoka",
-    "pos": "NOUN",
-    "en": "seven days",
-    "pt": "sete dias",
-    "es": "siete días",
-    "id": "tujuh hari"
+    "pos": "NUM+NOUN",
+    "en": "seven days; seventh day",
+    "pt": "sete dias; sétimo dia",
+    "es": "siete días; séptimo día",
+    "id": "tujuh hari; hari ketujuh"
   },
   "間": {
     "root": "間",
     "translit": "aida",
-    "pos": "NOUN",
-    "en": "between; interval; space; while",
-    "pt": "entre; intervalo; espaço; enquanto",
-    "es": "entre; intervalo; espacio; mientras",
-    "id": "antara; selang; selama",
+    "pos": "NOUN/ADP/SCONJ",
+    "en": "between; among; while",
+    "pt": "entre; intervalo; enquanto",
+    "es": "entre; mientras",
+    "id": "antara; selama",
     "pos_counts": {
       "名詞": 1,
       "NOUN": 31
@@ -9468,10 +9468,10 @@
     "id": "mati"
   },
   "によって": {
-    "root": "によって",
+    "root": "による",
     "translit": "niyotte",
-    "pos": "ADP",
-    "en": "by; through; according to",
+    "pos": "ADP+VERB",
+    "en": "by means of; through; according to",
     "pt": "por meio de; por; segundo",
     "es": "por medio de; según",
     "id": "oleh; melalui; menurut"
@@ -9517,11 +9517,11 @@
   "一歳": {
     "root": "一歳",
     "translit": "issai",
-    "pos": "NOUN",
+    "pos": "NUM+NOUN",
     "en": "one year old",
     "pt": "um ano de idade",
     "es": "un año de edad",
-    "id": "berumur satu tahun"
+    "id": "berumur setahun"
   },
   "もう": {
     "root": "もう",
@@ -9753,11 +9753,11 @@
   "さて": {
     "root": "さて",
     "translit": "sate",
-    "pos": "CCONJ",
-    "en": "now",
-    "pt": "ora",
-    "es": "ahora bien",
-    "id": "adapun",
+    "pos": "CCONJ/ADV/INTJ",
+    "en": "now; well; then",
+    "pt": "ora; pois bem; então",
+    "es": "ahora bien; pues bien",
+    "id": "nah; adapun; sekarang",
     "pos_counts": {
       "接続詞": 1,
       "CCONJ": 2
@@ -9803,11 +9803,11 @@
   "おのおの": {
     "root": "おのおの",
     "translit": "onoono",
-    "pos": "PRON/NOUN",
-    "en": "each; every one",
+    "pos": "PRON/DET/ADV",
+    "en": "each; each one",
     "pt": "cada um; cada qual",
     "es": "cada uno; cada cual",
-    "id": "masing-masing; setiap orang",
+    "id": "masing-masing",
     "pos_counts": {
       "名詞": 1,
       "ADV": 5,
@@ -10364,13 +10364,13 @@
     "id": "Tinggallah"
   },
   "かたわら": {
-    "root": "かたわら",
+    "root": "傍ら",
     "translit": "katawara",
-    "pos": "NOUN",
-    "en": "side; beside; next to",
+    "pos": "NOUN/ADP",
+    "en": "beside; side; next to",
     "pt": "lado; ao lado de; junto a",
-    "es": "lado; al lado de",
-    "id": "sisi; di samping",
+    "es": "lado; al lado de; junto a",
+    "id": "di samping; di sisi",
     "pos_counts": {
       "名詞": 1,
       "NOUN": 2
@@ -10441,10 +10441,10 @@
   "だ": {
     "root": "だ",
     "translit": "da",
-    "pos": "AUX",
+    "pos": "AUX/VERB",
     "en": "is; am; are",
     "pt": "é; sou; são; está",
-    "es": "es; soy; son; está",
+    "es": "es; soy; son",
     "id": "adalah",
     "pos_counts": {
       "助動詞": 1,
@@ -10723,10 +10723,10 @@
   "したら": {
     "root": "する",
     "translit": "shitara",
-    "pos": "VERB",
-    "en": "if do",
-    "pt": "se fizer",
-    "es": "si hace",
+    "pos": "VERB+AUX",
+    "en": "if done; when doing",
+    "pt": "se fizer; quando fizer",
+    "es": "si hace; cuando haga",
     "id": "jika melakukan"
   },
   "良し": {
@@ -11578,8 +11578,8 @@
   "大": {
     "root": "大きい",
     "translit": "ookii",
-    "pos": "ADJ",
-    "en": "great; large; big",
+    "pos": "ADJ/NOUN",
+    "en": "great; large; mighty",
     "pt": "grande; maior; grandioso",
     "es": "grande; mayor; grandioso",
     "id": "besar; agung",
@@ -11996,11 +11996,11 @@
   "こわさなければ": {
     "root": "こわす",
     "translit": "kowasanakereba",
-    "pos": "VERB",
-    "en": "must break",
-    "pt": "deve quebrar",
-    "es": "debe romper",
-    "id": "harus menghancurkan"
+    "pos": "VERB+AUX+SCONJ",
+    "en": "if one does not break; must break",
+    "pt": "se não quebrar; deve quebrar",
+    "es": "si no rompe; debe quebrar",
+    "id": "jika tidak memecahkan; harus"
   },
   "水分": {
     "root": "水分",
@@ -12210,10 +12210,10 @@
   "ならなければ": {
     "root": "なる",
     "translit": "naranakereba",
-    "pos": "VERB",
-    "en": "must; if it does not become",
+    "pos": "VERB+AUX+SCONJ",
+    "en": "if not become; must",
     "pt": "se não se tornar; deve",
-    "es": "si no se vuelve; debe",
+    "es": "si no llega a ser; debe",
     "id": "jika tidak menjadi; harus"
   },
   "がして": {
@@ -12371,10 +12371,10 @@
   "あいだ": {
     "root": "間",
     "translit": "aida",
-    "pos": "NOUN",
-    "en": "between; while",
-    "pt": "entre; enquanto",
-    "es": "entre; mientras",
+    "pos": "NOUN/ADP/SCONJ",
+    "en": "between; while; during",
+    "pt": "entre; enquanto; durante",
+    "es": "entre; mientras; durante",
     "id": "antara; selama",
     "pos_counts": {
       "名詞": 1,
@@ -13014,20 +13014,20 @@
     "id": "menunjukkan"
   },
   "された": {
-    "root": "される",
+    "root": "する",
     "translit": "sareta",
     "pos": "VERB+AUX",
-    "en": "was done; did",
-    "pt": "foi feito; fez",
-    "es": "fue hecho; hizo",
-    "id": "dilakukan; dijadikan"
+    "en": "was done; was made; was left",
+    "pt": "foi feito; foi deixado; fez",
+    "es": "fue hecho; fue dejado",
+    "id": "dilakukan; ditinggalkan"
   },
   "後": {
     "root": "後",
     "translit": "nochi",
-    "pos": "NOUN",
-    "en": "after; behind; posterity",
-    "pt": "depois; atrás; posteridade",
+    "pos": "NOUN/ADP/ADV",
+    "en": "after; behind; later; posterity",
+    "pt": "depois; atrás; após; posteridade",
     "es": "después; detrás; posteridad",
     "id": "sesudah; belakang; keturunan",
     "pos_counts": {
@@ -13239,11 +13239,11 @@
   "おれば": {
     "root": "おる",
     "translit": "oreba",
-    "pos": "VERB",
-    "en": "if being; when staying",
-    "pt": "se estiver; permanecendo",
-    "es": "si está; permaneciendo",
-    "id": "jika berada"
+    "pos": "VERB+SCONJ",
+    "en": "if one remains; abides",
+    "pt": "se estiver; se permanecer",
+    "es": "si permanece",
+    "id": "jika tetap tinggal"
   },
   "おおって": {
     "root": "おおう",
@@ -13691,11 +13691,11 @@
   "そらなければ": {
     "root": "そる",
     "translit": "soranakereba",
-    "pos": "VERB",
-    "en": "must shave",
-    "pt": "deve rapar",
-    "es": "debe afeitar",
-    "id": "harus mencukur"
+    "pos": "VERB+AUX+SCONJ",
+    "en": "if one does not shave; must shave",
+    "pt": "se não rapar; deve raspar",
+    "es": "si no rasura; debe rapar",
+    "id": "jika tidak mencukur; harus"
   },
   "そって": {
     "root": "そる",
@@ -14090,11 +14090,11 @@
   "ち": {
     "root": "ち",
     "translit": "chi",
-    "pos": "NOUN",
-    "en": "blood",
-    "pt": "sangue",
-    "es": "sangre",
-    "id": "darah",
+    "pos": "NOUN/PART",
+    "en": "blood; plural suffix",
+    "pt": "sangue; sufixo plural",
+    "es": "sangre; sufijo plural",
+    "id": "darah; akhiran jamak",
     "pos_counts": {
       "副詞": 1,
       "PROPN": 138,
@@ -14551,10 +14551,10 @@
   "いなければ": {
     "root": "いる",
     "translit": "inakereba",
-    "pos": "VERB",
-    "en": "if not present",
+    "pos": "VERB+AUX+SCONJ",
+    "en": "if not present; if there is not",
     "pt": "se não estiver; se não houver",
-    "es": "si no está; si no hubiera",
+    "es": "si no está; si no hay",
     "id": "jika tidak ada"
   },
   "ならい": {
@@ -14593,11 +14593,11 @@
   "一頭": {
     "root": "一頭",
     "translit": "ittou",
-    "pos": "NOUN",
-    "en": "one head",
-    "pt": "uma cabeça",
-    "es": "una cabeza",
-    "id": "satu ekor"
+    "pos": "NUM+NOUN",
+    "en": "one head of cattle",
+    "pt": "uma cabeça de gado; um animal",
+    "es": "una cabeza de ganado",
+    "id": "seekor"
   },
   "三": {
     "root": "三",
@@ -14690,13 +14690,13 @@
     ]
   },
   "ゆえ": {
-    "root": "ゆえ",
+    "root": "故",
     "translit": "yue",
-    "pos": "NOUN",
-    "en": "reason; cause; therefore",
-    "pt": "razão; motivo; por isso",
-    "es": "razón; motivo",
-    "id": "sebab; alasan",
+    "pos": "NOUN/SCONJ",
+    "en": "reason; cause; therefore; because",
+    "pt": "razão; motivo; por isso; porque",
+    "es": "razón; motivo; por eso",
+    "id": "sebab; karena itu",
     "pos_counts": {
       "名詞": 1,
       "NOUN": 14
@@ -14721,10 +14721,10 @@
   "ならぬ": {
     "root": "なる",
     "translit": "naranu",
-    "pos": "VERB",
+    "pos": "VERB+AUX",
     "en": "must not; does not become",
     "pt": "não deve; não se torna",
-    "es": "no debe; no llega a ser",
+    "es": "no debe; no se vuelve",
     "id": "tidak boleh; tidak menjadi"
   },
   "貧しくて": {
@@ -14833,7 +14833,7 @@
   },
   "カナン": {
     "root": "カナン",
-    "translit": "kanan",
+    "translit": "Kanan",
     "pos": "PROPN",
     "en": "Canaan",
     "pt": "Canaã",
@@ -15305,10 +15305,10 @@
   "いつ": {
     "root": "いつ",
     "translit": "itsu",
-    "pos": "PRON",
+    "pos": "PRON/ADV",
     "en": "when",
     "pt": "quando",
-    "es": "cuándo",
+    "es": "cuándo; cuando",
     "id": "kapan",
     "pos_counts": {
       "代名詞": 1,
@@ -15417,11 +15417,11 @@
   "すすがなければ": {
     "root": "すすぐ",
     "translit": "susuganakereba",
-    "pos": "VERB",
-    "en": "must rinse",
-    "pt": "deve enxaguar",
-    "es": "debe enjuagar",
-    "id": "harus membilas"
+    "pos": "VERB+AUX+SCONJ",
+    "en": "if one does not wash; must rinse",
+    "pt": "se não enxaguar; deve lavar",
+    "es": "si no lava; debe enjuagar",
+    "id": "jika tidak membasuh; harus"
   },
   "すわる": {
     "root": "すわる",
@@ -15484,12 +15484,12 @@
     ]
   },
   "下": {
-    "root": "下; 下る",
+    "root": "下",
     "translit": "shita",
-    "pos": "NOUN/VERB",
-    "en": "below; under; descend",
-    "pt": "abaixo; sob; descer",
-    "es": "abajo; bajo; descender",
+    "pos": "NOUN/ADP/VERB",
+    "en": "below; under; bottom; go down",
+    "pt": "abaixo; sob; debaixo; descer",
+    "es": "abajo; debajo; bajar",
     "id": "bawah; di bawah; turun",
     "pos_counts": {
       "名詞": 1,
@@ -15614,7 +15614,7 @@
   "うけるならば": {
     "root": "うける",
     "translit": "ukerunaraba",
-    "pos": "VERB",
+    "pos": "VERB+SCONJ",
     "en": "if one receives",
     "pt": "se receber",
     "es": "si recibe",
@@ -15721,9 +15721,9 @@
   "内": {
     "root": "内",
     "translit": "uchi",
-    "pos": "NOUN",
-    "en": "inside; within; interior",
-    "pt": "interior; dentro de",
+    "pos": "NOUN/ADP",
+    "en": "inside; within; among",
+    "pt": "interior; dentro de; entre",
     "es": "interior; dentro de",
     "id": "dalam; di dalam",
     "pos_counts": {
@@ -15825,11 +15825,11 @@
   "なら": {
     "root": "だ",
     "translit": "nara",
-    "pos": "AUX/SCONJ",
+    "pos": "AUX/VERB/SCONJ",
     "en": "if; if it be",
     "pt": "se; se for",
-    "es": "si; si es",
-    "id": "jika; jikalau; seandainya",
+    "es": "si; si fuera",
+    "id": "jika; apabila",
     "pos_counts": {
       "助動詞": 1,
       "VERB": 651,
@@ -15904,11 +15904,11 @@
   "かぶらなければ": {
     "root": "かぶる",
     "translit": "kaburanakereba",
-    "pos": "VERB",
-    "en": "if one does not put on head",
+    "pos": "VERB+AUX+SCONJ",
+    "en": "if one does not put on the head",
     "pt": "se não puser sobre a cabeça",
-    "es": "si no se pone en la cabeza",
-    "id": "jika tidak memakai di kepala"
+    "es": "si no se cubre la cabeza",
+    "id": "jika tidak mengenakan di kepala"
   },
   "着なければ": {
     "root": "着る",
@@ -16102,11 +16102,11 @@
   "あかし": {
     "root": "証し",
     "translit": "akashi",
-    "pos": "NOUN",
-    "en": "testimony; proof",
-    "pt": "testemunho; prova",
-    "es": "testimonio; prueba",
-    "id": "kesaksian; bukti",
+    "pos": "NOUN/VERB",
+    "en": "testimony; witness; to testify",
+    "pt": "testemunho; prova; testificar",
+    "es": "testimonio; prueba; testificar",
+    "id": "kesaksian; bersaksi",
     "pos_counts": {
       "名詞": 1,
       "PRON": 2
@@ -16117,10 +16117,10 @@
     ]
   },
   "おおわせなければ": {
-    "root": "おおう",
+    "root": "おおわせる",
     "translit": "oowasenakereba",
-    "pos": "VERB",
-    "en": "if not made to cover",
+    "pos": "VERB+AUX+SCONJ",
+    "en": "if one does not have covered",
     "pt": "se não fizer cobrir",
     "es": "si no hace cubrir",
     "id": "jika tidak menyuruh menutupi"
@@ -16226,11 +16226,11 @@
   "おいた": {
     "root": "おく",
     "translit": "oita",
-    "pos": "VERB",
+    "pos": "VERB/AUX",
     "en": "placed; put; left",
     "pt": "colocou; pôs; deixou",
-    "es": "puso; colocó; dejó",
-    "id": "meletakkan; menaruh"
+    "es": "puso; dejó",
+    "id": "meletakkan; meninggalkan"
   },
   "人里": {
     "root": "人里",
@@ -16632,13 +16632,13 @@
     ]
   },
   "おこなった": {
-    "root": "おこなう",
+    "root": "行う",
     "translit": "okonatta",
-    "pos": "VERB",
+    "pos": "VERB+AUX",
     "en": "did; performed; practiced",
     "pt": "fez; realizou; praticou",
     "es": "hizo; realizó; practicó",
-    "id": "melakukan; melaksanakan"
+    "id": "melakukan"
   },
   "命じられる": {
     "root": "命ずる",
@@ -16931,11 +16931,11 @@
   "おおわなければ": {
     "root": "おおう",
     "translit": "oowanakereba",
-    "pos": "VERB",
-    "en": "if one does not cover",
-    "pt": "se não cobrir",
-    "es": "si no cubre",
-    "id": "jika tidak menutupi"
+    "pos": "VERB+AUX+SCONJ",
+    "en": "if not cover; must cover",
+    "pt": "se não cobrir; deve cobrir",
+    "es": "si no cubre; debe cubrir",
+    "id": "jika tidak menutupi; harus"
   },
   "すすがないならば": {
     "root": "すすぐ",
@@ -17553,7 +17553,7 @@
   "おそれなければ": {
     "root": "おそれる",
     "translit": "osorenakereba",
-    "pos": "VERB",
+    "pos": "VERB+AUX+SCONJ",
     "en": "if one does not fear",
     "pt": "se não temer",
     "es": "si no teme",
@@ -17841,11 +17841,11 @@
   "おかなければ": {
     "root": "おく",
     "translit": "okanakereba",
-    "pos": "VERB",
-    "en": "if one does not place",
-    "pt": "se não colocar; se não deixar",
-    "es": "si no pone",
-    "id": "jika tidak meletakkan"
+    "pos": "VERB+AUX+SCONJ",
+    "en": "if one does not put; must place",
+    "pt": "se não colocar; deve deixar",
+    "es": "si no pone; debe dejar",
+    "id": "jika tidak menaruh; harus"
   },
   "盗": {
     "root": "盗む",
@@ -18108,11 +18108,11 @@
   "さばかなければ": {
     "root": "さばく",
     "translit": "sabakanakereba",
-    "pos": "VERB",
-    "en": "must judge",
-    "pt": "deve julgar",
-    "es": "debe juzgar",
-    "id": "harus menghakimi"
+    "pos": "VERB+AUX+SCONJ",
+    "en": "if one does not judge; must judge",
+    "pt": "se não julgar; deve julgar",
+    "es": "si no juzga; debe juzgar",
+    "id": "jika tidak mengadili; harus"
   },
   "巡って": {
     "root": "巡る",
@@ -19267,13 +19267,13 @@
     ]
   },
   "とも": {
-    "root": "とも; 友",
+    "root": "とも",
     "translit": "tomo",
-    "pos": "NOUN/PART",
+    "pos": "NOUN/PART/SCONJ",
     "en": "companion; both; even if",
     "pt": "companheiro; ambos; mesmo que",
     "es": "compañero; ambos; aunque",
-    "id": "sahabat; keduanya; meskipun",
+    "id": "teman; keduanya; meskipun",
     "pos_counts": {
       "接尾辞": 1,
       "NOUN": 44,
@@ -19291,11 +19291,11 @@
   "めとるならば": {
     "root": "めとる",
     "translit": "metorunaraba",
-    "pos": "VERB",
-    "en": "if one marries",
-    "pt": "se casar-se",
-    "es": "si se casare",
-    "id": "jika mengawini"
+    "pos": "VERB+SCONJ",
+    "en": "if he marries",
+    "pt": "se casar-se; se desposar",
+    "es": "si toma por esposa",
+    "id": "jika ia memperistri"
   },
   "焼かれなければ": {
     "root": "焼く",
@@ -19501,13 +19501,13 @@
     "id": "汚わしい"
   },
   "はずかしめた": {
-    "root": "はずかしめる",
+    "root": "辱める",
     "translit": "hazukashimeta",
-    "pos": "VERB",
-    "en": "shamed; humiliated; disgraced",
+    "pos": "VERB+AUX",
+    "en": "humiliated; disgraced; shamed",
     "pt": "humilhou; envergonhou",
-    "es": "avergonzó; humilló",
-    "id": "mempermalukan"
+    "es": "humilló; avergonzó",
+    "id": "mempermalukan; merendahkan"
   },
   "なき": {
     "root": "無き",
@@ -19616,11 +19616,11 @@
   "しよう": {
     "root": "する",
     "translit": "shiyou",
-    "pos": "VERB",
-    "en": "let us do",
-    "pt": "façamos",
-    "es": "hagamos",
-    "id": "marilah kita melakukan",
+    "pos": "VERB+AUX",
+    "en": "let us do; will do",
+    "pt": "façamos; vamos fazer",
+    "es": "hagamos; vamos a hacer",
+    "id": "marilah kita lakukan",
     "pos_counts": {
       "動詞": 1,
       "VERB": 1
@@ -19796,9 +19796,9 @@
     "id": "mengambil"
   },
   "にとって": {
-    "root": "にとって",
+    "root": "とる",
     "translit": "nitotte",
-    "pos": "ADP",
+    "pos": "ADP+VERB",
     "en": "for; to; regarding",
     "pt": "para; quanto a",
     "es": "para; en cuanto a",
@@ -19850,11 +19850,11 @@
   "めとらなければ": {
     "root": "めとる",
     "translit": "metoranakereba",
-    "pos": "VERB",
-    "en": "must marry",
-    "pt": "deve casar-se",
-    "es": "debe casarse",
-    "id": "harus mengawini"
+    "pos": "VERB+AUX+SCONJ",
+    "en": "if not marry; must marry",
+    "pt": "se não desposar; deve casar-se",
+    "es": "si no se casa; debe casarse",
+    "id": "jika tidak menikahi; harus"
   },
   "寡婦": {
     "root": "寡婦",
@@ -20234,7 +20234,7 @@
   "とついだならば": {
     "root": "とつぐ",
     "translit": "totsuidanaraba",
-    "pos": "VERB",
+    "pos": "VERB+AUX+SCONJ",
     "en": "if she marries",
     "pt": "se se casar",
     "es": "si se casa",
@@ -21268,11 +21268,11 @@
   "オリブ": {
     "root": "オリブ",
     "translit": "oribu",
-    "pos": "NOUN",
-    "en": "olive",
-    "pt": "oliveira; azeitona",
-    "es": "olivo; aceituna",
-    "id": "zaitun",
+    "pos": "PROPN/NOUN",
+    "en": "Olivet; olive",
+    "pt": "Oliveiras; oliveira; azeitona",
+    "es": "Olivos; olivo; aceituna",
+    "id": "Zaitun; pohon zaitun",
     "pos_counts": {
       "名詞": 1,
       "PROPN": 1
@@ -21597,9 +21597,9 @@
     ]
   },
   "いった": {
-    "root": "いう",
+    "root": "いく",
     "translit": "itta",
-    "pos": "VERB",
+    "pos": "VERB/AUX",
     "en": "said; went",
     "pt": "disse; foi",
     "es": "dijo; fue",
@@ -22197,11 +22197,11 @@
   "できた": {
     "root": "できる",
     "translit": "dekita",
-    "pos": "VERB",
-    "en": "was made; arose; could",
-    "pt": "foi feito; surgiu; pôde",
-    "es": "fue hecho; surgió; pudo",
-    "id": "terjadi; dibuat; dapat"
+    "pos": "AUX/VERB",
+    "en": "could; was able; was made",
+    "pt": "pôde; conseguiu; foi feito",
+    "es": "pudo; logró; fue hecho",
+    "id": "dapat; berhasil; dibuat"
   },
   "売": {
     "root": "売る",
@@ -22336,10 +22336,10 @@
   "できず": {
     "root": "できる",
     "translit": "dekizu",
-    "pos": "VERB",
+    "pos": "VERB+AUX",
     "en": "unable to; without being able",
     "pt": "sem poder; não podendo",
-    "es": "sin poder",
+    "es": "sin poder; no pudiendo",
     "id": "tidak dapat"
   },
   "できないならば": {
@@ -22352,9 +22352,9 @@
     "id": "ke"
   },
   "わたしたち": {
-    "root": "わたしたち",
+    "root": "わたし",
     "translit": "watashitachi",
-    "pos": "PRON",
+    "pos": "PRON+PART",
     "en": "we; us",
     "pt": "nós",
     "es": "nosotros",
@@ -24372,11 +24372,11 @@
   "ず": {
     "root": "ず",
     "translit": "zu",
-    "pos": "AUX",
+    "pos": "AUX/PART",
     "en": "without; not",
     "pt": "sem; não",
     "es": "sin; no",
-    "id": "tidak; tanpa",
+    "id": "tanpa; tidak",
     "pos_counts": {
       "助動詞": 1,
       "AUX": 33,
@@ -24865,11 +24865,11 @@
   "のみ": {
     "root": "のみ",
     "translit": "nomi",
-    "pos": "PART",
-    "en": "only; merely",
+    "pos": "PART/ADV",
+    "en": "only; alone; merely",
     "pt": "apenas; somente",
     "es": "solo; solamente",
-    "id": "hanya; saja",
+    "id": "hanya",
     "pos_counts": {
       "動詞": 1,
       "ADP": 1,
@@ -25065,11 +25065,11 @@
   "かかわらず": {
     "root": "かかわる",
     "translit": "kakawarazu",
-    "pos": "VERB",
-    "en": "regardless of; in spite of",
+    "pos": "VERB+AUX",
+    "en": "in spite of; regardless of",
     "pt": "apesar de; sem importar",
     "es": "a pesar de; sin importar",
-    "id": "meskipun; tanpa memandang"
+    "id": "meskipun; tidak peduli"
   },
   "捨てず": {
     "root": "捨てる",
@@ -25660,11 +25660,11 @@
   "あがなわなければ": {
     "root": "あがなう",
     "translit": "aganawanakereba",
-    "pos": "VERB",
-    "en": "if not redeemed; must redeem",
+    "pos": "VERB+AUX+SCONJ",
+    "en": "if not redeem; must atone",
     "pt": "se não redimir; deve expiar",
-    "es": "si no redime",
-    "id": "jika tidak menebus"
+    "es": "si no redime; debe expiar",
+    "id": "jika tidak menebus; harus"
   },
   "あがなわないならば": {
     "root": "あがなう",
@@ -26112,11 +26112,11 @@
   "来": {
     "root": "来る",
     "translit": "kuru",
-    "pos": "VERB",
-    "en": "come",
-    "pt": "vir",
-    "es": "venir",
-    "id": "datang"
+    "pos": "VERB/AUX",
+    "en": "to come; to arrive",
+    "pt": "vir; chegar",
+    "es": "venir; llegar",
+    "id": "datang; tiba"
   },
   "初物": {
     "root": "初物",
@@ -26202,10 +26202,10 @@
   "ほふられる": {
     "root": "ほふる",
     "translit": "hofurareru",
-    "pos": "VERB",
-    "en": "to be slaughtered",
+    "pos": "VERB+AUX",
+    "en": "to be slaughtered; slain",
     "pt": "ser degolado; ser imolado",
-    "es": "ser degollado; ser inmolado",
+    "es": "ser degollado; inmolado",
     "id": "disembelih"
   },
   "いっしょ": {
@@ -26773,10 +26773,10 @@
   "できなければ": {
     "root": "できる",
     "translit": "dekinakereba",
-    "pos": "VERB",
-    "en": "if unable; unless one can",
+    "pos": "VERB+AUX+SCONJ",
+    "en": "if unable; if cannot",
     "pt": "se não puder",
-    "es": "si no puede",
+    "es": "si no pudiere",
     "id": "jika tidak dapat"
   },
   "不実": {
@@ -27133,11 +27133,11 @@
   "だけ": {
     "root": "だけ",
     "translit": "dake",
-    "pos": "PART",
-    "en": "only",
-    "pt": "apenas",
-    "es": "solo",
-    "id": "hanya"
+    "pos": "PART/ADV",
+    "en": "only; just; as much as",
+    "pt": "apenas; somente",
+    "es": "solo; solamente",
+    "id": "hanya; saja"
   },
   "受け取る": {
     "root": "受け取る",
@@ -27341,10 +27341,10 @@
   "ささげられる": {
     "root": "ささげる",
     "translit": "sasagerareru",
-    "pos": "VERB",
-    "en": "be offered; be presented",
-    "pt": "ser oferecido; ser apresentado",
-    "es": "ser ofrecido; ser presentado",
+    "pos": "VERB+AUX",
+    "en": "to be offered; can offer",
+    "pt": "ser oferecido; poder oferecer",
+    "es": "ser ofrecido",
     "id": "dipersembahkan"
   },
   "進んで": {
@@ -27449,10 +27449,10 @@
   "どこ": {
     "root": "どこ",
     "translit": "doko",
-    "pos": "PRON",
+    "pos": "PRON/ADV",
     "en": "where",
-    "pt": "onde",
-    "es": "dónde",
+    "pt": "onde; em que lugar",
+    "es": "dónde; donde",
     "id": "di mana"
   },
   "居住地": {
@@ -27722,10 +27722,10 @@
   "ほふられた": {
     "root": "ほふる",
     "translit": "hofurareta",
-    "pos": "VERB",
+    "pos": "VERB+AUX",
     "en": "was slaughtered; was slain",
     "pt": "foi degolado; foi imolado",
-    "es": "fue degollado; inmolado",
+    "es": "fue degollado; fue inmolado",
     "id": "disembelih"
   },
   "きよめ": {
@@ -28153,13 +28153,13 @@
     "id": "terjadi"
   },
   "よって": {
-    "root": "よる",
+    "root": "因る",
     "translit": "yotte",
     "pos": "ADP/VERB",
     "en": "by; through; according to; therefore",
     "pt": "por; mediante; conforme; portanto",
     "es": "por; mediante; conforme; por tanto",
-    "id": "oleh; melalui; menurut; oleh karena itu"
+    "id": "oleh; melalui; karena itu"
   },
   "焼かれた": {
     "root": "焼く",
@@ -28398,20 +28398,20 @@
   "です": {
     "root": "です",
     "translit": "desu",
-    "pos": "AUX",
+    "pos": "AUX/VERB",
     "en": "is; am; are",
     "pt": "é; sou; são; está",
-    "es": "es; soy; son; está",
+    "es": "es; soy; son",
     "id": "adalah"
   },
   "いたら": {
     "root": "いる",
     "translit": "itara",
-    "pos": "VERB",
-    "en": "if present; if staying",
+    "pos": "VERB+AUX",
+    "en": "if there is; if present",
     "pt": "se estiver; se houver",
-    "es": "si está; si hubiera",
-    "id": "jika ada; jika tinggal"
+    "es": "si está; si estuviera",
+    "id": "jika berada"
   },
   "こころ": {
     "root": "心",
@@ -28445,13 +28445,13 @@
     "id": "terpenuhi; berkenan"
   },
   "でしょう": {
-    "root": "でしょう",
+    "root": "です",
     "translit": "deshou",
-    "pos": "AUX",
-    "en": "will be; probably; shall be",
+    "pos": "AUX+AUX",
+    "en": "will be; probably",
     "pt": "será; há de ser; provavelmente",
-    "es": "será; habrá de ser; probablemente",
-    "id": "akan; barangkali"
+    "es": "será; probablemente",
+    "id": "akan; mungkin"
   },
   "地上": {
     "root": "地上",
@@ -28708,11 +28708,11 @@
   "かけられて": {
     "root": "かける",
     "translit": "kakerarete",
-    "pos": "VERB",
-    "en": "being hung; being placed upon",
+    "pos": "VERB+AUX",
+    "en": "being hanged; being placed upon",
     "pt": "sendo pendurado",
     "es": "siendo colgado",
-    "id": "digantung"
+    "id": "digantungkan"
   },
   "食用": {
     "root": "食用",
@@ -28823,11 +28823,11 @@
   "きよめられる": {
     "root": "きよめる",
     "translit": "kiyomerareru",
-    "pos": "VERB",
-    "en": "be purified",
+    "pos": "VERB+AUX",
+    "en": "to be purified; cleansed",
     "pt": "ser purificado",
     "es": "ser purificado",
-    "id": "disucikan"
+    "id": "ditahirkan; disucikan"
   },
   "産む": {
     "root": "産む",
@@ -29065,13 +29065,13 @@
     "id": "terhalang"
   },
   "かぎり": {
-    "root": "限り",
+    "root": "かぎり",
     "translit": "kagiri",
-    "pos": "NOUN",
-    "en": "forever; limit",
-    "pt": "para sempre; limite",
-    "es": "para siempre; límite",
-    "id": "selamanya; batas"
+    "pos": "NOUN/SCONJ",
+    "en": "limit; as long as; forever",
+    "pt": "limite; enquanto; para sempre",
+    "es": "límite; mientras; para siempre",
+    "id": "batas; selama; selamanya"
   },
   "変われば": {
     "root": "変わる",
@@ -29139,11 +29139,11 @@
   "おらず": {
     "root": "おる",
     "translit": "orazu",
-    "pos": "VERB",
-    "en": "not being; not staying",
-    "pt": "não estando",
+    "pos": "VERB+AUX",
+    "en": "not being; not existing",
+    "pt": "não estando; não existindo",
     "es": "no estando",
-    "id": "tidak berada"
+    "id": "tidak ada"
   },
   "薄れて": {
     "root": "薄れる",
@@ -29184,11 +29184,11 @@
   "あと": {
     "root": "あと",
     "translit": "ato",
-    "pos": "NOUN",
-    "en": "after; behind; trace; remainder",
+    "pos": "NOUN/ADP/ADV",
+    "en": "after; behind; trace; rest",
     "pt": "depois; atrás; rastro; resto",
     "es": "después; detrás; rastro",
-    "id": "setelah; belakang; jejak",
+    "id": "sesudah; belakang; jejak",
     "pos_counts": {
       "名詞": 1,
       "NOUN": 2
@@ -29710,13 +29710,13 @@
     "id": "menutup"
   },
   "おく": {
-    "root": "置く; 奥",
+    "root": "おく",
     "translit": "oku",
-    "pos": "VERB/NOUN",
-    "en": "put; place; interior",
+    "pos": "VERB/AUX/NOUN",
+    "en": "to put; to place; interior",
     "pt": "colocar; pôr; interior",
-    "es": "colocar; poner; interior",
-    "id": "meletakkan; menaruh; bagian dalam"
+    "es": "poner; interior",
+    "id": "meletakkan; bagian dalam"
   },
   "投げ捨てる": {
     "root": "投げ捨てる",
@@ -29989,7 +29989,7 @@
   "さわられた": {
     "root": "さわる",
     "translit": "sawarareta",
-    "pos": "VERB",
+    "pos": "VERB+AUX",
     "en": "was touched",
     "pt": "foi tocado",
     "es": "fue tocado",
@@ -30140,10 +30140,10 @@
     "id": "kauberitahukan"
   },
   "かって": {
-    "root": "かつ",
+    "root": "勝つ",
     "translit": "katte",
     "pos": "VERB/NOUN",
-    "en": "winning; buying; one's own will",
+    "en": "winning; buying; one's own way",
     "pt": "vencendo; comprando; vontade própria",
     "es": "venciendo; comprando; propia voluntad",
     "id": "menang; membeli; kehendak sendiri"
@@ -32410,11 +32410,11 @@
   "ならず": {
     "root": "なる",
     "translit": "narazu",
-    "pos": "VERB",
+    "pos": "VERB+AUX",
     "en": "not becoming; not only",
     "pt": "não se tornando; não só",
-    "es": "sin llegar a ser; no solo",
-    "id": "tidak menjadi; bukan hanya"
+    "es": "no llegando a ser; no solo",
+    "id": "tidak menjadi; tidak hanya"
   },
   "殺した": {
     "root": "殺す",
@@ -32491,9 +32491,9 @@
   "しなかった": {
     "root": "する",
     "translit": "shinakatta",
-    "pos": "VERB",
-    "en": "did not",
-    "pt": "não fez",
+    "pos": "VERB+AUX",
+    "en": "did not do",
+    "pt": "não fez; não realizou",
     "es": "no hizo",
     "id": "tidak melakukan"
   },
@@ -33214,11 +33214,11 @@
   "なれば": {
     "root": "なる",
     "translit": "nareba",
-    "pos": "VERB/AUX",
-    "en": "if it becomes; if it be",
+    "pos": "VERB/AUX+SCONJ",
+    "en": "if it becomes; if it is",
     "pt": "se se tornar; se for",
-    "es": "si llega a ser; si es",
-    "id": "jika menjadi; apabila"
+    "es": "si llega a ser; si fuere",
+    "id": "jika menjadi"
   },
   "身代金": {
     "root": "身代金",
@@ -34304,11 +34304,11 @@
   "よらなければ": {
     "root": "よる",
     "translit": "yoranakereba",
-    "pos": "VERB",
-    "en": "unless by; unless through",
-    "pt": "a menos que por",
-    "es": "a menos que por",
-    "id": "jika tidak melalui"
+    "pos": "VERB+AUX+SCONJ",
+    "en": "unless by; except through",
+    "pt": "a não ser por; a menos que por",
+    "es": "sino por; a menos que por",
+    "id": "kecuali oleh; kalau tidak melalui"
   },
   "初子": {
     "root": "初子",
@@ -37437,10 +37437,10 @@
   "なれ": {
     "root": "なる",
     "translit": "nare",
-    "pos": "VERB",
-    "en": "become",
+    "pos": "VERB/AUX",
+    "en": "become; be",
     "pt": "torna-te; sê",
-    "es": "vuélvete; sé",
+    "es": "hazte; sé",
     "id": "jadilah"
   },
   "妊娠": {
@@ -38636,8 +38636,8 @@
   "かけられた": {
     "root": "かける",
     "translit": "kakerareta",
-    "pos": "VERB",
-    "en": "was hung; was placed upon",
+    "pos": "VERB+AUX",
+    "en": "was hanged; was hung",
     "pt": "foi pendurado; foi posto sobre",
     "es": "fue colgado",
     "id": "digantung"
@@ -39284,7 +39284,7 @@
   "せず": {
     "root": "する",
     "translit": "sezu",
-    "pos": "VERB",
+    "pos": "VERB+AUX",
     "en": "without doing",
     "pt": "sem fazer",
     "es": "sin hacer",
@@ -39858,11 +39858,11 @@
   "なかった": {
     "root": "ない",
     "translit": "nakatta",
-    "pos": "AUX/ADJ",
+    "pos": "AUX+AUX/ADJ+AUX",
     "en": "was not; did not exist",
     "pt": "não era; não havia; não foi",
     "es": "no era; no había; no fue",
-    "id": "tidak ada; bukan"
+    "id": "tidak ada; tidak"
   },
   "入ろう": {
     "root": "入る",
@@ -41130,13 +41130,13 @@
     "id": "Sheromito"
   },
   "いい": {
-    "root": "良い",
+    "root": "いい",
     "translit": "ii",
-    "pos": "ADJ",
-    "en": "good; said",
-    "pt": "bom; disse",
-    "es": "bueno; dijo",
-    "id": "baik; berkata",
+    "pos": "ADJ/VERB",
+    "en": "good; said; called",
+    "pt": "bom; disse; chamava-se",
+    "es": "bueno; dijo; se llamaba",
+    "id": "baik; berkata; bernama",
     "pos_counts": {
       "動詞": 1,
       "VERB": 27
@@ -42687,11 +42687,11 @@
   "たとえ": {
     "root": "たとえ",
     "translit": "tatoe",
-    "pos": "NOUN",
-    "en": "parable",
-    "pt": "parábola",
-    "es": "parábola",
-    "id": "perumpamaan"
+    "pos": "NOUN/ADV",
+    "en": "parable; proverb; even if",
+    "pt": "parábola; provérbio; ainda que",
+    "es": "parábola; proverbio; aunque",
+    "id": "perumpamaan; amsal; sekalipun"
   },
   "連れ去って": {
     "root": "連れ去る",
@@ -43411,7 +43411,7 @@
     "root": "ば",
     "def": "",
     "translit": "ba",
-    "pos": "SCONJ",
+    "pos": "SCONJ/PART",
     "pos_counts": {
       "SCONJ": 630,
       "NOUN": 3
@@ -43426,7 +43426,7 @@
     "en": "if; when",
     "pt": "se; quando",
     "es": "si; cuando",
-    "id": "jika; kalau"
+    "id": "jika; apabila"
   },
   "んさい": {
     "root": "燔祭",
@@ -44540,10 +44540,10 @@
     "id": "makanan binatang; umpan"
   },
   "え": {
-    "root": "得る",
+    "root": "える",
     "def": "",
     "translit": "e",
-    "pos": "VERB",
+    "pos": "VERB/NOUN",
     "pos_counts": {
       "VERB": 13,
       "NOUN": 9
@@ -44555,8 +44555,8 @@
       "5:5",
       "5:17"
     ],
-    "en": "to obtain; handle",
-    "pt": "obter; cabo",
+    "en": "obtain; handle; hilt",
+    "pt": "obter; alcançar; cabo",
     "es": "obtener; mango",
     "id": "memperoleh; gagang"
   },
@@ -46481,10 +46481,10 @@
     "id": "tabir"
   },
   "なか": {
-    "root": "中",
+    "root": "なか",
     "def": "",
     "translit": "naka",
-    "pos": "NOUN",
+    "pos": "NOUN/ADP",
     "verses": [
       "4:7",
       "4:18",
@@ -46494,8 +46494,8 @@
     ],
     "en": "inside; middle; among",
     "pt": "dentro; meio; entre",
-    "es": "dentro; medio; entre",
-    "id": "dalam; tengah; antara"
+    "es": "dentro; en medio; entre",
+    "id": "di dalam; di tengah"
   },
   "くん": {
     "root": "くむ",
@@ -46636,7 +46636,7 @@
     "root": "清い",
     "def": "",
     "translit": "kiyoi",
-    "pos": "ADJ",
+    "pos": "ADJ/NOUN",
     "pos_counts": {
       "PROPN": 73,
       "NOUN": 1
@@ -46649,10 +46649,10 @@
       "8:6",
       "8:15"
     ],
-    "en": "clean; pure; holy",
+    "en": "pure; clean; holy",
     "pt": "limpo; puro; santo",
     "es": "limpio; puro; santo",
-    "id": "tahir; suci; bersih"
+    "id": "bersih; murni; kudus"
   },
   "ばしょ": {
     "root": "場所",
@@ -47787,7 +47787,7 @@
     "root": "対",
     "def": "",
     "translit": "tai",
-    "pos": "NOUN/VERB",
+    "pos": "ADP/NOUN/VERB",
     "verses": [
       "5:21",
       "20:26",
@@ -47797,7 +47797,7 @@
     "en": "against; toward; pair",
     "pt": "contra; para com; par",
     "es": "contra; hacia; par",
-    "id": "terhadap; melawan; pasang"
+    "id": "terhadap; lawan; pasang"
   },
   "たいして": {
     "root": "対して",
@@ -48018,7 +48018,7 @@
     "root": "偽る",
     "def": "",
     "translit": "itsuwaru",
-    "pos": "VERB/NOUN",
+    "pos": "VERB/ADJ/NOUN",
     "pos_counts": {
       "NOUN": 3,
       "ADV": 1
@@ -48029,7 +48029,7 @@
       "19:11",
       "19:12"
     ],
-    "en": "deceive; lie; false",
+    "en": "to deceive; to lie; false",
     "pt": "enganar; mentir; falso",
     "es": "engañar; mentir; falso",
     "id": "menipu; berdusta; palsu"
@@ -51018,7 +51018,7 @@
     "root": "たら",
     "def": "",
     "translit": "tara",
-    "pos": "AUX",
+    "pos": "AUX/SCONJ",
     "verses": [
       "10:19"
     ],
@@ -51031,7 +51031,7 @@
     "root": "良い",
     "def": "",
     "translit": "yoi",
-    "pos": "ADJ",
+    "pos": "ADJ/NOUN",
     "pos_counts": {
       "NOUN": 3,
       "VERB": 2,
@@ -51045,10 +51045,10 @@
       "27:12",
       "27:14"
     ],
-    "en": "good; fine; righteous",
+    "en": "good; upright; fine",
     "pt": "bom; belo; reto",
-    "es": "bueno; bello; recto",
-    "id": "baik"
+    "es": "bueno; recto",
+    "id": "baik; benar"
   },
   "よし": {
     "root": "良し",
@@ -53170,17 +53170,17 @@
     "id": "berubah"
   },
   "ひょう": {
-    "root": "評; 豹",
+    "root": "雹",
     "def": "",
     "translit": "hyou",
     "pos": "NOUN",
     "verses": [
       "13:55"
     ],
-    "en": "counsel; judgment; leopard",
-    "pt": "conselho; julgamento; leopardo",
-    "es": "consejo; juicio; leopardo",
-    "id": "nasihat; pertimbangan; macan tutul"
+    "en": "hail; hailstones; leopard",
+    "pt": "saraiva; granizo; leopardo",
+    "es": "granizo; leopardo",
+    "id": "hujan es; macan tutul"
   },
   "腐": {
     "root": "腐る",
@@ -53482,7 +53482,7 @@
     "root": "貧しい",
     "def": "",
     "translit": "mazushii",
-    "pos": "ADJ",
+    "pos": "ADJ/NOUN",
     "verses": [
       "14:21",
       "19:10",
@@ -53493,7 +53493,7 @@
     "en": "poor; needy",
     "pt": "pobre; necessitado",
     "es": "pobre; necesitado",
-    "id": "miskin; melarat"
+    "id": "miskin; orang miskin"
   },
   "まずしく": {
     "root": "まずしく",
@@ -54510,7 +54510,7 @@
   "やどっ": {
     "root": "宿る",
     "def": "",
-    "translit": "yado'",
+    "translit": "yadot",
     "pos": "VERB",
     "verses": [
       "16:29",
@@ -54518,10 +54518,10 @@
       "25:6",
       "25:45"
     ],
-    "en": "lodged; sojourned",
-    "pt": "hospedou-se; peregrinou",
-    "es": "se hospedó; peregrinó",
-    "id": "menginap; menumpang"
+    "en": "to dwell; to lodge; to abide",
+    "pt": "habitar; morar; hospedar-se",
+    "es": "habitar; morar; hospedarse",
+    "id": "tinggal; berdiam"
   },
   "きりゅう": {
     "root": "寄留",
@@ -57319,14 +57319,14 @@
     "root": "若い",
     "def": "",
     "translit": "wakai",
-    "pos": "ADJ",
+    "pos": "ADJ/NOUN",
     "verses": [
       "23:18"
     ],
-    "en": "young",
+    "en": "young; youth",
     "pt": "jovem; moço",
     "es": "joven; mozo",
-    "id": "muda"
+    "id": "muda; orang muda"
   },
   "ひとし": {
     "root": "等しい",
@@ -58175,18 +58175,18 @@
     "id": "bertambah; memperbanyak"
   },
   "まし": {
-    "root": "ます",
+    "root": "まし",
     "def": "",
     "translit": "mashi",
-    "pos": "AUX",
+    "pos": "ADJ/NOUN",
     "verses": [
       "25:16",
       "26:9"
     ],
-    "en": "did; increased",
-    "pt": "fez; aumentou",
-    "es": "hizo; aumentó",
-    "id": "telah; bertambah"
+    "en": "better; preferable",
+    "pt": "melhor; preferível",
+    "es": "mejor; preferible",
+    "id": "lebih baik"
   },
   "すくない": {
     "root": "少ない",

@@ -619,18 +619,19 @@
   },
   "antes": {
     "root": "antes",
-    "en": "before",
+    "en": "before; rather",
     "translit": "antes",
     "pt": "antes",
-    "id": "sebelum",
-    "pos": "ADV",
+    "id": "sebelum; lebih dahulu",
+    "pos": "ADV/ADP",
     "verses": [
       "1:4",
       "3:3",
       "4:32",
       "5:4",
       "5:18"
-    ]
+    ],
+    "es": "antes"
   },
   "creación": {
     "root": "creación",
@@ -674,9 +675,9 @@
     "translit": "para",
     "en": "for; to; in order to",
     "pt": "para; a fim de",
-    "es": "para",
-    "id": "untuk; bagi",
-    "pos": "ADP",
+    "es": "para; a fin de",
+    "id": "untuk; bagi; supaya",
+    "pos": "ADP/SCONJ",
     "verses": [
       "1:4",
       "1:5",
@@ -801,8 +802,8 @@
     "en": "as; like; how",
     "translit": "como",
     "pt": "como",
-    "id": "seperti; sebagaimana; bagaimana",
-    "pos": "SCONJ/ADV",
+    "id": "seperti; sebagaimana",
+    "pos": "ADP/ADV/SCONJ",
     "verses": [
       "1:10",
       "3:3",
@@ -1096,10 +1097,10 @@
   "dio": {
     "root": "dar",
     "translit": "dio",
-    "en": "gave",
+    "en": "he gave; she gave",
     "pt": "deu",
     "es": "dio",
-    "id": "memberi",
+    "id": "ia memberi",
     "pos": "VERB",
     "verses": [
       "1:22",
@@ -1147,10 +1148,10 @@
   "hizo": {
     "root": "hacer",
     "translit": "hizo",
-    "en": "he made; did",
+    "en": "he made; he did",
     "pt": "fez",
     "es": "hizo",
-    "id": "ia membuat; melakukan",
+    "id": "ia membuat; ia berbuat",
     "pos": "VERB",
     "verses": [
       "1:6",
@@ -1610,13 +1611,13 @@
     "pos": "AUX/VERB"
   },
   "puesto": {
-    "root": "poner; puesto",
-    "en": "placed; set; post; position",
+    "root": "poner",
+    "en": "placed; put; post",
     "translit": "puesto",
-    "pt": "posto",
-    "id": "diletakkan; jabatan; tempat",
+    "pt": "posto; colocado",
+    "id": "ditempatkan; ditaruh",
     "es": "puesto",
-    "pos": "VERB/NOUN"
+    "pos": "VERB/ADJ/NOUN"
   },
   "nuestra": {
     "root": "nuestro",
@@ -1717,10 +1718,11 @@
   "trajo": {
     "root": "traer",
     "translit": "trajo",
-    "en": "brought",
+    "en": "he brought",
     "pt": "trouxe",
     "es": "trajo",
-    "id": "membawa"
+    "id": "ia membawa",
+    "pos": "VERB"
   },
   "salvación": {
     "root": "salvación",
@@ -1761,11 +1763,11 @@
     "id": "percaya"
   },
   "fueron": {
-    "root": "ser; ir",
-    "en": "they were; they went",
+    "root": "ser",
+    "en": "were; went",
     "translit": "fueron",
     "pt": "foram",
-    "id": "mereka adalah; mereka pergi",
+    "id": "adalah; mereka pergi",
     "es": "fueron",
     "pos": "AUX/VERB"
   },
@@ -1776,11 +1778,11 @@
     "pt": "marcado"
   },
   "sello": {
-    "root": "sello; sellar",
+    "root": "sello",
     "translit": "sello",
     "en": "seal; signet; I seal",
-    "pt": "selo; selo eu",
-    "id": "meterai; cap; aku memeteraikan",
+    "pt": "selo; sinete",
+    "id": "meterai; memeteraikan",
     "es": "sello",
     "pos": "NOUN/VERB"
   },
@@ -2020,11 +2022,13 @@
     ]
   },
   "tienen": {
-    "root": "tienen",
+    "root": "tener",
     "en": "they have",
     "translit": "tienen",
     "pt": "têm",
-    "id": "memiliki"
+    "id": "mereka mempunyai",
+    "es": "tienen",
+    "pos": "VERB/AUX"
   },
   "demuestran": {
     "root": "demuestran",
@@ -2239,7 +2243,7 @@
     "pt": "iluminados",
     "es": "iluminados",
     "id": "diterangi",
-    "pos": "VERB"
+    "pos": "VERB/ADJ"
   },
   "ojos": {
     "root": "ojo",
@@ -2468,11 +2472,11 @@
   "muertos": {
     "root": "morir",
     "translit": "muertos",
-    "en": "dead; the dead",
+    "en": "dead",
     "pt": "mortos",
     "es": "muertos",
-    "id": "mati; orang-orang mati",
-    "pos": "ADJ/NOUN",
+    "id": "mati; orang mati",
+    "pos": "VERB/ADJ/NOUN",
     "pos_counts": {
       "NOUN": 3,
       "ADJ": 1
@@ -3132,11 +3136,11 @@
   "aun": {
     "root": "aun",
     "translit": "aun",
-    "en": "even",
-    "pt": "mesmo; até",
-    "es": "aun; incluso",
-    "id": "bahkan",
-    "pos": "ADV",
+    "en": "even; still",
+    "pt": "mesmo; até; ainda",
+    "es": "aun",
+    "id": "bahkan; pun",
+    "pos": "ADV/CCONJ",
     "pos_counts": {
       "ADV": 2,
       "NOUN": 1
@@ -3153,7 +3157,8 @@
     "en": "we were",
     "pt": "estávamos",
     "es": "estábamos",
-    "id": "kami ada"
+    "id": "kami sedang",
+    "pos": "AUX/VERB"
   },
   "han": {
     "root": "haber",
@@ -3488,12 +3493,12 @@
   },
   "incircuncisos": {
     "root": "incircunciso",
-    "en": "uncircumcised",
+    "en": "uncircumcised; the uncircumcised",
     "translit": "incircuncisos",
-    "pt": "incircuncisos",
+    "pt": "incircuncisos; os incircuncisos",
     "es": "incircuncisos",
-    "id": "tidak bersunat",
-    "pos": "ADJ"
+    "id": "orang tak bersunat",
+    "pos": "ADJ/NOUN"
   },
   "aquellos": {
     "root": "aquel",
@@ -3840,11 +3845,11 @@
   "mismo": {
     "root": "mismo",
     "translit": "mismo",
-    "en": "same; very; himself",
+    "en": "same; himself; itself",
     "pt": "mesmo",
     "es": "mismo",
     "id": "sama; sendiri",
-    "pos": "DET/ADJ",
+    "pos": "DET/ADJ/PRON",
     "pos_counts": {
       "ADJ": 9,
       "PRON": 3,
@@ -3961,13 +3966,13 @@
     "id": "kematian"
   },
   "vino": {
-    "root": "vino; venir",
+    "root": "venir",
     "translit": "vino",
-    "en": "wine; came",
-    "pt": "vinho; veio",
+    "en": "he came; wine",
+    "pt": "veio; vinho",
     "es": "vino",
-    "id": "anggur; datang",
-    "pos": "NOUN/VERB",
+    "id": "ia datang; anggur",
+    "pos": "VERB/NOUN",
     "pos_counts": {
       "VERB": 1,
       "NOUN": 1
@@ -3991,7 +3996,7 @@
     "pt": "perto; próximo; cerca",
     "es": "cerca",
     "id": "dekat; pagar",
-    "pos": "ADV/NOUN",
+    "pos": "ADV/ADP/NOUN",
     "verses": [
       "2:17"
     ]
@@ -4470,12 +4475,12 @@
   },
   "junto": {
     "root": "junto",
-    "en": "beside; at",
+    "en": "next to; beside; together",
     "translit": "junto",
-    "id": "di dekat",
-    "pt": "junto",
+    "id": "di dekat; bersama",
+    "pt": "junto; próximo; ao lado de",
     "es": "junto",
-    "pos": "ADJ"
+    "pos": "ADJ/ADP/ADV"
   },
   "beneficiarios": {
     "root": "beneficiarios",
@@ -4486,11 +4491,11 @@
   "misma": {
     "root": "mismo",
     "translit": "misma",
-    "en": "same; very; herself",
+    "en": "same; herself; itself",
     "pt": "mesma",
     "es": "misma",
     "id": "sama; sendiri",
-    "pos": "DET/ADJ",
+    "pos": "DET/ADJ/PRON",
     "verses": [
       "4:4"
     ]
@@ -4531,11 +4536,11 @@
     "pos": "NOUN/ADJ"
   },
   "fue": {
-    "root": "ser; ir",
+    "root": "ser",
     "en": "was; went",
     "translit": "fue",
     "pt": "foi",
-    "id": "adalah; pergi",
+    "id": "adalah; ia pergi",
     "color": "#ff6b6b",
     "pos": "AUX/VERB",
     "verses": [
@@ -4922,14 +4927,16 @@
     ]
   },
   "arraigados": {
-    "root": "arraigados",
-    "en": "arraigado",
+    "root": "arraigar",
+    "en": "rooted",
     "translit": "arraigados",
     "pt": "arraigados",
-    "pos": "ADJ",
+    "pos": "VERB/ADJ",
     "verses": [
       "3:17"
-    ]
+    ],
+    "es": "arraigados",
+    "id": "berakar"
   },
   "cimentados": {
     "root": "cimentar",
@@ -4994,12 +5001,12 @@
   },
   "profundo": {
     "root": "profundo",
-    "en": "deep",
+    "en": "deep; depth",
     "translit": "profundo",
-    "pt": "profundo",
-    "id": "dalam",
+    "pt": "profundo; abismo",
+    "id": "dalam; jurang",
     "es": "profundo",
-    "pos": "ADJ"
+    "pos": "ADJ/NOUN"
   },
   "sobrepasa": {
     "root": "sobrepasa",
@@ -5023,13 +5030,13 @@
     ]
   },
   "llenos": {
-    "root": "lleno",
+    "root": "llenar",
     "translit": "llenos",
     "en": "full; filled",
     "pt": "cheios",
     "es": "llenos",
     "id": "penuh",
-    "pos": "ADJ",
+    "pos": "ADJ/VERB",
     "pos_counts": {
       "NOUN": 1,
       "ADJ": 1
@@ -5059,12 +5066,12 @@
   },
   "podamos": {
     "root": "poder",
-    "en": "we may; we can",
+    "en": "we may; can",
     "translit": "podamos",
     "pt": "possamos",
-    "id": "kami dapat; kita dapat",
+    "id": "kita dapat",
     "es": "podamos",
-    "pos": "AUX"
+    "pos": "AUX/VERB"
   },
   "imaginarnos": {
     "root": "imaginarnos",
@@ -5150,12 +5157,12 @@
     "pos": "AUX/VERB"
   },
   "preso": {
-    "root": "preso",
-    "en": "prisoner; imprisoned",
+    "root": "prender",
+    "en": "prisoner; bound; taken",
     "translit": "preso",
-    "id": "tawanan; ditawan",
-    "pt": "preso",
-    "pos": "ADJ",
+    "id": "tawanan; terbelenggu",
+    "pt": "preso; prisioneiro",
+    "pos": "ADJ/NOUN/VERB",
     "verses": [
       "4:1"
     ],
@@ -5442,13 +5449,13 @@
     ]
   },
   "repartido": {
-    "root": "repartido",
-    "en": "divided",
+    "root": "repartir",
+    "en": "divided; apportioned",
     "translit": "repartido",
-    "pt": "repartido",
-    "id": "dibagi-bagi",
+    "pt": "repartido; dividido",
+    "id": "dibagikan",
     "es": "repartido",
-    "pos": "ADJ"
+    "pos": "VERB/ADJ"
   },
   "dones": {
     "root": "don",
@@ -5528,11 +5535,13 @@
     ]
   },
   "quiere": {
-    "root": "quiere",
-    "en": "wants",
+    "root": "querer",
+    "en": "wants; wishes",
     "translit": "quiere",
     "pt": "quer",
-    "id": "ingin"
+    "id": "mau; ingin",
+    "es": "quiere",
+    "pos": "AUX/VERB"
   },
   "descendió": {
     "root": "descender",
@@ -5921,12 +5930,12 @@
   },
   "ajustado": {
     "root": "ajustar",
-    "en": "fitted; adjusted",
+    "en": "fitted; overlaid evenly",
     "translit": "ajustado",
     "id": "dipasang pas; disesuaikan",
     "pt": "ajustado; encaixado",
-    "es": "ajustado; encajado",
-    "pos": "VERB"
+    "es": "ajustado",
+    "pos": "VERB/ADJ"
   },
   "ligamentos": {
     "root": "ligamento",
@@ -6046,16 +6055,16 @@
     "pos": "VERB/ADJ"
   },
   "alejados": {
-    "root": "alejado",
-    "en": "drawn away",
+    "root": "alejar",
+    "en": "drawn away; distanced",
     "translit": "alejados",
     "pt": "afastados",
-    "pos": "ADJ",
+    "pos": "VERB/ADJ",
     "verses": [
       "2:12"
     ],
     "es": "alejados",
-    "id": "terpancing jauh"
+    "id": "terjauhkan"
   },
   "proviene": {
     "root": "provenir",
@@ -6310,13 +6319,13 @@
     "pos": "VERB+PRON"
   },
   "creada": {
-    "root": "creado",
-    "en": "created",
+    "root": "crear",
+    "en": "criada",
     "translit": "creada",
     "pt": "criada",
     "es": "creada",
-    "id": "ciptaan",
-    "pos": "ADJ"
+    "id": "criada",
+    "pos": "VERB/ADJ"
   },
   "imagen": {
     "root": "imagen",
@@ -6558,10 +6567,11 @@
   "tener": {
     "root": "tener",
     "translit": "tener",
-    "en": "to have",
-    "pt": "ter",
-    "es": "tener",
-    "id": "memiliki; mengingat"
+    "en": "to have; hold; must",
+    "pt": "ter; possuir",
+    "es": "tener; poseer",
+    "id": "mempunyai; memiliki; harus",
+    "pos": "VERB/AUX"
   },
   "compartir": {
     "root": "compartir",
@@ -6576,12 +6586,12 @@
   },
   "necesitados": {
     "root": "necesitado",
-    "en": "needy; poor",
+    "en": "needy; the needy",
     "translit": "necesitados",
-    "id": "orang-orang miskin; yang berkekurangan",
+    "id": "orang-orang miskin",
     "pt": "necessitados; pobres",
     "es": "necesitados; pobres",
-    "pos": "ADJ"
+    "pos": "ADJ/NOUN/VERB"
   },
   "eviten": {
     "root": "eviten",
@@ -7060,11 +7070,11 @@
   "avaro": {
     "root": "avaro",
     "translit": "avaro",
-    "en": "miserly; stingy",
+    "en": "greedy; covetous person",
     "pt": "avarento; cobiçoso",
     "es": "avaro",
-    "id": "orang kikir",
-    "pos": "ADJ",
+    "id": "orang kikir; tamak",
+    "pos": "ADJ/NOUN",
     "verses": [
       "5:5"
     ]
@@ -7098,10 +7108,11 @@
   "tendrá": {
     "root": "tener",
     "translit": "tendrá",
-    "en": "shall have; will embrace",
+    "en": "shall have; will have",
     "pt": "terá",
     "es": "tendrá",
-    "id": "akan mempunyai"
+    "id": "akan mempunyai",
+    "pos": "VERB/AUX"
   },
   "reino": {
     "root": "reino",
@@ -7241,22 +7252,22 @@
     "pt": "comprovar"
   },
   "agrada": {
-    "root": "agradar",
+    "root": "agrar",
     "translit": "agrada",
-    "en": "pleases; delights",
+    "en": "agrada; agrada-se",
     "pt": "agrada; agrada-se",
     "es": "agrada",
-    "id": "berkenan; menyenangkan",
-    "pos": "VERB"
+    "id": "agrada; agrada-se",
+    "pos": "VERB/ADJ"
   },
   "tengan": {
     "root": "tener",
-    "en": "may have",
+    "en": "they may have",
     "translit": "tengan",
     "pt": "tenham",
-    "id": "memiliki",
+    "id": "mereka mempunyai",
     "es": "tengan",
-    "pos": "VERB"
+    "pos": "VERB/AUX"
   },
   "nada": {
     "root": "nada",
@@ -8260,12 +8271,12 @@
     ]
   },
   "respeto": {
-    "root": "respeto; respetar",
+    "root": "respeto",
     "translit": "respeto",
-    "en": "respect; regard; I respect",
-    "pt": "respeito; consideração; respeito eu",
+    "en": "respect; regard",
+    "pt": "respeito; consideração",
     "es": "respeto",
-    "id": "rasa hormat; aku menghormati",
+    "id": "hormat; penghargaan",
     "pos": "NOUN/VERB"
   },
   "temor": {
@@ -8310,15 +8321,16 @@
     "id": "melihat"
   },
   "quieren": {
-    "root": "quieren",
-    "en": "want",
+    "root": "querer",
+    "en": "they want; desire",
     "translit": "quieren",
-    "pt": "querem",
-    "id": "menginginkan",
-    "pos": "VERB",
+    "pt": "querem; desejam",
+    "id": "mereka mau; menghendaki",
+    "pos": "AUX/VERB",
     "verses": [
       "6:6"
-    ]
+    ],
+    "es": "quieren; desean"
   },
   "ganarse": {
     "root": "ganarse",
@@ -8445,12 +8457,12 @@
     "pt": "ameaçar"
   },
   "amo": {
-    "root": "amo; amar",
+    "root": "amo",
     "translit": "amo",
     "en": "master; lord; I love",
-    "pt": "amo; senhor; amo eu",
+    "pt": "amo; senhor",
     "es": "amo",
-    "id": "tuan; majikan; aku mengasihi",
+    "id": "tuan; aku mengasihi",
     "pos": "NOUN/VERB"
   },
   "favoritismos": {
@@ -8498,12 +8510,12 @@
   },
   "frente": {
     "root": "frente",
-    "en": "forehead; front",
+    "en": "front; opposite; forehead",
     "translit": "frente",
-    "id": "dahi; depan",
-    "pt": "testa; frente",
+    "id": "depan; berhadapan; dahi",
+    "pt": "frente; diante de; testa",
     "es": "frente",
-    "pos": "NOUN"
+    "pos": "NOUN/ADV"
   },
   "lucha": {
     "root": "lucha; luchar",
@@ -8738,10 +8750,11 @@
   "encendidas": {
     "root": "encender",
     "translit": "encendidas",
-    "en": "offerings made by fire; burned",
+    "en": "burned; kindled",
     "pt": "queimadas; acesas",
     "es": "encendidas",
-    "id": "korban api-apian"
+    "id": "dibakar; dinyalakan",
+    "pos": "VERB/ADJ"
   },
   "maligno": {
     "root": "maligno",
@@ -8897,10 +8910,11 @@
   "querido": {
     "root": "querer",
     "translit": "querido",
-    "en": "desired; loved",
+    "en": "desired; wanted",
     "pt": "desejado; querido",
     "es": "querido",
-    "id": "kuingini"
+    "id": "dikehendaki",
+    "pos": "VERB/ADJ"
   },
   "hermano": {
     "root": "hermano",
@@ -9104,11 +9118,13 @@
     "id": "Eliud"
   },
   "quería": {
-    "root": "quería",
+    "root": "querer",
     "translit": "quería",
-    "en": "wanted",
+    "en": "wanted; wished",
     "pt": "queria",
-    "id": "ingin"
+    "id": "ingin; mau",
+    "es": "quería",
+    "pos": "VERB/AUX"
   },
   "despertó": {
     "root": "despertó",
@@ -9325,7 +9341,7 @@
     "pt": "fariseus",
     "id": "orang-orang Farisi",
     "es": "fariseos",
-    "pos": "NOUN"
+    "pos": "PROPN/NOUN"
   },
   "tales": {
     "root": "tal",
@@ -9395,11 +9411,13 @@
     "id": "mereka membawa"
   },
   "vio": {
-    "root": "vio",
+    "root": "ver",
     "translit": "vio",
-    "en": "saw",
+    "en": "he saw; she saw",
     "pt": "viu",
-    "id": "melihat"
+    "id": "ia melihat",
+    "es": "vio",
+    "pos": "VERB"
   },
   "habían": {
     "root": "haber",
@@ -9430,10 +9448,10 @@
   "luego": {
     "root": "luego",
     "translit": "luego",
-    "en": "immediately; then; soon",
-    "pt": "logo; imediatamente; em seguida",
-    "es": "luego; enseguida",
-    "id": "segera; kemudian",
+    "en": "then; afterwards; next",
+    "pt": "depois; em seguida; então",
+    "es": "luego",
+    "id": "kemudian; lalu",
     "pos": "ADV"
   },
   "ante": {
@@ -10081,11 +10099,13 @@
     "id": "ajaib"
   },
   "maravillados": {
-    "root": "maravillados",
+    "root": "maravillar",
     "translit": "maravillados",
-    "en": "amazed",
-    "pt": "maravilhados",
-    "id": "terheran-heran"
+    "en": "amazed; marveled",
+    "pt": "maravilhados; admirados",
+    "id": "heran; takjub",
+    "es": "maravillados",
+    "pos": "VERB/ADJ"
   },
   "carpintero": {
     "root": "carpintero",
@@ -10352,12 +10372,12 @@
     "pos": "ADJ/VERB"
   },
   "trabajo": {
-    "root": "trabajo; trabajar",
+    "root": "trabajo",
     "translit": "trabajo",
-    "en": "work; labor; I work",
-    "pt": "trabalho; trabalho eu",
+    "en": "work; labor; toil",
+    "pt": "trabalho; labuta",
     "es": "trabajo",
-    "id": "pekerjaan; jerih payah; aku bekerja",
+    "id": "pekerjaan; jerih payah",
     "pos": "NOUN/VERB"
   },
   "mañana": {
@@ -10388,11 +10408,13 @@
     "pos": "PROPN"
   },
   "decidido": {
-    "root": "decidido",
+    "root": "decidir",
     "translit": "decidido",
-    "en": "decided",
+    "en": "decided; determined",
     "pt": "decidido",
-    "id": "diputuskan"
+    "id": "diputuskan",
+    "es": "decidido",
+    "pos": "VERB/ADJ"
   },
   "cría": {
     "root": "cría; criar",
@@ -10441,11 +10463,13 @@
     "id": "pembangun"
   },
   "llegado": {
-    "root": "llegado",
+    "root": "llegar",
     "translit": "llegado",
-    "en": "arrived",
+    "en": "arrived; come",
     "pt": "chegado",
-    "id": "datang"
+    "id": "tiba; datang",
+    "es": "llegado",
+    "pos": "VERB/ADJ"
   },
   "deja": {
     "root": "dejar",
@@ -10574,11 +10598,13 @@
     "id": "penodaan"
   },
   "sacudidos": {
-    "root": "sacudidos",
+    "root": "sacudir",
     "translit": "sacudidos",
-    "en": "shaken",
+    "en": "sacudidos",
     "pt": "sacudidos",
-    "id": "diguncang"
+    "id": "sacudidos",
+    "es": "sacudidos",
+    "pos": "VERB/ADJ"
   },
   "ladrón": {
     "root": "ladrón",
@@ -10590,11 +10616,13 @@
     "pos": "NOUN"
   },
   "debido": {
-    "root": "debido",
+    "root": "debir",
     "translit": "debido",
-    "en": "due",
+    "en": "devido",
     "pt": "devido",
-    "id": "semestinya"
+    "id": "devido",
+    "es": "debido",
+    "pos": "VERB/ADJ"
   },
   "insensatas": {
     "root": "insensato",
@@ -10652,22 +10680,25 @@
     "id": "bernegosiasi"
   },
   "tuve": {
-    "root": "tuve",
+    "root": "tener",
     "translit": "tuve",
     "en": "I had",
     "pt": "tive",
-    "id": "saya punya"
+    "id": "aku mempunyai",
+    "es": "tuve",
+    "pos": "VERB/AUX"
   },
   "tiene": {
-    "root": "tiene",
+    "root": "tener",
     "translit": "tiene",
-    "en": "has",
+    "en": "has; holds",
     "pt": "tem",
-    "id": "memiliki",
-    "pos": "VERB",
+    "id": "mempunyai; memiliki",
+    "pos": "VERB/AUX",
     "verses": [
       "5:5"
-    ]
+    ],
+    "es": "tiene"
   },
   "sabías": {
     "root": "saber",
@@ -10686,11 +10717,13 @@
     "id": "kamu harus"
   },
   "depositado": {
-    "root": "depositado",
+    "root": "depositar",
     "translit": "depositado",
-    "en": "deposited",
+    "en": "deposited; stored",
     "pt": "depositado",
-    "id": "disimpan"
+    "id": "disimpan",
+    "es": "depositado",
+    "pos": "VERB/ADJ"
   },
   "dénselas": {
     "root": "dénselas",
@@ -10727,9 +10760,11 @@
   "necesitado": {
     "root": "necesitado",
     "translit": "necesitado",
-    "en": "needy",
-    "pt": "necessitado",
-    "id": "membutuhkan"
+    "en": "needy; poor one",
+    "pt": "necessitado; pobre",
+    "id": "orang miskin",
+    "es": "necesitado; pobre",
+    "pos": "ADJ/NOUN/VERB"
   },
   "faltan": {
     "root": "faltar",
@@ -11002,9 +11037,9 @@
     "translit": "quiero",
     "en": "I want; I wish",
     "pt": "quero",
-    "id": "aku mau",
+    "id": "aku mau; aku ingin",
     "es": "quiero",
-    "pos": "VERB"
+    "pos": "AUX/VERB"
   },
   "adonde": {
     "root": "adonde",
@@ -11261,13 +11296,13 @@
     "id": "akan memenuhi"
   },
   "escrituras": {
-    "root": "escritura",
+    "root": "Escrituras",
     "translit": "escrituras",
-    "en": "scriptures; writings",
-    "pt": "escrituras",
-    "id": "kitab suci",
-    "es": "escrituras",
-    "pos": "NOUN"
+    "en": "Scriptures; writings",
+    "pt": "Escrituras; escrituras",
+    "id": "Kitab Suci; tulisan",
+    "es": "Escrituras",
+    "pos": "NOUN/PROPN"
   },
   "dicen": {
     "root": "decir",
@@ -11617,22 +11652,22 @@
   "mismos": {
     "root": "mismo",
     "translit": "mismos",
-    "en": "same; very; themselves",
+    "en": "same; themselves",
     "pt": "mesmos",
     "es": "mismos",
     "id": "sama; sendiri",
-    "pos": "DET/ADJ",
+    "pos": "DET/ADJ/PRON",
     "verses": [
       "5:28"
     ]
   },
   "oído": {
-    "root": "oír; oído",
+    "root": "oír",
     "translit": "oído",
-    "en": "heard; ear; hearing",
+    "en": "heard; ear",
     "pt": "ouvido",
-    "id": "didengar; telinga; pendengaran",
-    "pos": "VERB/NOUN",
+    "id": "didengar; telinga",
+    "pos": "VERB/ADJ/NOUN",
     "verses": [
       "1:13",
       "1:15",
@@ -11710,9 +11745,11 @@
   "criada": {
     "root": "criada",
     "translit": "criada",
-    "en": "maid",
-    "pt": "criada",
-    "id": "pelayan"
+    "en": "maidservant; raised",
+    "pt": "serva; criada",
+    "id": "dayang; hamba perempuan",
+    "es": "criada; sierva",
+    "pos": "NOUN/ADJ/VERB"
   },
   "estabas": {
     "root": "estar",
@@ -12000,10 +12037,11 @@
   "alrededor": {
     "root": "alrededor",
     "translit": "alrededor",
-    "en": "around",
-    "pt": "ao redor",
+    "en": "around; surroundings",
+    "pt": "ao redor; arredores",
     "es": "alrededor",
-    "id": "di sekeliling"
+    "id": "di sekeliling; sekitar",
+    "pos": "ADV/NOUN"
   },
   "quitaron": {
     "root": "quitaron",
@@ -12087,11 +12125,13 @@
     "id": "membangun kembali"
   },
   "crucificados": {
-    "root": "crucificados",
+    "root": "crucificar",
     "translit": "crucificados",
     "en": "crucified",
     "pt": "crucificados",
-    "id": "disalibkan"
+    "id": "disalibkan",
+    "es": "crucificados",
+    "pos": "VERB/ADJ"
   },
   "tarde": {
     "root": "tarde",
@@ -12175,11 +12215,11 @@
   "muerto": {
     "root": "morir",
     "translit": "muerto",
-    "en": "dead; dead person",
+    "en": "dead; died",
     "pt": "morto",
     "es": "muerto",
-    "id": "mati; orang mati",
-    "pos": "ADJ/NOUN"
+    "id": "mati",
+    "pos": "ADJ/NOUN/VERB"
   },
   "resucitaron": {
     "root": "resucitaron",
@@ -12256,11 +12296,13 @@
     "pos": "DET/PRON"
   },
   "seguido": {
-    "root": "seguido",
+    "root": "seguir",
     "translit": "seguido",
     "en": "followed",
     "pt": "seguido",
-    "id": "mengikuti"
+    "id": "diikuti",
+    "es": "seguido",
+    "pos": "VERB/ADJ"
   },
   "galilea": {
     "root": "Galilea",
@@ -12376,13 +12418,13 @@
     "id": "kain"
   },
   "limpia": {
-    "root": "limpio; limpiar",
+    "root": "limpio",
     "translit": "limpia",
     "en": "clean; pure; cleanses",
-    "pt": "limpa; pura",
-    "es": "limpia",
-    "id": "bersih; tahir",
-    "pos": "ADJ"
+    "pt": "limpa; pura; purifica",
+    "es": "limpia; pura",
+    "id": "bersih; murni; membersihkan",
+    "pos": "ADJ/VERB"
   },
   "nuevo": {
     "root": "nuevo",
@@ -12764,10 +12806,10 @@
   "afán": {
     "root": "afán",
     "translit": "afán",
-    "en": "anxiety; worry; care",
-    "pt": "ansiedade; preocupação; inquietação",
-    "id": "kekhawatiran; kesusahan",
-    "es": "afán; preocupación",
+    "en": "toil; vexation; anxiety",
+    "pt": "trabalho penoso; fadiga; afã; ansiedade",
+    "id": "kesusahan; jerih payah; kegelisahan",
+    "es": "afán",
     "pos": "NOUN"
   },
   "alegr": {
@@ -12981,13 +13023,13 @@
     "id": "Dekapolis"
   },
   "desamparada": {
-    "root": "desamparado",
+    "root": "desamparar",
     "translit": "desamparada",
-    "en": "forsaken; abandoned",
+    "en": "forsaken; bereaved; helpless",
     "pt": "desamparada; abandonada",
     "es": "desamparada",
-    "id": "ditinggalkan; terlantar",
-    "pos": "ADJ"
+    "id": "ditinggalkan",
+    "pos": "VERB/ADJ"
   },
   "destruy": {
     "root": "destruy",
@@ -13365,13 +13407,13 @@
     "pos": "VERB+PRON"
   },
   "muda": {
-    "root": "mudo; muda",
+    "root": "mudo",
     "translit": "muda",
-    "en": "mute; change of garments",
-    "pt": "muda; troca de vestes",
+    "en": "mute; speechless; dumb",
+    "pt": "muda; silenciosa",
     "es": "muda",
-    "id": "bisu; salinan pakaian",
-    "pos": "ADJ/NOUN"
+    "id": "bisu; diam",
+    "pos": "ADJ/NOUN/VERB"
   },
   "naphtali": {
     "root": "naphtali",
@@ -13639,12 +13681,12 @@
     "pos": "NOUN"
   },
   "sueño": {
-    "root": "sueño; soñar",
+    "root": "sueño",
     "translit": "sueño",
-    "en": "dream; sleep; I dream",
-    "pt": "sonho; sono; sonho eu",
+    "en": "sleep; dream",
+    "pt": "sono; sonho",
     "es": "sueño",
-    "id": "mimpi; tidur; aku bermimpi",
+    "id": "tidur; mimpi",
     "pos": "NOUN/VERB"
   },
   "sálvano": {
@@ -13953,11 +13995,13 @@
     "id": "serangan"
   },
   "añadido": {
-    "root": "añadido",
+    "root": "añadir",
     "translit": "añadido",
     "en": "added",
-    "pt": "adicionado",
-    "id": "ditambahkan"
+    "pt": "adicionado; acrescentado",
+    "id": "ditambahkan",
+    "es": "añadido",
+    "pos": "VERB/ADJ"
   },
   "bandit": {
     "root": "bandit",
@@ -14083,7 +14127,9 @@
     "translit": "cananeo",
     "en": "Canaanite",
     "pt": "cananeu",
-    "id": "Kanaan"
+    "id": "orang Kanaan",
+    "es": "cananeo",
+    "pos": "NOUN/ADJ"
   },
   "capacity": {
     "root": "capacity",
@@ -14332,11 +14378,13 @@
     "id": "merenungkan"
   },
   "contratado": {
-    "root": "contratado",
+    "root": "contratar",
     "translit": "contratado",
     "en": "hired",
     "pt": "contratado",
-    "id": "dipekerjakan"
+    "id": "diupah",
+    "es": "contratado",
+    "pos": "VERB/ADJ"
   },
   "converse": {
     "root": "converse",
@@ -14459,11 +14507,13 @@
     "id": "lepaskan"
   },
   "descarriada": {
-    "root": "descarriada",
+    "root": "descarriar",
     "translit": "descarriada",
-    "en": "strayed",
-    "pt": "desgarrada",
-    "id": "tersesat"
+    "en": "straying; driven away",
+    "pt": "desgarrada; extraviada",
+    "id": "yang tersesat",
+    "es": "descarriada",
+    "pos": "VERB/ADJ"
   },
   "descendants": {
     "root": "descendants",
@@ -14473,11 +14523,13 @@
     "id": "keturunan"
   },
   "desconcertado": {
-    "root": "desconcertado",
+    "root": "desconcertar",
     "translit": "desconcertado",
-    "en": "bewildered",
+    "en": "desconcertado",
     "pt": "desconcertado",
-    "id": "bingung"
+    "id": "desconcertado",
+    "es": "desconcertado",
+    "pos": "VERB/ADJ"
   },
   "desecrate": {
     "root": "desecrate",
@@ -14637,19 +14689,22 @@
     "pos": "VERB/ADJ"
   },
   "embarazado": {
-    "root": "embarazado",
+    "root": "embarazar",
     "translit": "embarazado",
-    "en": "pregnant; enlarged",
-    "pt": "grávido; cheio",
-    "es": "embarazado",
-    "id": "mengandung; membesar"
+    "en": "perplexed; bewildered; confounded",
+    "pt": "perplexo; atônito; confuso; embaraçado",
+    "es": "embarazado; perplejo",
+    "id": "bingung; tercengang",
+    "pos": "ADJ/VERB"
   },
   "endemoniado": {
-    "root": "endemoniado",
+    "root": "endemoniar",
     "translit": "endemoniado",
     "en": "demon-possessed",
     "pt": "endemoninhado",
-    "id": "kesurupan"
+    "id": "kerasukan setan",
+    "es": "endemoniado",
+    "pos": "ADJ/NOUN/VERB"
   },
   "ends": {
     "root": "ends",
@@ -14710,11 +14765,13 @@
     "id": "salah"
   },
   "escuchado": {
-    "root": "escuchado",
+    "root": "escuchar",
     "translit": "escuchado",
-    "en": "heard",
+    "en": "ear",
     "pt": "ouvido",
-    "id": "didengar"
+    "id": "telinga",
+    "es": "escuchado",
+    "pos": "VERB/ADJ"
   },
   "exist": {
     "root": "exist",
@@ -15336,11 +15393,13 @@
     "pos": "VERB/ADJ"
   },
   "lisiado": {
-    "root": "lisiado",
+    "root": "lisiar",
     "translit": "lisiado",
-    "en": "crippled",
-    "pt": "aleijado",
-    "id": "cacat"
+    "en": "crippled; lame",
+    "pt": "aleijado; manco",
+    "id": "timpang; lumpuh",
+    "es": "lisiado; cojo",
+    "pos": "ADJ/NOUN"
   },
   "listens": {
     "root": "listens",
@@ -15559,11 +15618,13 @@
     "id": "penasaran"
   },
   "nublado": {
-    "root": "nublado",
+    "root": "nublar",
     "translit": "nublado",
-    "en": "cloudy",
+    "en": "nublado",
     "pt": "nublado",
-    "id": "berawan"
+    "id": "nublado",
+    "es": "nublado",
+    "pos": "VERB/ADJ"
   },
   "nínive": {
     "root": "Nínive",
@@ -15719,11 +15780,13 @@
     "id": "gambut"
   },
   "pensado": {
-    "root": "pensado",
+    "root": "pensar",
     "translit": "pensado",
-    "en": "thought",
+    "en": "thought; considered",
     "pt": "pensado",
-    "id": "dipikirkan"
+    "id": "dipikirkan",
+    "es": "pensado",
+    "pos": "VERB/ADJ"
   },
   "perdonado": {
     "root": "perdonar",
@@ -17359,11 +17422,13 @@
     "id": "koin"
   },
   "congregado": {
-    "root": "congregado",
+    "root": "congregar",
     "translit": "congregado",
-    "en": "gathered",
-    "pt": "congregado",
-    "id": "berkumpul"
+    "en": "gathered; assembled",
+    "pt": "congregado; reunido",
+    "id": "dikumpulkan",
+    "es": "congregado",
+    "pos": "VERB/ADJ"
   },
   "connected": {
     "root": "connected",
@@ -19379,16 +19444,20 @@
   "simple": {
     "root": "simple",
     "translit": "simple",
-    "en": "simple",
-    "pt": "simples",
-    "id": "sederhana"
+    "en": "simple; naive",
+    "pt": "simples; ingênuo",
+    "id": "orang tak berpengalaman; sederhana",
+    "es": "simple",
+    "pos": "ADJ/NOUN"
   },
   "situado": {
-    "root": "situado",
+    "root": "situar",
     "translit": "situado",
-    "en": "situated",
-    "pt": "situado",
-    "id": "berada"
+    "en": "planted; situated",
+    "pt": "plantado; situado",
+    "id": "tertanam; terletak",
+    "es": "situado",
+    "pos": "VERB/ADJ"
   },
   "situation": {
     "root": "situation",
@@ -22376,11 +22445,11 @@
   },
   "María": {
     "root": "María",
-    "translit": "maría",
-    "en": "Mary",
-    "pt": "Maria",
+    "translit": "María",
+    "en": "Miriam; Mary",
+    "pt": "Miriã; Maria",
     "es": "María",
-    "id": "Maria",
+    "id": "Miryam; Maria",
     "pos": "PROPN"
   },
   "Jesús": {
@@ -22559,31 +22628,31 @@
     "pos": "PROPN"
   },
   "Seres": {
-    "root": "ser",
-    "translit": "seres",
-    "en": "beings; creatures",
-    "pt": "seres",
-    "es": "seres",
-    "id": "makhluk-makhluk",
-    "pos": "NOUN"
+    "root": "Seres",
+    "translit": "Seres",
+    "en": "Sheresh",
+    "pt": "Seres",
+    "es": "Seres",
+    "id": "Seres",
+    "pos": "PROPN"
   },
   "Mesa": {
-    "root": "mesa",
-    "translit": "mesa",
-    "en": "table",
-    "pt": "mesa",
-    "es": "mesa",
-    "id": "meja",
-    "pos": "NOUN"
+    "root": "Mesa",
+    "translit": "Mesa",
+    "en": "Mesha",
+    "pt": "Messa",
+    "es": "Mesa",
+    "id": "Mesa",
+    "pos": "PROPN"
   },
   "Misma": {
-    "root": "mismo",
-    "translit": "misma",
-    "en": "same; very; herself",
-    "pt": "mesma",
-    "es": "misma",
-    "id": "sama; sendiri",
-    "pos": "DET/ADJ"
+    "root": "Misma",
+    "translit": "Misma",
+    "en": "Mishma",
+    "pt": "Misma",
+    "es": "Misma",
+    "id": "Misma",
+    "pos": "PROPN"
   },
   "Load": {
     "root": "loar",
@@ -22680,13 +22749,13 @@
     ]
   },
   "sed": {
-    "root": "sed; ser",
+    "root": "ser",
     "translit": "sed",
-    "en": "thirst; be",
+    "en": "thirst; be ye",
     "pt": "sede; sede vós",
     "es": "sed",
-    "id": "dahaga; haus; jadilah kamu",
-    "pos": "NOUN/AUX",
+    "id": "haus; jadilah kamu",
+    "pos": "AUX/NOUN/VERB",
     "pos_counts": {
       "ADP": 1,
       "PROPN": 1,
@@ -22741,13 +22810,13 @@
     "pos": "VERB+PRON"
   },
   "Luz": {
-    "root": "luz",
-    "translit": "luz",
-    "en": "light",
-    "pt": "luz",
-    "es": "luz",
-    "id": "terang; cahaya",
-    "pos": "NOUN"
+    "root": "Luz",
+    "translit": "Luz",
+    "en": "Luz; light",
+    "pt": "Luz; luz",
+    "es": "Luz; luz",
+    "id": "Lus; terang",
+    "pos": "PROPN/NOUN"
   },
   "On": {
     "root": "On",
@@ -22768,13 +22837,13 @@
     "pos": "PRON/ADV"
   },
   "He": {
-    "root": "haber; he",
-    "translit": "he",
+    "root": "haber",
+    "translit": "He",
     "en": "I have; behold",
     "pt": "hei; tenho; eis",
-    "es": "he; he aquí",
+    "es": "he",
     "id": "aku telah; lihatlah",
-    "pos": "AUX/INTJ"
+    "pos": "AUX/VERB/INTJ"
   },
   "Así": {
     "root": "así",
@@ -22973,13 +23042,13 @@
     ]
   },
   "Ira": {
-    "root": "ira",
-    "translit": "ira",
-    "en": "wrath; anger; fury",
-    "pt": "ira; cólera; furor",
-    "es": "ira; cólera; furor",
-    "id": "murka; amarah",
-    "pos": "NOUN"
+    "root": "Ira",
+    "translit": "Ira",
+    "en": "Ira",
+    "pt": "Ira",
+    "es": "Ira",
+    "id": "Ira",
+    "pos": "PROPN"
   },
   "ángulo": {
     "root": "ángulo",
@@ -23068,11 +23137,11 @@
   "después": {
     "root": "después",
     "translit": "después",
-    "en": "afterward; later",
+    "en": "after; afterwards",
     "pt": "depois; após",
     "es": "después",
-    "id": "kemudian; setelah itu",
-    "pos": "ADV",
+    "id": "sesudah; kemudian",
+    "pos": "ADV/ADP",
     "verses": [
       "4:19"
     ]
@@ -23161,22 +23230,22 @@
     "pos": "PROPN"
   },
   "Ahí": {
-    "root": "ahí",
-    "translit": "ahí",
-    "en": "there",
-    "pt": "aí; ali",
-    "es": "ahí; allí",
-    "id": "di sana; di situ",
-    "pos": "ADV"
+    "root": "Ahí",
+    "translit": "Ahí",
+    "en": "Ahi",
+    "pt": "Aí",
+    "es": "Ahí",
+    "id": "Ahi",
+    "pos": "PROPN"
   },
   "vestidos": {
-    "root": "vestido; vestir",
+    "root": "vestir",
     "translit": "vestidos",
-    "en": "garments; clothes; clothed",
+    "en": "garments; clothes; dressed",
     "pt": "vestidos; roupas; vestes",
     "es": "vestidos",
-    "id": "pakaian; jubah; berpakaian",
-    "pos": "NOUN/ADJ",
+    "id": "pakaian; berpakaian",
+    "pos": "ADJ/NOUN/VERB",
     "verses": [
       "6:14"
     ]
@@ -23636,10 +23705,10 @@
   "disolución": {
     "root": "disolución",
     "translit": "disolución",
-    "en": "dissolution; debauchery; excess",
-    "pt": "dissolução",
+    "en": "debauchery; dissipation",
+    "pt": "devassidão; libertinagem; dissolução",
     "es": "disolución",
-    "id": "hawa nafsu; hidup boros",
+    "id": "hawa nafsu; percabulan",
     "pos": "NOUN",
     "verses": [
       "5:18"
@@ -23673,11 +23742,11 @@
   "doquiera": {
     "root": "doquiera",
     "translit": "doquiera",
-    "en": "wherever",
-    "pt": "onde quer que",
+    "en": "wherever; everywhere",
+    "pt": "onde quer que; para qualquer lado",
     "es": "doquiera",
-    "id": "di mana saja",
-    "pos": "ADV",
+    "id": "ke mana saja",
+    "pos": "ADV/SCONJ",
     "verses": [
       "4:14"
     ]
@@ -24184,7 +24253,7 @@
     "pt": "possais",
     "es": "podáis",
     "id": "kamu dapat",
-    "pos": "AUX",
+    "pos": "AUX/VERB",
     "pos_counts": {
       "AUX": 2,
       "VERB": 1
@@ -24794,11 +24863,11 @@
   "principal": {
     "root": "principal",
     "translit": "principal",
-    "en": "ruler; official",
+    "en": "chief; leader; main",
     "pt": "chefe; líder; principal",
-    "es": "principal",
-    "id": "pemimpin",
-    "pos": "ADJ",
+    "es": "principal; jefe",
+    "id": "pemimpin; utama",
+    "pos": "ADJ/NOUN",
     "verses": [
       "2:20"
     ]
@@ -24912,12 +24981,12 @@
   },
   "Haya": {
     "root": "haber",
-    "translit": "haya",
-    "en": "may there be; may have",
+    "translit": "Haya",
+    "en": "let there be; may have",
     "pt": "haja; tenha",
     "es": "haya",
-    "id": "ada; kiranya ada",
-    "pos": "AUX"
+    "id": "jadilah; kiranya ada",
+    "pos": "AUX/VERB"
   },
   "suya": {
     "root": "suyo",
@@ -25016,23 +25085,23 @@
   "inmundo": {
     "root": "inmundo",
     "translit": "inmundo",
-    "en": "unclean; impure",
-    "pt": "imundo",
-    "es": "inmundo",
-    "id": "najis",
-    "pos": "ADJ",
+    "en": "unclean; impure; unclean one",
+    "pt": "imundo; impuro",
+    "es": "inmundo; impuro",
+    "id": "najis; orang najis",
+    "pos": "ADJ/NOUN",
     "verses": [
       "5:5"
     ]
   },
   "salvos": {
-    "root": "salvo",
+    "root": "salvar",
     "translit": "salvos",
     "en": "saved; safe",
     "pt": "salvos",
     "es": "salvos",
-    "id": "selamat; diselamatkan",
-    "pos": "ADJ",
+    "id": "diselamatkan",
+    "pos": "ADJ/VERB",
     "verses": [
       "2:5",
       "2:8"
@@ -25041,8 +25110,8 @@
   "vanidad": {
     "root": "vanidad",
     "translit": "vanidad",
-    "en": "vanity; breath",
-    "pt": "vaidade",
+    "en": "vanity; futility; emptiness",
+    "pt": "vaidade; futilidade; vazio",
     "es": "vanidad",
     "id": "kesia-siaan",
     "pos": "NOUN",
@@ -25089,11 +25158,11 @@
   "perfecto": {
     "root": "perfecto",
     "translit": "perfecto",
-    "en": "perfect; upright",
+    "en": "perfect; blameless one",
     "pt": "perfeito; íntegro",
-    "es": "perfecto",
-    "id": "sempurna",
-    "pos": "ADJ",
+    "es": "perfecto; íntegro",
+    "id": "sempurna; orang yang tidak bercela",
+    "pos": "ADJ/NOUN",
     "verses": [
       "4:13"
     ]
@@ -25756,7 +25825,7 @@
     "pt": "tendo",
     "es": "teniendo",
     "id": "mempunyai",
-    "pos": "VERB",
+    "pos": "VERB/AUX",
     "verses": [
       "4:18"
     ]
@@ -26045,11 +26114,11 @@
   "tenga": {
     "root": "tener",
     "translit": "tenga",
-    "en": "may have; let him have",
+    "en": "may have; have",
     "pt": "tenha",
     "es": "tenga",
     "id": "mempunyai",
-    "pos": "VERB",
+    "pos": "VERB/AUX",
     "verses": [
       "4:28"
     ]
@@ -26068,12 +26137,12 @@
   },
   "Habiendo": {
     "root": "haber",
-    "translit": "habiendo",
+    "translit": "Habiendo",
     "en": "having",
     "pt": "tendo; havendo",
     "es": "habiendo",
-    "id": "setelah; mempunyai",
-    "pos": "AUX"
+    "id": "setelah; sambil mempunyai",
+    "pos": "AUX/VERB"
   },
   "ellas": {
     "root": "él",
@@ -26113,12 +26182,12 @@
   },
   "Pues": {
     "root": "pues",
-    "translit": "pues",
+    "translit": "Pues",
     "en": "for; therefore; then",
     "pt": "pois; portanto",
     "es": "pues",
     "id": "sebab; maka",
-    "pos": "SCONJ"
+    "pos": "SCONJ/CCONJ/ADV"
   },
   "Amad": {
     "root": "amar",
@@ -26235,18 +26304,18 @@
     "pos": "VERB"
   },
   "bendito": {
-    "root": "bendito",
+    "root": "bendecir",
     "def": "",
     "translit": "bendito",
-    "pos": "ADJ",
+    "pos": "ADJ/VERB",
     "proper": true,
     "verses": [
       "1:3"
     ],
     "en": "blessed",
-    "pt": "bendito",
-    "es": "bendito",
-    "id": "terpujilah"
+    "pt": "bendito; abençoado",
+    "es": "bendito; bendecido",
+    "id": "terpujilah; diberkati"
   },
   "lugares": {
     "root": "lugar",
@@ -26600,14 +26669,14 @@
     "root": "poderoso",
     "def": "",
     "translit": "poderoso",
-    "pos": "ADJ",
+    "pos": "ADJ/NOUN",
     "verses": [
       "3:20"
     ],
-    "en": "mighty; powerful",
+    "en": "mighty; mighty one",
     "pt": "poderoso",
     "es": "poderoso",
-    "id": "kuat"
+    "id": "perkasa; orang berkuasa"
   },
   "digno": {
     "root": "digno",
@@ -26704,14 +26773,14 @@
     "root": "aprender",
     "def": "",
     "translit": "aprendido",
-    "pos": "VERB",
+    "pos": "VERB/ADJ",
     "verses": [
       "4:20"
     ],
     "en": "learned",
     "pt": "aprendido",
     "es": "aprendido",
-    "id": "pelajari"
+    "id": "dipelajari"
   },
   "viejo": {
     "root": "viejo",
@@ -26844,14 +26913,14 @@
     "id": "nyata"
   },
   "entendidos": {
-    "root": "entendido",
+    "root": "entender",
     "def": "",
     "translit": "entendidos",
-    "pos": "ADJ",
+    "pos": "VERB/ADJ",
     "verses": [
       "5:17"
     ],
-    "en": "understanding; wise",
+    "en": "wise; discerning; understood",
     "pt": "entendidos",
     "es": "entendidos",
     "id": "berpengertian"
@@ -27055,13 +27124,13 @@
     "pos": "VERB"
   },
   "Hacedor": {
-    "root": "hacedor",
+    "root": "hacer",
     "translit": "Hacedor",
-    "en": "Maker; Doer",
-    "pt": "Fazedor; Criador; praticante",
+    "en": "Maker; Creator",
+    "pt": "Fazedor; Criador",
     "es": "Hacedor; Creador",
-    "id": "Pencipta; pelaku",
-    "pos": "NOUN"
+    "id": "Pencipta; Pembuat",
+    "pos": "NOUN/PROPN"
   },
   "Quiénes": {
     "root": "quién",
