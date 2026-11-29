@@ -1,16 +1,19 @@
 {
   "est": {
-    "root": "est",
-    "pt": "é",
+    "root": "sum",
+    "pt": "é; está; há",
     "translit": "est",
-    "pos": "AUX",
+    "pos": "AUX/VERB",
     "verses": [
       "1:1",
       "1:2",
       "1:20",
       "1:22",
       "1:48"
-    ]
+    ],
+    "en": "is; exists",
+    "es": "es; está; hay",
+    "id": "adalah; ada"
   },
   "per": {
     "root": "per",
@@ -54,29 +57,35 @@
   },
   "qui": {
     "root": "qui",
-    "pt": "que",
+    "pt": "que; o qual; os quais; quem",
     "translit": "qui",
-    "pos": "PRON",
+    "pos": "PRON/DET",
     "verses": [
       "1:24",
       "1:26",
       "1:28",
       "1:30",
       "1:32"
-    ]
+    ],
+    "en": "who; which; that",
+    "es": "que; el cual; los cuales; quien",
+    "id": "yang; siapa yang"
   },
   "sunt": {
-    "root": "sunt",
-    "pt": "são",
+    "root": "sum",
+    "pt": "são; estão; há",
     "translit": "sunt",
-    "pos": "AUX",
+    "pos": "AUX/VERB",
     "verses": [
       "1:5",
       "1:19",
       "1:22",
       "1:24",
       "1:27"
-    ]
+    ],
+    "en": "are; exist",
+    "es": "son; están; hay",
+    "id": "adalah; ada"
   },
   "dominus": {
     "root": "dominus",
@@ -208,10 +217,10 @@
     "id": "dengan; ketika; karena; meskipun"
   },
   "quod": {
-    "root": "qui; quod",
-    "pt": "porque; que; o que",
+    "root": "qui",
+    "pt": "porque; que; o que; o qual",
     "translit": "quod",
-    "pos": "PRON/SCONJ",
+    "pos": "PRON/SCONJ/DET",
     "pos_counts": {
       "SCONJ": 56,
       "PRON": 34
@@ -224,7 +233,7 @@
       "4:5"
     ],
     "en": "which; that; because",
-    "es": "porque; que; lo que",
+    "es": "porque; que; lo que; el cual",
     "id": "karena; bahwa; yang"
   },
   "quæ": {
@@ -400,9 +409,9 @@
   },
   "super": {
     "root": "super",
-    "pt": "sobre",
+    "pt": "sobre; acima; além disso",
     "translit": "super",
-    "pos": "ADP",
+    "pos": "ADP/ADV",
     "verses": [
       "1:50",
       "1:53",
@@ -410,9 +419,9 @@
       "3:32",
       "4:10"
     ],
-    "en": "over; above; upon",
-    "es": "sobre",
-    "id": "di atas"
+    "en": "above; upon; over",
+    "es": "sobre; encima",
+    "id": "di atas; mengenai"
   },
   "die": {
     "root": "die",
@@ -428,10 +437,10 @@
     ]
   },
   "quo": {
-    "root": "qui; quo",
+    "root": "qui",
     "pt": "para onde; pelo qual; a fim de que",
     "translit": "quo",
-    "pos": "ADV/PRON",
+    "pos": "ADV/PRON/SCONJ",
     "verses": [
       "3:13",
       "4:9",
@@ -439,35 +448,41 @@
       "8:17",
       "14:5"
     ],
-    "en": "where; by which; so that",
-    "es": "adónde; por el cual; a fin de que",
-    "id": "ke mana; dengannya; supaya"
+    "en": "whither; by which; so that",
+    "es": "adonde; por el cual; a fin de que",
+    "id": "ke mana; dengan mana; supaya"
   },
   "erit": {
-    "root": "erit",
-    "pt": "será",
+    "root": "sum",
+    "pt": "será; estará; haverá",
     "translit": "erit",
-    "pos": "AUX",
+    "pos": "AUX/VERB",
     "verses": [
       "2:10",
       "3:30",
       "3:32",
       "4:16",
       "5:8"
-    ]
+    ],
+    "en": "will be; shall be",
+    "es": "será; estará; habrá",
+    "id": "akan menjadi; akan ada"
   },
   "contra": {
     "root": "contra",
-    "pt": "contra",
+    "pt": "contra; em frente; ao contrário",
     "translit": "contra",
-    "pos": "ADP",
+    "pos": "ADP/ADV",
     "verses": [
       "5:14",
       "8:2",
       "10:9",
       "11:1",
       "11:3"
-    ]
+    ],
+    "en": "against; opposite",
+    "es": "contra; enfrente",
+    "id": "melawan; berhadapan"
   },
   "omnes": {
     "root": "omnis",
@@ -531,10 +546,10 @@
     "id": "dia; itu"
   },
   "quam": {
-    "root": "quam; qui",
+    "root": "qui",
     "pt": "do que; quão; que; a qual",
     "translit": "quam",
-    "pos": "ADV/PRON",
+    "pos": "SCONJ/ADV/PRON",
     "pos_counts": {
       "PRON": 32,
       "SCONJ": 16
@@ -547,7 +562,7 @@
       "8:17"
     ],
     "en": "than; how; whom; which",
-    "es": "que; cuán; a la cual",
+    "es": "que; cuán; la cual",
     "id": "daripada; betapa; yang"
   },
   "tribu": {
@@ -673,17 +688,20 @@
     "id": "di dekat; di sisi; menurut"
   },
   "fuit": {
-    "root": "fuit",
-    "pt": "foi",
+    "root": "sum",
+    "pt": "foi; esteve; houve",
     "translit": "fuit",
-    "pos": "AUX",
+    "pos": "AUX/VERB",
     "verses": [
       "2:5",
       "2:7",
       "2:12",
       "2:14",
       "2:18"
-    ]
+    ],
+    "en": "was; has been",
+    "es": "fue; estuvo; hubo",
+    "id": "telah menjadi; telah ada"
   },
   "hæc": {
     "root": "hic",
@@ -780,16 +798,19 @@
   },
   "coram": {
     "root": "coram",
-    "pt": "diante de",
+    "pt": "diante de; perante; abertamente",
     "translit": "coram",
-    "pos": "ADP",
+    "pos": "ADP/ADV",
     "verses": [
       "3:4",
       "3:7",
       "5:16",
       "5:25",
       "6:9"
-    ]
+    ],
+    "en": "before; in the presence of; openly",
+    "es": "delante de; ante; abiertamente",
+    "id": "di hadapan; di muka"
   },
   "quia": {
     "root": "quia",
@@ -1599,17 +1620,20 @@
     "id": "satu; satu hal"
   },
   "sit": {
-    "root": "sit",
+    "root": "sum",
     "translit": "sit",
-    "pt": "esteja",
-    "pos": "AUX",
+    "pt": "seja; esteja",
+    "pos": "AUX/VERB",
     "verses": [
       "5:8",
       "8:19",
       "13:19",
       "15:6",
       "15:30"
-    ]
+    ],
+    "en": "may be; be",
+    "es": "sea; esté",
+    "id": "kiranya menjadi; berada"
   },
   "omnium": {
     "root": "omnis",
@@ -1703,15 +1727,18 @@
   "ante": {
     "root": "ante",
     "translit": "ante",
-    "pt": "antes",
-    "pos": "ADP",
+    "pt": "antes; diante de; anteriormente",
+    "pos": "ADP/ADV",
     "verses": [
       "3:26",
       "3:38",
       "4:5",
       "4:26",
       "6:18"
-    ]
+    ],
+    "en": "before; in front of",
+    "es": "antes; delante de",
+    "id": "sebelum; di hadapan"
   },
   "oculos": {
     "root": "oculus",
@@ -2102,8 +2129,8 @@
   "mane": {
     "root": "mane",
     "translit": "mane",
-    "pt": "manhã; de manhã",
-    "pos": "ADV/NOUN",
+    "pt": "manhã; de manhã; permanece; fica",
+    "pos": "ADV/NOUN/VERB",
     "pos_counts": {
       "NOUN": 8,
       "VERB": 1
@@ -2115,9 +2142,9 @@
       "14:40",
       "16:5"
     ],
-    "en": "morning; in the morning",
-    "es": "mañana; por la mañana",
-    "id": "pagi; pada pagi hari"
+    "en": "morning; early; remain",
+    "es": "mañana; de mañana; permanece",
+    "id": "pagi; pagi-pagi; tinggallah"
   },
   "eo": {
     "root": "is; eo",
@@ -2173,14 +2200,17 @@
     "id": "milikku"
   },
   "comedent": {
-    "root": "comedent",
+    "root": "comedo",
     "translit": "comedent",
-    "pt": "eles vão comer",
+    "pt": "comerão",
     "pos": "VERB",
     "verses": [
       "6:4",
       "9:11"
-    ]
+    ],
+    "en": "they will eat",
+    "es": "comerán",
+    "id": "mereka akan makan"
   },
   "igitur": {
     "root": "igitur",
@@ -2299,13 +2329,16 @@
     "id": "perintah-perintah"
   },
   "audiat": {
-    "root": "audiat",
+    "root": "audio",
     "translit": "audiat",
-    "pt": "deixe-o ouvir",
+    "pt": "ouça",
     "pos": "VERB",
     "verses": [
       "27:20"
-    ]
+    ],
+    "en": "may hear; let him hear",
+    "es": "oiga",
+    "id": "kiranya mendengar"
   },
   "tua": {
     "root": "tua",
@@ -2854,13 +2887,13 @@
   "sis": {
     "root": "sum",
     "translit": "sis",
-    "en": "may you be; you be",
-    "pt": "sejas; que sejas",
+    "en": "may you be; be",
+    "pt": "sejas; estejas",
     "pos": "AUX/VERB",
     "verses": [
       "14:14"
     ],
-    "es": "seas; que seas",
+    "es": "seas; estés",
     "id": "kiranya engkau menjadi"
   },
   "apud": {
@@ -2960,17 +2993,20 @@
     ]
   },
   "quem": {
-    "root": "quem",
+    "root": "qui",
     "translit": "quem",
-    "pt": "quem",
-    "pos": "PRON",
+    "pt": "o qual; a quem; que; quem",
+    "pos": "PRON/DET",
     "verses": [
       "5:7",
       "10:29",
       "13:24",
       "13:33",
       "17:5"
-    ]
+    ],
+    "en": "whom; which",
+    "es": "al cual; a quien; que; quien",
+    "id": "yang; siapa"
   },
   "pater": {
     "root": "pater",
@@ -3053,14 +3089,14 @@
     "root": "primus",
     "translit": "primi",
     "pt": "os primeiros; do primeiro",
-    "pos": "ADJ",
+    "pos": "ADJ/NOUN",
     "verses": [
       "2:9",
       "10:5",
       "10:13",
       "33:3"
     ],
-    "en": "first; the first",
+    "en": "the first; of the first",
     "es": "los primeros; del primero",
     "id": "yang pertama"
   },
@@ -3138,12 +3174,14 @@
   "lignum": {
     "root": "lignum",
     "translit": "lignum",
-    "en": "wood",
-    "pt": "madeira",
+    "en": "wood; tree; timber",
+    "pt": "madeira; lenha; árvore; madeiro",
     "pos": "NOUN",
     "verses": [
       "19:6"
-    ]
+    ],
+    "es": "madera; leña; árbol; madero",
+    "id": "kayu; pohon"
   },
   "his": {
     "root": "his",
@@ -3202,13 +3240,16 @@
     ]
   },
   "impiorum": {
-    "root": "impiorum",
+    "root": "impius",
     "translit": "impiorum",
     "pt": "dos ímpios",
-    "pos": "ADJ",
+    "pos": "ADJ/NOUN",
     "verses": [
       "16:26"
-    ]
+    ],
+    "en": "of the wicked",
+    "es": "de los impíos",
+    "id": "orang fasik"
   },
   "latere": {
     "root": "lateo; latus",
@@ -3290,10 +3331,10 @@
     "id": "besok"
   },
   "dabo": {
-    "root": "dabo",
+    "root": "do",
     "translit": "dabo",
     "en": "I will give",
-    "pt": "eu vou dar",
+    "pt": "darei",
     "pos": "VERB",
     "verses": [
       "11:21",
@@ -3301,7 +3342,9 @@
       "15:18",
       "20:12",
       "21:16"
-    ]
+    ],
+    "es": "daré",
+    "id": "aku akan memberi"
   },
   "statim": {
     "root": "statim",
@@ -3426,10 +3469,10 @@
     ]
   },
   "dabit": {
-    "root": "dabit",
+    "root": "do",
     "translit": "dabit",
     "en": "will give",
-    "pt": "vai dar",
+    "pt": "dará",
     "pos": "VERB",
     "verses": [
       "5:24",
@@ -3437,7 +3480,9 @@
       "11:18",
       "15:5",
       "20:8"
-    ]
+    ],
+    "es": "dará",
+    "id": "akan memberi"
   },
   "audite": {
     "root": "audite",
@@ -3514,14 +3559,17 @@
     ]
   },
   "fueris": {
-    "root": "fueris",
+    "root": "sum",
     "translit": "fueris",
-    "pt": "serás",
-    "pos": "AUX",
+    "pt": "fores; tiveres sido; serás",
+    "pos": "AUX/VERB",
     "verses": [
       "16:13",
       "24:22"
-    ]
+    ],
+    "en": "you shall have been; be",
+    "es": "fueres; hayas sido",
+    "id": "apabila engkau menjadi"
   },
   "suscipe": {
     "root": "suscipe",
@@ -3569,24 +3617,29 @@
     ]
   },
   "habebis": {
-    "root": "habebis",
+    "root": "habeo",
     "translit": "habebis",
-    "pt": "você terá",
+    "pt": "terás",
     "pos": "VERB",
     "verses": [
       "3:40"
-    ]
+    ],
+    "en": "you will have",
+    "es": "tendrás",
+    "id": "engkau akan mempunyai"
   },
   "ipsa": {
-    "root": "ipsa",
+    "root": "ipse",
     "translit": "ipsa",
-    "en": "herself",
-    "pt": "ela mesma",
-    "pos": "DET",
+    "en": "she herself; the very",
+    "pt": "ela mesma; própria",
+    "pos": "DET/PRON",
     "verses": [
       "8:26",
       "13:20"
-    ]
+    ],
+    "es": "ella misma; propia",
+    "id": "ia sendiri"
   },
   "nisi": {
     "root": "nisi",
@@ -3715,17 +3768,20 @@
     "id": "mulut; tulang"
   },
   "sint": {
-    "root": "sint",
+    "root": "sum",
     "translit": "sint",
-    "pt": "sejam",
-    "pos": "AUX",
+    "pt": "sejam; estejam",
+    "pos": "AUX/VERB",
     "verses": [
       "6:15",
       "8:14",
       "10:10",
       "11:16",
       "16:38"
-    ]
+    ],
+    "en": "may be; be",
+    "es": "sean; estén",
+    "id": "kiranya menjadi"
   },
   "procul": {
     "root": "procul",
@@ -3750,14 +3806,17 @@
     ]
   },
   "videant": {
-    "root": "videant",
+    "root": "video",
     "translit": "videant",
-    "pt": "deixe-os ver",
+    "pt": "vejam",
     "pos": "VERB",
     "verses": [
       "4:20",
       "14:31"
-    ]
+    ],
+    "en": "may see; let them see",
+    "es": "vean",
+    "id": "kiranya melihat"
   },
   "pedibus": {
     "root": "pedibus",
@@ -3948,15 +4007,18 @@
   "sum": {
     "root": "sum",
     "translit": "sum",
-    "pt": "sou",
-    "pos": "AUX",
+    "pt": "sou; estou",
+    "pos": "AUX/VERB",
     "verses": [
       "3:41",
       "3:45",
       "10:30",
       "13:3",
       "14:35"
-    ]
+    ],
+    "en": "I am",
+    "es": "soy; estoy",
+    "id": "aku adalah; berada"
   },
   "audivi": {
     "root": "audivi",
@@ -4160,10 +4222,10 @@
     "id": "miliknya; milik mereka"
   },
   "morietur": {
-    "root": "morietur",
+    "root": "morior",
     "translit": "morietur",
-    "en": "will die",
-    "pt": "vai morrer",
+    "en": "will die; shall die",
+    "pt": "morrerá",
     "pos": "VERB",
     "verses": [
       "3:10",
@@ -4171,7 +4233,9 @@
       "14:35",
       "20:26",
       "35:16"
-    ]
+    ],
+    "es": "morirá",
+    "id": "akan mati"
   },
   "habuit": {
     "root": "habeo",
@@ -4205,13 +4269,13 @@
     "root": "sum",
     "translit": "es",
     "en": "you are; thou art",
-    "pt": "és; tu és",
-    "pos": "AUX",
+    "pt": "és; estás",
+    "pos": "AUX/VERB",
     "verses": [
       "5:19",
       "5:20"
     ],
-    "es": "eres; tú eres",
+    "es": "eres; estás",
     "id": "engkau adalah"
   },
   "proximi": {
@@ -5206,17 +5270,20 @@
     "id": "sesuatu; apa pun"
   },
   "erant": {
-    "root": "erant",
+    "root": "sum",
     "translit": "erant",
-    "pt": "eram",
-    "pos": "AUX",
+    "pt": "eram; estavam; havia",
+    "pos": "AUX/VERB",
     "verses": [
       "7:2",
       "9:19",
       "11:33",
       "13:23",
       "22:40"
-    ]
+    ],
+    "en": "were; existed",
+    "es": "eran; estaban; había",
+    "id": "adalah dahulu; berada"
   },
   "jam": {
     "root": "jam",
@@ -5390,15 +5457,18 @@
     "id": "masing-masing; satu per satu"
   },
   "esse": {
-    "root": "esse",
+    "root": "sum",
     "translit": "esse",
-    "pt": "ser",
-    "pos": "AUX",
+    "pt": "ser; estar; existir",
+    "pos": "AUX/VERB",
     "verses": [
       "6:4",
       "14:9",
       "35:11"
-    ]
+    ],
+    "en": "to be; exist",
+    "es": "ser; estar; existir",
+    "id": "menjadi; ada"
   },
   "nolite": {
     "root": "nolite",
@@ -5513,14 +5583,16 @@
     "id": "benar; orang benar"
   },
   "eris": {
-    "root": "eris",
+    "root": "sum",
     "translit": "eris",
-    "en": "you will be",
-    "pt": "você será",
-    "pos": "AUX",
+    "en": "you will be; thou shalt be",
+    "pt": "serás; estarás",
+    "pos": "AUX/VERB",
     "verses": [
       "10:31"
-    ]
+    ],
+    "es": "serás; estarás",
+    "id": "engkau akan menjadi"
   },
   "loco": {
     "root": "loco",
@@ -5804,16 +5876,18 @@
     ]
   },
   "peribit": {
-    "root": "peribit",
+    "root": "pereo",
     "translit": "peribit",
     "en": "will perish",
-    "pt": "vai perecer",
+    "pt": "perecerá",
     "pos": "VERB",
     "verses": [
       "15:30",
       "19:13",
       "19:20"
-    ]
+    ],
+    "es": "perecerá",
+    "id": "akan binasa"
   },
   "pondus": {
     "root": "pondus",
@@ -5984,17 +6058,20 @@
     "id": "penghakiman; ketetapan"
   },
   "erunt": {
-    "root": "erunt",
+    "root": "sum",
     "translit": "erunt",
-    "pt": "serão",
-    "pos": "AUX",
+    "pt": "serão; estarão; haverá",
+    "pos": "AUX/VERB",
     "verses": [
       "1:50",
       "2:18",
       "3:33",
       "3:36",
       "4:7"
-    ]
+    ],
+    "en": "will be; shall be",
+    "es": "serán; estarán; habrá",
+    "id": "akan menjadi; akan ada"
   },
   "panibus": {
     "root": "panis",
@@ -6469,14 +6546,16 @@
     ]
   },
   "vivet": {
-    "root": "vivet",
+    "root": "vivo",
     "translit": "vivet",
-    "en": "he will live",
-    "pt": "ele vai viver",
+    "en": "will live",
+    "pt": "viverá",
     "pos": "VERB",
     "verses": [
       "21:8"
-    ]
+    ],
+    "es": "vivirá",
+    "id": "akan hidup"
   },
   "operatus": {
     "root": "operor",
@@ -7068,15 +7147,18 @@
   "post": {
     "root": "post",
     "translit": "post",
-    "pt": "depois",
-    "pos": "ADP",
+    "pt": "depois; após; atrás",
+    "pos": "ADP/ADV",
     "verses": [
       "3:23",
       "6:20",
       "9:21",
       "13:26",
       "18:16"
-    ]
+    ],
+    "en": "after; behind; afterward",
+    "es": "después; tras; detrás",
+    "id": "sesudah; di belakang"
   },
   "rex": {
     "root": "rex",
@@ -7533,14 +7615,16 @@
     "id": "cara; ukuran"
   },
   "dicet": {
-    "root": "dicet",
+    "root": "dico",
     "translit": "dicet",
-    "en": "he will say",
-    "pt": "ele vai dizer",
+    "en": "will say",
+    "pt": "dirá",
     "pos": "VERB",
     "verses": [
       "5:19"
-    ]
+    ],
+    "es": "dirá",
+    "id": "akan berkata"
   },
   "agrum": {
     "root": "agrum",
@@ -7591,8 +7675,8 @@
   "fuerint": {
     "root": "sum",
     "translit": "fuerint",
-    "pt": "tiverem sido; forem",
-    "pos": "AUX",
+    "pt": "forem; tiverem sido",
+    "pos": "AUX/VERB",
     "verses": [
       "5:6",
       "8:7",
@@ -7601,8 +7685,8 @@
       "9:14"
     ],
     "en": "shall have been; may be",
-    "es": "hubieren sido; fueren",
-    "id": "telah menjadi; adalah"
+    "es": "fueren; hayan sido",
+    "id": "apabila telah menjadi"
   },
   "auferetur": {
     "root": "aufero",
@@ -7775,14 +7859,16 @@
     "id": "musuh"
   },
   "habent": {
-    "root": "habent",
+    "root": "habeo",
     "translit": "habent",
     "en": "they have",
-    "pt": "Eles têm",
+    "pt": "têm",
     "pos": "VERB",
     "verses": [
       "35:8"
-    ]
+    ],
+    "es": "tienen",
+    "id": "mereka mempunyai"
   },
   "tribus": {
     "root": "tribus; tres",
@@ -7855,17 +7941,20 @@
     "id": "seluruh; semuanya"
   },
   "erat": {
-    "root": "erat",
+    "root": "sum",
     "translit": "erat",
-    "pt": "era",
-    "pos": "AUX",
+    "pt": "era; estava; havia",
+    "pos": "AUX/VERB",
     "verses": [
       "5:4",
       "7:89",
       "8:4",
       "9:15",
       "10:14"
-    ]
+    ],
+    "en": "was; existed",
+    "es": "era; estaba; había",
+    "id": "adalah dahulu; ada"
   },
   "hæ": {
     "root": "hic",
@@ -8144,16 +8233,18 @@
     "id": "menangkap; menguasai"
   },
   "feci": {
-    "root": "feci",
+    "root": "facio",
     "translit": "feci",
-    "en": "I did",
-    "pt": "Eu fiz",
+    "en": "I made; I did",
+    "pt": "fiz",
     "pos": "VERB",
     "verses": [
       "14:11",
       "14:22",
       "22:28"
-    ]
+    ],
+    "es": "hice",
+    "id": "aku telah berbuat"
   },
   "ligna": {
     "root": "ligna",
@@ -8166,14 +8257,16 @@
     ]
   },
   "revertetur": {
-    "root": "revertetur",
+    "root": "reverto",
     "translit": "revertetur",
     "en": "will return",
-    "pt": "vai voltar",
+    "pt": "voltará; retornará",
     "pos": "VERB",
     "verses": [
       "35:28"
-    ]
+    ],
+    "es": "volverá; regresará",
+    "id": "akan kembali"
   },
   "locum": {
     "root": "locum",
@@ -8550,16 +8643,18 @@
     ]
   },
   "nosti": {
-    "root": "nosti",
+    "root": "nosco",
     "translit": "nosti",
-    "en": "you know",
-    "pt": "você sabe",
+    "en": "you know; thou knowest",
+    "pt": "sabes; conheces",
     "pos": "VERB",
     "verses": [
       "10:31",
       "11:16",
       "20:14"
-    ]
+    ],
+    "es": "sabes; conoces",
+    "id": "engkau mengetahui"
   },
   "duo": {
     "root": "duo",
@@ -8723,17 +8818,20 @@
     "id": "sesudah; setelah"
   },
   "qua": {
-    "root": "qua",
+    "root": "qui",
     "translit": "qua",
-    "pt": "em que",
-    "pos": "PRON",
+    "pt": "pela qual; em que; por onde",
+    "pos": "PRON/DET/ADV",
     "verses": [
       "3:1",
       "7:1",
       "7:10",
       "7:84",
       "9:15"
-    ]
+    ],
+    "en": "by which; where; in which",
+    "es": "por la cual; en que; por donde",
+    "id": "melalui mana; di mana"
   },
   "date": {
     "root": "do",
@@ -8827,17 +8925,20 @@
     ]
   },
   "fuerunt": {
-    "root": "fuerunt",
+    "root": "sum",
     "translit": "fuerunt",
-    "pt": "foram",
-    "pos": "AUX",
+    "pt": "foram; estiveram",
+    "pos": "AUX/VERB",
     "verses": [
       "2:9",
       "2:31",
       "3:39",
       "3:43",
       "4:48"
-    ]
+    ],
+    "en": "were; have been",
+    "es": "fueron; estuvieron",
+    "id": "telah menjadi"
   },
   "benjamin": {
     "root": "Benjamin",
@@ -8988,17 +9089,19 @@
     ]
   },
   "loqueris": {
-    "root": "loqueris",
+    "root": "loquor",
     "translit": "loqueris",
-    "en": "you speak",
-    "pt": "você fala",
+    "en": "you speak; you will speak",
+    "pt": "falas; falarás",
     "pos": "VERB",
     "verses": [
       "23:5",
       "23:16",
       "27:7",
       "32:27"
-    ]
+    ],
+    "es": "hablas; hablarás",
+    "id": "engkau berbicara"
   },
   "timeas": {
     "root": "timeo",
@@ -9013,14 +9116,17 @@
     "id": "engkau takut"
   },
   "gentes": {
-    "root": "gentes",
+    "root": "gens",
     "translit": "gentes",
-    "pt": "nações",
+    "pt": "nações; gentios; povos",
     "pos": "NOUN",
     "verses": [
       "23:9",
       "24:8"
-    ]
+    ],
+    "en": "nations; Gentiles",
+    "es": "naciones; gentiles; pueblos",
+    "id": "bangsa-bangsa"
   },
   "virgam": {
     "root": "virga",
@@ -9137,10 +9243,10 @@
     ]
   },
   "loquar": {
-    "root": "loquar",
+    "root": "loquor",
     "translit": "loquar",
     "en": "I will speak",
-    "pt": "eu vou falar",
+    "pt": "falarei",
     "pos": "VERB",
     "verses": [
       "11:17",
@@ -9148,7 +9254,9 @@
       "17:4",
       "22:18",
       "23:3"
-    ]
+    ],
+    "es": "hablaré",
+    "id": "aku akan berbicara"
   },
   "diis": {
     "root": "diis",
@@ -9832,15 +9940,18 @@
     "id": "gunung; bukit"
   },
   "esset": {
-    "root": "esset",
+    "root": "sum",
     "translit": "esset",
-    "pt": "fosse",
-    "pos": "AUX",
+    "pt": "fosse; estivesse",
+    "pos": "AUX/VERB",
     "verses": [
       "14:36",
       "33:39",
       "35:21"
-    ]
+    ],
+    "en": "were; might be",
+    "es": "fuese; estuviese",
+    "id": "sekiranya ada; berada"
   },
   "judæ": {
     "root": "Juda",
@@ -10200,17 +10311,20 @@
     "id": "penuh"
   },
   "sumus": {
-    "root": "sumus",
+    "root": "sum",
     "translit": "sumus",
-    "pt": "somos",
-    "pos": "AUX",
+    "pt": "somos; estamos",
+    "pos": "AUX/VERB",
     "verses": [
       "9:7",
       "11:20",
       "14:40",
       "17:12",
       "17:13"
-    ]
+    ],
+    "en": "we are",
+    "es": "somos; estamos",
+    "id": "kami adalah"
   },
   "dan": {
     "root": "Dan",
@@ -10291,16 +10405,19 @@
     ]
   },
   "faciant": {
-    "root": "faciant",
+    "root": "facio",
     "translit": "faciant",
-    "pt": "deixe-os fazer",
+    "pt": "façam",
     "pos": "VERB",
     "verses": [
       "8:26",
       "9:2",
       "15:38",
       "15:40"
-    ]
+    ],
+    "en": "may do; let them do",
+    "es": "hagan",
+    "id": "kiranya melakukan"
   },
   "recessit": {
     "root": "recedo",
@@ -10409,15 +10526,18 @@
     "id": "telah berbicara"
   },
   "estis": {
-    "root": "estis",
+    "root": "sum",
     "translit": "estis",
-    "pt": "sois",
-    "pos": "AUX",
+    "pt": "sois; estais",
+    "pos": "AUX/VERB",
     "verses": [
       "14:28",
       "14:29",
       "32:24"
-    ]
+    ],
+    "en": "you are; ye are",
+    "es": "sois; estáis",
+    "id": "kamu adalah"
   },
   "sepulchrum": {
     "root": "sepulchrum",
@@ -10654,13 +10774,16 @@
     ]
   },
   "peribunt": {
-    "root": "peribunt",
+    "root": "pereo",
     "translit": "peribunt",
-    "pt": "eles vão perecer",
+    "pt": "perecerão",
     "pos": "VERB",
     "verses": [
       "24:24"
-    ]
+    ],
+    "en": "will perish",
+    "es": "perecerán",
+    "id": "akan binasa"
   },
   "mare": {
     "root": "mare",
@@ -10842,9 +10965,9 @@
   "eritis": {
     "root": "sum",
     "translit": "eritis",
-    "en": "you will be; you shall be",
+    "en": "you will be; ye shall be",
     "pt": "sereis; estareis",
-    "pos": "AUX",
+    "pos": "AUX/VERB",
     "verses": [
       "32:15",
       "32:22"
@@ -11388,13 +11511,16 @@
     ]
   },
   "poteris": {
-    "root": "poteris",
+    "root": "possum",
     "translit": "poteris",
-    "pt": "você será capaz de",
+    "pt": "poderás",
     "pos": "VERB",
     "verses": [
       "24:22"
-    ]
+    ],
+    "en": "you will be able",
+    "es": "podrás",
+    "id": "engkau akan dapat"
   },
   "jordanis": {
     "root": "Jordanes",
@@ -11516,14 +11642,14 @@
   "essent": {
     "root": "sum",
     "translit": "essent",
-    "en": "they were; they might be",
+    "en": "were; might be",
     "pt": "fossem; estivessem",
-    "pos": "AUX",
+    "pos": "AUX/VERB",
     "verses": [
       "15:32"
     ],
-    "es": "fueran; fuesen",
-    "id": "mereka adalah"
+    "es": "fuesen; estuviesen",
+    "id": "sekiranya berada"
   },
   "stirpe": {
     "root": "stirps",
@@ -11554,14 +11680,17 @@
     "id": "aku akan membinasakan"
   },
   "ponet": {
-    "root": "ponet",
+    "root": "pono",
     "translit": "ponet",
-    "pt": "vai colocar",
+    "pt": "porá; colocará",
     "pos": "VERB",
     "verses": [
       "5:18",
       "6:18"
-    ]
+    ],
+    "en": "will place; will set",
+    "es": "pondrá; colocará",
+    "id": "akan meletakkan"
   },
   "oculus": {
     "root": "oculus",
@@ -12099,17 +12228,19 @@
     ]
   },
   "faciat": {
-    "root": "faciat",
+    "root": "facio",
     "translit": "faciat",
-    "en": "let him do",
-    "pt": "deixe ele fazer",
+    "en": "may do; let him do",
+    "pt": "faça",
     "pos": "VERB",
     "verses": [
       "5:21",
       "9:10",
       "24:14",
       "30:14"
-    ]
+    ],
+    "es": "haga",
+    "id": "kiranya melakukan"
   },
   "hunc": {
     "root": "hunc",
@@ -12219,16 +12350,18 @@
     "id": "Basan"
   },
   "venissent": {
-    "root": "venissent",
+    "root": "venio",
     "translit": "venissent",
-    "en": "they would have come",
-    "pt": "eles teriam vindo",
+    "en": "had come; came",
+    "pt": "tivessem vindo; chegassem",
     "pos": "VERB",
     "verses": [
       "22:7",
       "22:16",
       "32:9"
-    ]
+    ],
+    "es": "hubiesen venido; llegasen",
+    "id": "telah datang"
   },
   "vivo": {
     "root": "vivo; vivus",
@@ -12537,17 +12670,19 @@
     "id": "hendaklah ia mati"
   },
   "fuerat": {
-    "root": "fuerat",
+    "root": "sum",
     "translit": "fuerat",
     "en": "had been",
-    "pt": "tinha sido",
-    "pos": "AUX",
+    "pt": "tinha sido; fora; estivera",
+    "pos": "AUX/VERB",
     "verses": [
       "21:26",
       "31:41",
       "36:10",
       "36:12"
-    ]
+    ],
+    "es": "había sido; había estado",
+    "id": "telah menjadi dahulu"
   },
   "itaque": {
     "root": "itaque",
@@ -12625,18 +12760,20 @@
     "id": "begitu; sangat"
   },
   "fuerant": {
-    "root": "fuerant",
+    "root": "sum",
     "translit": "fuerant",
-    "en": "they had been",
-    "pt": "eles tinham sido",
-    "pos": "AUX",
+    "en": "had been",
+    "pt": "tinham sido; tinham estado",
+    "pos": "AUX/VERB",
     "verses": [
       "3:49",
       "7:2",
       "11:26",
       "13:32",
       "31:36"
-    ]
+    ],
+    "es": "habían sido; habían estado",
+    "id": "telah menjadi dahulu"
   },
   "bases": {
     "root": "bases",
@@ -12925,14 +13062,16 @@
     ]
   },
   "dedisti": {
-    "root": "dedisti",
+    "root": "do",
     "translit": "dedisti",
-    "en": "you gave",
-    "pt": "você deu",
+    "en": "you gave; thou hast given",
+    "pt": "deste",
     "pos": "VERB",
     "verses": [
       "16:14"
-    ]
+    ],
+    "es": "diste",
+    "id": "engkau telah memberi"
   },
   "data": {
     "root": "do",
@@ -13088,9 +13227,9 @@
     ]
   },
   "dabis": {
-    "root": "dabis",
+    "root": "do",
     "translit": "dabis",
-    "pt": "você vai dar",
+    "pt": "darás",
     "pos": "VERB",
     "verses": [
       "15:9",
@@ -13098,7 +13237,10 @@
       "27:20",
       "31:29",
       "31:30"
-    ]
+    ],
+    "en": "you will give",
+    "es": "darás",
+    "id": "engkau akan memberi"
   },
   "responderunt": {
     "root": "responderunt",
@@ -14612,17 +14754,20 @@
     "id": "aku akan datang; pengampunan"
   },
   "fuisset": {
-    "root": "fuisset",
+    "root": "sum",
     "translit": "fuisset",
-    "pt": "teria sido",
-    "pos": "AUX",
+    "pt": "tivesse sido; teria sido; estivesse",
+    "pos": "AUX/VERB",
     "verses": [
       "9:17",
       "9:20",
       "9:21",
       "9:22",
       "11:3"
-    ]
+    ],
+    "en": "had been; would have been",
+    "es": "hubiese sido; habría sido",
+    "id": "sekiranya telah menjadi"
   },
   "sacerdotis": {
     "root": "sacerdos",
@@ -15632,10 +15777,10 @@
     "id": "selain; kecuali"
   },
   "levi": {
-    "root": "levis",
-    "translit": "levi",
-    "pt": "leve; ligeiro; vão",
-    "pos": "ADJ",
+    "root": "Levi",
+    "translit": "Levi",
+    "pt": "Levi; leve; ligeiro",
+    "pos": "PROPN/ADJ",
     "pos_counts": {
       "NOUN": 11,
       "ADJ": 4,
@@ -15648,9 +15793,9 @@
       "3:17",
       "16:1"
     ],
-    "en": "light; swift; trivial",
-    "es": "ligero; leve; vano",
-    "id": "ringan; sepele"
+    "en": "Levi; light; swift",
+    "es": "Leví; ligero; leve",
+    "id": "Lewi; ringan"
   },
   "incensum": {
     "root": "incensum; incendo",
@@ -15673,13 +15818,16 @@
     "id": "ukupan; dibakar"
   },
   "comedes": {
-    "root": "comedes",
+    "root": "comedo",
     "translit": "comedes",
-    "pt": "você vai comer",
+    "pt": "comerás",
     "pos": "VERB",
     "verses": [
       "18:10"
-    ]
+    ],
+    "en": "you will eat",
+    "es": "comerás",
+    "id": "engkau akan makan"
   },
   "venerat": {
     "root": "venerat",
@@ -15735,13 +15883,13 @@
   "essem": {
     "root": "sum",
     "translit": "essem",
-    "pt": "eu fosse; eu estivesse",
-    "pos": "AUX",
+    "pt": "fosse; estivesse",
+    "pos": "AUX/VERB",
     "verses": [
       "15:41"
     ],
-    "en": "I were; I might be",
-    "es": "yo fuera; yo estuviera",
+    "en": "I were; might be",
+    "es": "fuese; estuviese",
     "id": "sekiranya aku"
   },
   "dixerat": {
@@ -15973,17 +16121,19 @@
     "id": "para tua-tua; lebih tua"
   },
   "prima": {
-    "root": "prima",
+    "root": "primus",
     "translit": "prima",
-    "en": "the first",
-    "pt": "o primeiro",
+    "en": "first",
+    "pt": "primeira; a primeira",
     "pos": "ADJ",
     "verses": [
       "1:1",
       "28:18",
       "29:1",
       "33:38"
-    ]
+    ],
+    "es": "primera; la primera",
+    "id": "yang pertama"
   },
   "videbis": {
     "root": "video",
@@ -16021,14 +16171,16 @@
     ]
   },
   "solum": {
-    "root": "solum",
+    "root": "solus",
     "translit": "solum",
-    "en": "only",
-    "pt": "apenas",
-    "pos": "ADV",
+    "en": "only; alone; ground; soil",
+    "pt": "apenas; somente; sozinho; solo",
+    "pos": "ADV/ADJ/NOUN",
     "verses": [
       "12:2"
-    ]
+    ],
+    "es": "solo; solamente; suelo",
+    "id": "hanya; seorang diri; tanah"
   },
   "vidissent": {
     "root": "vidissent",
@@ -16450,11 +16602,11 @@
     "id": "telah memberi; memberi"
   },
   "maria": {
-    "root": "mare",
-    "translit": "maria",
-    "en": "seas",
-    "pt": "mares",
-    "pos": "NOUN",
+    "root": "Maria",
+    "translit": "Maria",
+    "en": "Mary; seas",
+    "pt": "Maria; mares",
+    "pos": "PROPN/NOUN",
     "proper": true,
     "verses": [
       "12:1",
@@ -16462,8 +16614,8 @@
       "12:15",
       "20:1"
     ],
-    "es": "mares",
-    "id": "lautan; laut-laut"
+    "es": "María; mares",
+    "id": "Maria; lautan"
   },
   "sinai": {
     "root": "Sinai",
@@ -16591,9 +16743,9 @@
     ]
   },
   "offeretis": {
-    "root": "offeretis",
+    "root": "offero",
     "translit": "offeretis",
-    "pt": "você vai oferecer",
+    "pt": "oferecereis",
     "pos": "VERB",
     "verses": [
       "18:29",
@@ -16601,7 +16753,10 @@
       "28:8",
       "28:9",
       "28:11"
-    ]
+    ],
+    "en": "you shall offer",
+    "es": "ofreceréis",
+    "id": "kamu akan mempersembahkan"
   },
   "offeret": {
     "root": "offeret",
@@ -19413,16 +19568,16 @@
   "fueritis": {
     "root": "sum",
     "translit": "fueritis",
-    "en": "you shall have been; you are",
-    "pos": "AUX",
+    "en": "ye shall have been",
+    "pos": "AUX/VERB",
     "verses": [
       "15:2",
       "34:2",
       "35:10"
     ],
     "pt": "fordes; tiverdes sido",
-    "es": "fuereis; hubiereis sido",
-    "id": "kamu menjadi"
+    "es": "fuereis; hayáis sido",
+    "id": "apabila kamu menjadi"
   },
   "reddent": {
     "root": "reddo",
@@ -20130,14 +20285,14 @@
   "fuisti": {
     "root": "sum",
     "translit": "fuisti",
-    "en": "you were; you have been",
-    "pos": "AUX",
+    "en": "you were; thou wast",
+    "pos": "AUX/VERB",
     "verses": [
       "14:19"
     ],
     "pt": "foste; estiveste",
     "es": "fuiste; estuviste",
-    "id": "engkau adalah"
+    "id": "engkau telah menjadi"
   },
   "ori": {
     "root": "os",
@@ -24404,14 +24559,14 @@
   "fuissent": {
     "root": "sum",
     "translit": "fuissent",
-    "pos": "AUX",
+    "pos": "AUX/VERB",
     "verses": [
       "12:4"
     ],
-    "en": "they had been",
+    "en": "had been; would have been",
     "pt": "tivessem sido; tivessem estado",
-    "es": "hubieran sido; hubieran estado",
-    "id": "mereka telah menjadi"
+    "es": "hubiesen sido; hubiesen estado",
+    "id": "sekiranya mereka telah menjadi"
   },
   "manete": {
     "root": "maneo",
@@ -24456,13 +24611,13 @@
   "vivi": {
     "root": "vivus",
     "translit": "vivi",
-    "pos": "ADJ",
+    "pos": "ADJ/NOUN",
     "verses": [
       "16:33"
     ],
-    "en": "living; alive",
-    "pt": "vivos",
-    "es": "vivos",
+    "en": "living; the living",
+    "pt": "vivos; os vivos",
+    "es": "vivos; los vivos",
     "id": "yang hidup"
   },
   "positi": {
@@ -25666,15 +25821,15 @@
   "novissimi": {
     "root": "novissimus",
     "translit": "novissimi",
-    "pos": "ADJ",
+    "pos": "ADJ/NOUN",
     "verses": [
       "2:31",
       "10:25"
     ],
-    "en": "last; final",
+    "en": "last; the last",
     "pt": "últimos; derradeiros",
     "es": "últimos; postreros",
-    "id": "terakhir"
+    "id": "yang terakhir"
   },
   "pertinet": {
     "root": "pertineo",
@@ -27241,11 +27396,11 @@
   "fuere": {
     "root": "sum",
     "translit": "fuere",
-    "en": "they were",
+    "en": "were; have been",
     "pt": "foram; estiveram",
     "es": "fueron; estuvieron",
-    "id": "mereka adalah",
-    "pos": "AUX"
+    "id": "telah menjadi",
+    "pos": "AUX/VERB"
   },
   "optima": {
     "root": "bonus",
@@ -27331,11 +27486,11 @@
   "essemus": {
     "root": "sum",
     "translit": "essemus",
-    "en": "we were; we might be",
+    "en": "we were; might be",
     "pt": "fôssemos; estivéssemos",
-    "es": "fuéramos; estuviéramos",
+    "es": "fuésemos; estuviésemos",
     "id": "sekiranya kami",
-    "pos": "AUX"
+    "pos": "AUX/VERB"
   },
   "carnium": {
     "root": "caro",
@@ -47246,13 +47401,13 @@
     "pos": "VERB"
   },
   "ænea": {
-    "root": "aeneus",
-    "translit": "ænea",
-    "en": "of bronze; brazen",
-    "pt": "de bronze; brônzea",
-    "es": "de bronce; broncínea",
-    "id": "dari tembaga; perunggu",
-    "pos": "ADJ"
+    "root": "æneus",
+    "translit": "aenea",
+    "en": "of bronze; Aeneas",
+    "pt": "de bronze; brônzea; Eneias",
+    "es": "de bronce; Eneas",
+    "id": "dari tembaga; Eneas",
+    "pos": "ADJ/PROPN"
   },
   "æneum": {
     "root": "æneus",

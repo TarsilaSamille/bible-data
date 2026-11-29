@@ -237,10 +237,10 @@
   "est": {
     "root": "être",
     "translit": "est",
-    "en": "is (être)",
-    "pt": "é; está",
-    "es": "es; está",
-    "id": "adalah; berada",
+    "en": "is; east",
+    "pt": "é; está; leste; oriente",
+    "es": "es; está; este; oriente",
+    "id": "adalah; ada; timur",
     "pos": "AUX/VERB/NOUN",
     "pos_counts": {
       "AUX": 99,
@@ -535,11 +535,11 @@
   "soit": {
     "root": "être",
     "translit": "soit",
-    "en": "be; may be",
-    "pt": "seja; esteja",
-    "es": "sea; esté",
-    "id": "jadilah; menjadi",
-    "pos": "AUX/VERB",
+    "en": "be; whether; either",
+    "pt": "seja; esteja; quer",
+    "es": "sea; esté; ya sea",
+    "id": "jadilah; baik",
+    "pos": "AUX/VERB/CCONJ",
     "pos_counts": {
       "AUX": 7,
       "CCONJ": 4,
@@ -778,11 +778,11 @@
   "puissions": {
     "root": "pouvoir",
     "translit": "puissions",
-    "en": "may; might be able",
+    "en": "we may; we might",
     "pt": "possamos",
     "es": "podamos",
-    "id": "kita dapat",
-    "pos": "VERB",
+    "id": "kiranya kami dapat",
+    "pos": "AUX/VERB",
     "verses": [
       "1:4"
     ]
@@ -827,10 +827,10 @@
     "root": "même",
     "translit": "même",
     "en": "same; even; self",
-    "pt": "mesmo",
-    "es": "mismo",
-    "id": "sama; sendiri; bahkan",
-    "pos": "ADJ",
+    "pt": "mesmo; até; inclusive",
+    "es": "mismo; aun; incluso",
+    "id": "sama; bahkan; sendiri",
+    "pos": "ADJ/ADV",
     "pos_counts": {
       "ADV": 14,
       "ADJ": 8
@@ -1112,11 +1112,11 @@
   "mêmes": {
     "root": "même",
     "translit": "mêmes",
-    "en": "themselves; same",
-    "pt": "mesmos",
-    "es": "mismos",
-    "id": "sendiri; sama",
-    "pos": "ADJ",
+    "en": "same; selves; even",
+    "pt": "mesmos; mesmas; até",
+    "es": "mismos; mismas; aun",
+    "id": "sama; sendiri",
+    "pos": "ADJ/ADV",
     "pos_counts": {
       "PRON": 11,
       "ADJ": 6
@@ -1298,11 +1298,11 @@
   "voulons": {
     "root": "vouloir",
     "translit": "voulons",
-    "en": "do we want",
+    "en": "we want; we wish",
     "pt": "queremos",
     "es": "queremos",
-    "id": "kita mau",
-    "pos": "VERB",
+    "id": "kami mau",
+    "pos": "AUX/VERB",
     "verses": [
       "1:8",
       "5:4",
@@ -1664,13 +1664,13 @@
     "pos": "ADP+DET"
   },
   "telle": {
-    "root": "telle",
-    "en": "such; such a (fem)",
+    "root": "tel",
+    "en": "such; such a one",
     "translit": "telle",
-    "pt": "tal",
-    "id": "seperti itu",
-    "es": "tan",
-    "pos": "ADJ",
+    "pt": "tal; semelhante; aquela",
+    "id": "seperti itu; demikian",
+    "es": "tal; semejante",
+    "pos": "DET/ADJ/PRON",
     "verses": [
       "1:8",
       "1:10"
@@ -1746,12 +1746,12 @@
   },
   "y": {
     "root": "y",
-    "en": "there",
-    "translit": "y.",
-    "pt": "lá; ali",
-    "id": "di sana",
-    "es": "allí",
-    "pos": "PRON",
+    "en": "there; in it; to it",
+    "translit": "y",
+    "pt": "lá; ali; nisso; a isso",
+    "id": "di sana; di situ",
+    "es": "allí; ahí; en ello",
+    "pos": "PRON/ADV",
     "verses": [
       "1:17",
       "2:12",
@@ -2580,11 +2580,11 @@
   "donc": {
     "root": "donc",
     "translit": "donc",
-    "en": "therefore; then",
+    "en": "therefore; then; so",
     "pt": "portanto; pois; então",
     "es": "por tanto; pues; entonces",
-    "id": "karena itu; jadi",
-    "pos": "ADV",
+    "id": "oleh sebab itu; maka",
+    "pos": "ADV/CCONJ",
     "verses": [
       "1:17",
       "2:1",
@@ -3299,11 +3299,11 @@
   "voulions": {
     "root": "vouloir",
     "translit": "voulions",
-    "en": "we wanted",
+    "en": "we wanted; we wished",
     "pt": "queríamos",
     "es": "queríamos",
-    "id": "kami ingin",
-    "pos": "VERB"
+    "id": "kami mau",
+    "pos": "AUX/VERB"
   },
   "exercer": {
     "root": "exercer",
@@ -3634,10 +3634,11 @@
   "devraient": {
     "root": "devoir",
     "translit": "devraient",
-    "en": "ought; should",
+    "en": "they should; ought to",
     "pt": "deveriam",
     "es": "deberían",
-    "id": "seharusnya"
+    "id": "mereka seharusnya",
+    "pos": "AUX/VERB"
   },
   "réjouir": {
     "root": "réjouir",
@@ -3883,11 +3884,11 @@
   "tel": {
     "root": "tel",
     "translit": "tel",
-    "en": "such",
-    "pt": "tal",
-    "es": "tal",
-    "id": "demikian; seperti itu",
-    "pos": "ADJ",
+    "en": "such; such a one",
+    "pt": "tal; semelhante; aquele",
+    "es": "tal; semejante",
+    "id": "seperti itu; demikian",
+    "pos": "DET/ADJ/PRON",
     "verses": [
       "12:5",
       "12:20"
@@ -3973,11 +3974,11 @@
   "devez": {
     "root": "devoir",
     "translit": "devez",
-    "en": "you ought; you must",
+    "en": "you must; you ought to",
     "pt": "deveis",
     "es": "debéis",
     "id": "kamu harus",
-    "pos": "VERB",
+    "pos": "AUX/VERB",
     "verses": [
       "2:7"
     ]
@@ -4775,11 +4776,11 @@
   "devant": {
     "root": "devant",
     "translit": "devant",
-    "en": "before; in front of",
-    "pt": "diante de; perante",
-    "es": "delante de; ante",
-    "id": "di depan; di hadapan",
-    "pos": "ADP",
+    "en": "before; in front of; ahead",
+    "pt": "diante de; perante; adiante",
+    "es": "delante de; ante; adelante",
+    "id": "di hadapan; di depan",
+    "pos": "ADP/ADV",
     "verses": [
       "1:12",
       "2:17",
@@ -5256,11 +5257,11 @@
   "pouvaient": {
     "root": "pouvoir",
     "translit": "pouvaient",
-    "en": "could",
+    "en": "they could; were able",
     "pt": "podiam",
     "es": "podían",
-    "id": "dapat",
-    "pos": "VERB",
+    "id": "mereka dapat",
+    "pos": "AUX/VERB",
     "verses": [
       "3:7"
     ]
@@ -7425,11 +7426,11 @@
   "faudra": {
     "root": "falloir",
     "translit": "faudra",
-    "en": "will be necessary",
+    "en": "it will be necessary",
     "pt": "será preciso",
     "es": "será necesario",
-    "id": "harus",
-    "pos": "VERB"
+    "id": "akan perlu",
+    "pos": "AUX/VERB"
   },
   "comparaître": {
     "root": "comparaître",
@@ -8880,7 +8881,7 @@
     "pt": "qual; que",
     "es": "cuál; qué",
     "id": "yang mana; apa",
-    "pos": "DET",
+    "pos": "DET/PRON",
     "pos_counts": {
       "DET": 4,
       "ADJ": 1
@@ -8951,11 +8952,11 @@
   "quel": {
     "root": "quel",
     "translit": "quel",
-    "en": "which",
+    "en": "which; what",
     "pt": "qual; que",
-    "es": "cuál",
-    "id": "yang",
-    "pos": "DET",
+    "es": "cuál; qué",
+    "id": "yang mana; apa",
+    "pos": "DET/PRON",
     "pos_counts": {
       "DET": 4,
       "ADJ": 1,
@@ -9297,11 +9298,11 @@
   "telles": {
     "root": "tel",
     "translit": "telles",
-    "en": "such",
-    "pt": "tais",
-    "es": "tales",
+    "en": "such; such ones",
+    "pt": "tais; semelhantes; aquelas",
+    "es": "tales; semejantes",
     "id": "seperti itu; demikian",
-    "pos": "DET/ADJ",
+    "pos": "DET/ADJ/PRON",
     "verses": [
       "7:1"
     ]
@@ -9504,9 +9505,9 @@
     "translit": "fier",
     "en": "proud; haughty; to trust",
     "pt": "altivo; soberbo; confiar",
-    "es": "orgulloso; altivo; confiar",
-    "id": "sombong; angkuh; percaya",
-    "pos": "ADJ"
+    "es": "altivo; orgulloso; confiar",
+    "id": "angkuh; percaya",
+    "pos": "ADJ/VERB"
   },
   "comblé": {
     "root": "combler",
@@ -10171,11 +10172,11 @@
   "pouvoir": {
     "root": "pouvoir",
     "translit": "pouvoir",
-    "en": "power; authority; to be able",
+    "en": "to be able; can; power",
     "pt": "poder; capacidade",
     "es": "poder; capacidad",
-    "id": "kuasa; dapat",
-    "pos": "NOUN/VERB",
+    "id": "dapat; kuasa",
+    "pos": "AUX/VERB/NOUN",
     "verses": [
       "7:16"
     ]
@@ -10673,11 +10674,11 @@
   "vouloir": {
     "root": "vouloir",
     "translit": "vouloir",
-    "en": "to want; to intend",
+    "en": "to want; to wish; to will",
     "pt": "querer",
     "es": "querer",
-    "id": "ingin; bermaksud",
-    "pos": "VERB",
+    "id": "mau; menghendaki",
+    "pos": "AUX/VERB",
     "verses": [
       "8:11",
       "10:9"
@@ -12357,7 +12358,7 @@
     "pt": "quero; queres",
     "es": "quiero; quieres",
     "id": "aku mau; engkau mau",
-    "pos": "VERB"
+    "pos": "AUX/VERB"
   },
   "intimider": {
     "root": "intimider",
@@ -12443,11 +12444,11 @@
   "tels": {
     "root": "tel",
     "translit": "tels",
-    "en": "such; like",
-    "pt": "tais",
-    "es": "tales; como",
-    "id": "seperti; sedemikian",
-    "pos": "ADJ",
+    "en": "such; such ones",
+    "pt": "tais; semelhantes; aqueles",
+    "es": "tales; semejantes",
+    "id": "seperti itu; demikian",
+    "pos": "DET/ADJ/PRON",
     "verses": [
       "10:11",
       "11:12",
@@ -12619,10 +12620,11 @@
   "voudrions": {
     "root": "vouloir",
     "translit": "voudrions",
-    "en": "would like; wish",
+    "en": "we would like",
     "pt": "quereríamos; gostaríamos",
-    "es": "quisiéramos",
-    "id": "kami ingin"
+    "es": "querríamos",
+    "id": "kami ingin",
+    "pos": "AUX/VERB"
   },
   "hors": {
     "root": "hors",
@@ -12872,11 +12874,11 @@
   "pouviez": {
     "root": "pouvoir",
     "translit": "pouviez",
-    "en": "could; were able to",
+    "en": "you could; you were able",
     "pt": "podíeis; pudésseis",
-    "es": "podíais; pudierais; pudieseis",
-    "id": "dapat; bisa; sudi",
-    "pos": "VERB",
+    "es": "podíais; pudierais",
+    "id": "kamu dapat",
+    "pos": "AUX/VERB",
     "verses": [
       "11:1"
     ]
@@ -13473,10 +13475,11 @@
   "voudraient": {
     "root": "vouloir",
     "translit": "voudraient",
-    "en": "would want; would wish",
+    "en": "they would like",
     "pt": "quereriam; quisessem",
-    "es": "quisieran",
-    "id": "ingin; hendak"
+    "es": "querrían",
+    "id": "mereka ingin",
+    "pos": "AUX/VERB"
   },
   "considérés": {
     "root": "considérer",
@@ -13640,10 +13643,11 @@
   "puisse": {
     "root": "pouvoir",
     "translit": "puisse",
-    "en": "can; may be able",
+    "en": "may; might",
     "pt": "possa",
     "es": "pueda",
-    "id": "dapat; mampu"
+    "id": "kiranya dapat",
+    "pos": "AUX/VERB"
   },
   "puisqu’il": {
     "root": "puisque + il",
@@ -13777,11 +13781,11 @@
   "peut": {
     "root": "pouvoir",
     "translit": "peut",
-    "en": "can; may",
+    "en": "can; may; is able",
     "pt": "pode",
     "es": "puede",
-    "id": "dapat; mungkin",
-    "pos": "VERB",
+    "id": "dapat; bisa",
+    "pos": "AUX/VERB",
     "verses": [
       "2:2",
       "8:12",
@@ -14266,11 +14270,11 @@
   "faut": {
     "root": "falloir",
     "translit": "faut",
-    "en": "is necessary",
-    "pt": "é preciso",
-    "es": "es menester",
-    "id": "harus",
-    "pos": "VERB",
+    "en": "it is necessary; must",
+    "pt": "é preciso; cumpre",
+    "es": "es necesario; hace falta",
+    "id": "harus; perlu",
+    "pos": "AUX/VERB",
     "verses": [
       "5:10",
       "11:30",
@@ -14727,13 +14731,13 @@
     ]
   },
   "voulais": {
-    "root": "voulais",
+    "root": "vouloir",
     "translit": "voulais",
-    "en": "would",
+    "en": "I wanted; you wanted",
     "pt": "queria; querias",
-    "es": "querría",
-    "id": "akan",
-    "pos": "VERB",
+    "es": "quería; querías",
+    "id": "aku mau; engkau mau",
+    "pos": "AUX/VERB",
     "verses": [
       "1:15",
       "1:16",
@@ -15280,11 +15284,11 @@
   "voudrais": {
     "root": "vouloir",
     "translit": "voudrais",
-    "en": "I would wish",
-    "pt": "quisesse",
-    "es": "quisiera",
-    "id": "ingin",
-    "pos": "VERB",
+    "en": "I would like; you would like",
+    "pt": "quereria; gostaria; quisera",
+    "es": "querría; quisiera",
+    "id": "aku ingin",
+    "pos": "AUX/VERB",
     "verses": [
       "9:4",
       "12:20"
@@ -15301,11 +15305,11 @@
   "voudriez": {
     "root": "vouloir",
     "translit": "voudriez",
-    "en": "would want; would like; would wish",
-    "pt": "quereríeis; gostaríeis; desejaríeis",
-    "es": "querríais; quisierais; desearíais",
-    "id": "inginkan; kehendaki",
-    "pos": "VERB",
+    "en": "you would like",
+    "pt": "quereríeis; gostaríeis",
+    "es": "querríais",
+    "id": "kamu ingin",
+    "pos": "AUX/VERB",
     "verses": [
       "12:20"
     ]
@@ -16356,39 +16360,39 @@
     "pos": "ADP+DET"
   },
   "d'Israël": {
-    "root": "de + Israël",
-    "translit": "d’israël",
-    "en": "of Israel",
+    "root": "de Israël",
+    "translit": "d’Israël",
+    "en": "of Israël",
     "pt": "de Israel",
     "es": "de Israel",
-    "id": "dari Israel",
+    "id": "dari Israël",
     "pos": "ADP+PROPN"
   },
   "d'Israël,": {
-    "root": "de + Israël",
-    "translit": "d’israël",
-    "en": "of Israel",
+    "root": "de Israël",
+    "translit": "d’Israël",
+    "en": "of Israël",
     "pt": "de Israel",
     "es": "de Israel",
-    "id": "dari Israel",
+    "id": "dari Israël",
     "pos": "ADP+PROPN"
   },
   "d'Égypte": {
     "root": "de Égypte",
-    "translit": "d’égypte",
-    "en": "of Egypt",
+    "translit": "d’Égypte",
+    "en": "of Égypte",
     "pt": "do Egito",
-    "es": "de Egipto",
-    "id": "dari Mesir",
+    "es": "de Egito",
+    "id": "dari Égypte",
     "pos": "ADP+PROPN"
   },
   "d'Égypte,": {
     "root": "de Égypte",
-    "translit": "d’égypte",
-    "en": "of Egypt",
+    "translit": "d’Égypte",
+    "en": "of Égypte",
     "pt": "do Egito",
-    "es": "de Egipto",
-    "id": "dari Mesir",
+    "es": "de Egito",
+    "id": "dari Égypte",
     "pos": "ADP+PROPN"
   },
   "d'eux": {
@@ -17305,39 +17309,39 @@
     "pos": "ADV+AUX/ADV+VERB"
   },
   "d’Israël": {
-    "root": "de + Israël",
-    "translit": "d’israël",
-    "en": "of Israel",
+    "root": "de Israël",
+    "translit": "d’Israël",
+    "en": "of Israël",
     "pt": "de Israel",
     "es": "de Israel",
-    "id": "dari Israel",
+    "id": "dari Israël",
     "pos": "ADP+PROPN"
   },
   "d’Israël,": {
-    "root": "de + Israël",
-    "translit": "d’israël",
-    "en": "of Israel",
+    "root": "de Israël",
+    "translit": "d’Israël",
+    "en": "of Israël",
     "pt": "de Israel",
     "es": "de Israel",
-    "id": "dari Israel",
+    "id": "dari Israël",
     "pos": "ADP+PROPN"
   },
   "d’Égypte": {
     "root": "de Égypte",
-    "translit": "d’égypte",
-    "en": "of Egypt",
+    "translit": "d’Égypte",
+    "en": "of Égypte",
     "pt": "do Egito",
-    "es": "de Egipto",
-    "id": "dari Mesir",
+    "es": "de Egito",
+    "id": "dari Égypte",
     "pos": "ADP+PROPN"
   },
   "d’Égypte,": {
     "root": "de Égypte",
-    "translit": "d’égypte",
-    "en": "of Egypt",
+    "translit": "d’Égypte",
+    "en": "of Égypte",
     "pt": "do Egito",
-    "es": "de Egipto",
-    "id": "dari Mesir",
+    "es": "de Egito",
+    "id": "dari Égypte",
     "pos": "ADP+PROPN"
   },
   "d’entre": {
@@ -17937,7 +17941,7 @@
     "pt": "quais; que",
     "es": "cuáles; qué",
     "id": "yang mana; apa",
-    "pos": "DET"
+    "pos": "DET/PRON"
   },
   "quen": {
     "root": "que",
@@ -19956,13 +19960,13 @@
     ]
   },
   "voulant": {
-    "root": "voulant",
+    "root": "vouloir",
     "translit": "voulant",
-    "en": "willing; wishing",
+    "en": "wanting; wishing",
     "pt": "querendo; desejando",
-    "es": "queriendo; deseando",
-    "id": "hendak; mau",
-    "pos": "VERB",
+    "es": "queriendo",
+    "id": "ingin; hendak",
+    "pos": "AUX/VERB",
     "verses": [
       "1:17"
     ]
@@ -20981,11 +20985,11 @@
   "devaient": {
     "root": "devoir",
     "translit": "devaient",
-    "en": "were to; had to",
+    "en": "they had to",
     "pt": "deviam",
     "es": "debían",
-    "id": "seharusnya",
-    "pos": "VERB",
+    "id": "mereka harus",
+    "pos": "AUX/VERB",
     "verses": [
       "2:3"
     ]
@@ -21698,13 +21702,13 @@
     ]
   },
   "puissiez": {
-    "root": "puissiez",
+    "root": "pouvoir",
     "translit": "puissiez",
-    "en": "you may be able; you can",
+    "en": "you may; you might",
     "pt": "possais; possam",
     "es": "podáis",
-    "id": "kamu dapat",
-    "pos": "VERB",
+    "id": "kiranya kamu dapat",
+    "pos": "AUX/VERB",
     "verses": [
       "5:12"
     ]
@@ -27504,11 +27508,11 @@
   "devais": {
     "root": "devoir",
     "translit": "devais",
-    "en": "should you have",
-    "pt": "devias",
-    "es": "debías",
-    "id": "seharusnya engkau",
-    "pos": "VERB",
+    "en": "I had to; you had to",
+    "pt": "devia; devias",
+    "es": "debía; debías",
+    "id": "aku harus; engkau harus",
+    "pos": "AUX/VERB",
     "verses": [
       "12:11"
     ]
@@ -28946,12 +28950,12 @@
     "pos": "PROPN"
   },
   "l’Achaïe": {
-    "root": "le + Achaïe",
-    "translit": "l’achaïe",
-    "en": "Achaia",
+    "root": "le Achaïe",
+    "translit": "l’Achaïe",
+    "en": "the Achaïe",
     "pt": "a Acaia",
-    "es": "Acaya",
-    "id": "Akhaya",
+    "es": "la Acaia",
+    "id": "Achaïe",
     "pos": "DET+PROPN"
   },
   "Macédoine": {
@@ -29092,12 +29096,12 @@
     "pos": "NOUN"
   },
   "l’Amen": {
-    "root": "le + Amen",
-    "translit": "l’amen",
+    "root": "le Amen",
+    "translit": "l’Amen",
     "en": "the Amen",
     "pt": "o Amém",
-    "es": "el Amén",
-    "id": "Amin itu",
+    "es": "el Amém",
+    "id": "orang Amen",
     "pos": "DET+NOUN"
   },
   "Maintenant": {
@@ -29254,12 +29258,12 @@
     "pos": "SCONJ/ADV"
   },
   "C’est": {
-    "root": "ce + être",
-    "translit": "c’est",
+    "root": "ce être",
+    "translit": "C’est",
     "en": "it is; this is",
     "pt": "isto é; é",
     "es": "es; esto es",
-    "id": "itu adalah; inilah",
+    "id": "ini adalah; itu adalah",
     "pos": "PRON+AUX/PRON+VERB"
   },
   "J’aurai": {
@@ -30676,11 +30680,11 @@
     "pos": "PRON+PRON"
   },
   "d'Abraham": {
-    "root": "de + Abraham",
-    "translit": "d’abraham",
+    "root": "de Abraham",
+    "translit": "d’Abraham",
     "en": "of Abraham",
     "pt": "de Abraão",
-    "es": "de Abraham",
+    "es": "de Abraão",
     "id": "dari Abraham",
     "pos": "ADP+PROPN"
   },
@@ -30748,11 +30752,11 @@
     "pos": "DET"
   },
   "d’Abraham": {
-    "root": "de + Abraham",
-    "translit": "d’abraham",
+    "root": "de Abraham",
+    "translit": "d’Abraham",
     "en": "of Abraham",
     "pt": "de Abraão",
-    "es": "de Abraham",
+    "es": "de Abraão",
     "id": "dari Abraham",
     "pos": "ADP+PROPN"
   },
@@ -32761,12 +32765,12 @@
   },
   "y.": {
     "root": "y",
-    "translit": "y.",
-    "en": "there",
-    "pt": "lá; ali",
-    "es": "allí",
-    "id": "di sana",
-    "pos": "PRON"
+    "translit": "y",
+    "en": "there; in it; to it",
+    "pt": "lá; ali; nisso; a isso",
+    "es": "allí; ahí; en ello",
+    "id": "di sana; di situ",
+    "pos": "PRON/ADV"
   },
   "Abraham": {
     "root": "Abraham",
