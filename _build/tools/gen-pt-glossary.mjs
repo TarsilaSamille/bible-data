@@ -26,6 +26,21 @@ const SAIDA = join(RAIZ, 'pt_master_glossary.json');
 const RESERVADAS = ['generated_at', 'model', 'total_translated'];
 
 /**
+ * Glosas revisadas à mão.
+ *
+ * A extração dos pacotes pega o campo `pt` da primeira ocorrência da forma, e
+ * às vezes ele registra só um dos sentidos — `want` saiu como "falta" (o
+ * substantivo) e não como o verbo "querer". Aqui ficam as definições curadas;
+ * elas vencem a extração sem mudar a ordem das chaves do glossário.
+ */
+const CURADOS = {
+  want: 'querer; desejar; precisar',
+  wants: 'quer; deseja; precisa',
+  wanted: 'quis; desejou; precisou',
+  created: 'criou; fez',
+};
+
+/**
  * Definições em português extraídas de fonte externa, por forma.
  *
  * O arquivo é opcional: sem ele, o glossário sai só com o campo `pt` dos
@@ -110,6 +125,12 @@ export function gerarGlossarioPt(raiz = RAIZ) {
 
   const saida = {};
   for (const chave of [...porRadical.keys()].sort()) saida[chave] = porRadical.get(chave);
+
+  // Revisões humanas por cima da extração. Só substitui chaves que já existem:
+  // a ordem (já ordenada acima) e o formato do arquivo ficam intactos.
+  for (const [chave, glosa] of Object.entries(CURADOS)) {
+    if (Object.hasOwn(saida, chave)) saida[chave] = glosa;
+  }
 
   // O `OfflineDictManager` (Android) pula estas três chaves ao carregar o
   // glossário. Uma delas ser um radical real faria a glosa daquele radical sumir
