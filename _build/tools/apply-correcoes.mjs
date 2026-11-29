@@ -133,10 +133,30 @@ const CANONICAL_TEXTS = {
   it: ['NR06']
 };
 
-// Chave de lookup EXATA (QA v5): NFC + apóstrofo tipográfico unificado,
-// SEM remover acentos, niqqud, tashkeel, espíritos gregos nem apóstrofos.
-// Só se remove pontuação COLADA no fim da forma ("," em ru, "]" em id,
-// ";" em grc, "…" em fr, "?"/"؟" em ar) — nunca no meio da palavra.
+// Limpezas ANTES do NFC. U+037E (;) decompõe canonicamente para ';' — se o
+// NFC rodasse primeiro, o sinal virava pontuação comum e a chave errada era
+// gravada. As marcas removidas aqui NÃO são diacríticos de sentido: são
+// cantilação/acentos de leitura, soft hyphen e artefatos editoriais.
+const GRC_PRE_NFC = /[\u037E\u02F8\u00B9\u00B2\u00B3\u2070\u2074-\u2079]/gu;
+const HEB_LOOKUP_NOISE = /[\u0591-\u05AF\u05BD\u05C3\uF300]/gu;
+const AR_SOFT_HYPHEN = /\u00AD/gu;
+const AR_LEADING_P = /(?<!\w)P(?=[\u0600-\u06FF])/gu;
+const AR_DIVISION = /\u00F7/gu;
+const AR_EDITORIAL = /\[\[[^\]]*\]\]|\[[^\]]*\]\]/gu;
+
+/**
+ * Chave de lookup EXATA (QA v5): NFC + apóstrofo tipográfico unificado,
+ * SEM remover acentos, niqqud, tashkeel, espíritos gregos nem apóstrofos.
+ * Só se remove pontuação COLADA no fim da forma ("," em ru, "]" em id,
+ * ";" em grc, "…" em fr, "?"/"؟" em ar) — nunca no meio da palavra.
+ *
+ * Limpezas por idioma (antes do NFC):
+ *  - heb: cantilação U+0591–U+05AF, meteg U+05BD, sof pasuq U+05C3,
+ *    nun hafukhah U+F300 e `(`/`[` nas bordas. Niqqud fica intacto.
+ *  - grc: U+037E, U+02F8 e sobrescritos. O corônis U+1FBD NÃO é removido
+ *    (μεθ᾽ ≠ μεθ; swapping para um alias não é necessário).
+ *  - ar: U+00AD, notas `[[...]]`, `P` colado em palavra e `÷`→ shadda+dammatan.
+ */
 const normCache = new Map();
 function lookupKey(word, lang) {
   if (!word || typeof word !== 'string') return '';
@@ -144,7 +164,23 @@ function lookupKey(word, lang) {
   const cached = normCache.get(cacheKey);
   if (cached !== undefined) return cached;
 
-  const res = word
+  let src = word;
+  if (lang === 'grc') src = src.replace(GRC_PRE_NFC, '');
+  if (lang === 'heb') {
+    src = src
+      .replace(HEB_LOOKUP_NOISE, '')
+      .replace(/^[\[(]+/u, '')
+      .replace(/[\])]+$/u, '');
+  }
+  if (lang === 'ar') {
+    src = src
+      .replace(AR_SOFT_HYPHEN, '')
+      .replace(AR_LEADING_P, '')
+      .replace(AR_DIVISION, '\u0651\u064C')
+      .replace(AR_EDITORIAL, '');
+  }
+
+  const res = src
     .normalize('NFC')
     .replace(/[\u2018\u2019\u02BC]/g, "'")
     .replace(/[\u037E;.,\]…?؟]+$/u, '')
@@ -155,9 +191,26 @@ function lookupKey(word, lang) {
 }
 
 /** 2º nível de fallback: diferencia maiúsculas/minúsculas mas PRESERVA
- *  diacríticos e apóstrofos. Nunca existe fallback "removendo marcas". */
-function foldKey(key) {
-  return key.toLowerCase();
+ *  diacríticos e apóstrofos. Nunca existe fallback "removendo marcas".
+ *  Alemão NÃO tem fallback por caixa: Beten/Wohnen/Gut são verbetes próprios. */
+function foldKey(key, lang) {
+  return lang === 'de' ? key : key.toLowerCase();
+}
+
+/** Ordem de aplicação: o arquivo genérico primeiro, os específicos por
+ *  idioma depois — assim `correcao-bible-data-<lang>.json` tem precedência
+ *  absoluta sobre `correcao-bible-data.json`. */
+function correctionPriority(filePath) {
+  return /^correcao-bible-data\.[a-z]+$/i.test(basename(filePath)) ? 0 : 1;
+}
+
+/** Chaves de correção que casam com uma forma do texto/dicionário. Exata
+ *  primeiro; fallback por caixa só quando o idioma permite (não de). */
+function keysForCorrection(candidate, lang, wordsMap, ciToExact) {
+  const ek = lookupKey(candidate, lang);
+  if (wordsMap.has(ek)) return [ek];
+  if (lang === 'de') return [];
+  return ciToExact.get(foldKey(ek, lang)) ?? [];
 }
 
 /**
@@ -224,10 +277,60 @@ if (process.argv.includes('--self-test')) {
     assert.notEqual(lookupKey(a, lang), lookupKey(b, lang), `${lang}: ${a} ≠ ${b}`);
   }
   assert.equal(lookupKey('God’s', 'en'), lookupKey("God's", 'en'), 'apóstrofo unificado');
-  assert.equal(foldKey(lookupKey('Kepada-Ku', 'id')), foldKey(lookupKey('kepada-ku', 'id')));
+  assert.equal(lookupKey('Kepada-Ku', 'id').toLowerCase(), lookupKey('kepada-ku', 'id').toLowerCase());
   assert.equal(lookupKey('situ.]', 'id'), 'situ', 'pontuação terminal removida');
   assert.equal(lookupKey('ya.', 'ru'), 'ya', 'ponto colado removido');
   assert.equal(lookupKey('فِي؟', 'ar'), 'فِي', '؟ removida');
+
+  // Regras já conquistadas (não podem regredir).
+  assert.notEqual(lookupKey("jesus'", 'en'), lookupKey('jesus', 'en'), "jesus' ≠ jesus");
+  assert.equal(lookupKey('l’abîme', 'fr'), "l'abîme", 'apóstrofo curvo do francês');
+  assert.equal(lookupKey('μεθ᾽', 'grc'), 'μεθ᾽', 'corônis U+1FBD preservado');
+  assert.notEqual(lookupKey('μεθ᾽', 'grc'), lookupKey('μεθ', 'grc'), 'μεθ᾽ ≠ μεθ');
+  assert.notEqual(lookupKey('ἀπ᾽', 'grc'), lookupKey('ἀπ', 'grc'), 'ἀπ᾽ ≠ ἀπ');
+  for (const w of ['οὐ', 'ἡ', 'ἀλλὰ', 'ἣν', 'ὃν']) {
+    assert.equal(lookupKey(w, 'grc'), w, `grego ${w} intacto`);
+  }
+  for (const w of ['أَنْ', 'مِنْ']) assert.equal(lookupKey(w, 'ar'), w, `árabe ${w} com tashkeel intacto`);
+
+  // HEB: cantilação/meteg/sof pasuq fora; niqqud (inclusive shin dot) dentro.
+  assert.equal(lookupKey('אַ֥שְֽׁרֵי', 'heb'), 'אַשְׁרֵי', 'cantilação e meteg removidos');
+  assert.equal(lookupKey('[עֲנִיִּים', 'heb'), 'עֲנִיִּים', 'colchete inicial de Ketiv/Qere');
+  assert.equal(lookupKey('(דְרָכָיו', 'heb'), 'דְרָכָיו', 'parêntese inicial de Qere');
+  assert.notEqual(lookupKey('שָׁם', 'heb'), lookupKey('שם', 'heb'), 'niqqud preservado');
+  assert.notEqual(lookupKey('שָׂם', 'heb'), lookupKey('שָׁם', 'heb'), 'shin/sin dot preservado');
+
+  // GRC: remoção ANTES do NFC (U+037E decompõe para ';'), tokens vazios somem.
+  assert.equal(lookupKey(';μεθ᾽', 'grc'), 'μεθ᾽', 'U+037E removido antes do NFC');
+  assert.equal(lookupKey('θεάσασθαι˸¹;', 'grc'), 'θεάσασθαι', 'U+02F8 + sobrescrito + U+037E');
+  assert.equal(lookupKey('¹', 'grc'), '', 'sobrescrito isolado some');
+  assert.equal(lookupKey('²', 'grc'), '', 'sobrescrito isolado some');
+  assert.equal(lookupKey('³', 'grc'), '', 'sobrescrito isolado some');
+
+  // AR: soft hyphen, notas editoriais, P colado e ÷.
+  assert.equal(lookupKey('­كَمَا', 'ar'), 'كَمَا', 'U+00AD removido');
+  assert.equal(lookupKey('Pكَمَا', 'ar'), 'كَمَا', 'P editorial removido');
+  assert.equal(lookupKey('حَق÷', 'ar'), 'حَقٌّ', '÷ vira shadda + dammatan');
+  assert.equal(lookupKey('[[artefato de formatação]]', 'ar'), '', 'nota editorial vazada');
+  assert.equal(lookupKey('[[nunatização tanwin]]', 'ar'), '', 'nota editorial vazada');
+
+  // DE: sem fallback por caixa — Beten/Wohnen/Gut não viram beten/wohnen/gut.
+  assert.equal(foldKey('Beten', 'de'), 'Beten', 'de é case-sensitive');
+  assert.equal(foldKey('beten', 'de'), 'beten', 'de é case-sensitive');
+  assert.notEqual(foldKey('Beten', 'de'), foldKey('beten', 'de'));
+  assert.equal(foldKey('Wohnen', 'de'), 'Wohnen');
+  assert.equal(foldKey('Gut', 'de'), 'Gut');
+  const deExact = new Map([['Beten', [{ original: 'Beten' }]]]);
+  const deCi = new Map([['beten', ['beten']]]);
+  assert.deepEqual(keysForCorrection('beten', 'de', deExact, deCi), [], 'de não casa Beten com beten');
+  assert.deepEqual(keysForCorrection('Beten', 'de', deExact, deCi), ['Beten']);
+  assert.deepEqual(keysForCorrection('BETEN', 'en', new Map([['beten', []]]), new Map([['beten', ['beten']]])), ['beten']);
+
+  // Precedência: específico por idioma vence o arquivo genérico.
+  assert.ok(
+    correctionPriority('correcao-bible-data.json') < correctionPriority('correcao-bible-data-heb.json'),
+    'genérico aplicado antes do específico',
+  );
   // fusão real: `/` era usado indevidamente no lugar de `+`
   assert.equal(normalizePosForFusion('fr', "d’Abraham", 'ADP/PROPN'), 'ADP+PROPN');
   assert.equal(normalizePosForFusion('fr', "d'homme", 'ADP/NOUN'), 'ADP+NOUN');
@@ -239,7 +342,12 @@ if (process.argv.includes('--self-test')) {
   assert.equal(normalizePosForFusion('fr', 'au-dessus', 'ADP/ADV'), 'ADP/ADV');
   assert.equal(normalizePosForFusion('fr', "c'est-à-dire", 'CCONJ/ADV'), 'CCONJ/ADV');
   assert.equal(normalizePosForFusion('id', 'bernyala-nyala', 'VERB/ADJ'), 'VERB/ADJ');
-  console.log('apply-correcoes: chave exata NFC/fallback por caixa e POS de fusão OK');
+  // `+` (fusão real) e `/` (classe dupla) entram LITERALMENTE como vêm do JSON.
+  assert.equal(normalizePosForFusion('pt', 'Jesus', 'PROPN'), 'PROPN');
+  assert.equal(normalizePosForFusion('pt', 'Cristo', 'NOUN+PROPN'), 'NOUN+PROPN');
+  assert.equal(normalizePosForFusion('grc', 'λόγος', 'NOUN/VERB'), 'NOUN/VERB');
+  assert.equal(normalizePosForFusion('heb', 'אֱלֹהִים', 'NOUN+PROPN'), 'NOUN+PROPN');
+  console.log('apply-correcoes: chave exata NFC, limpezas por idioma, precedência e POS OK');
   process.exit(0);
 }
 
@@ -323,6 +431,11 @@ if (filesToProcess.length === 0) {
   process.exit(0);
 }
 
+// Correções específicas por idioma são a última palavra: o genérico é
+// aplicado primeiro para preencher lacunas, nunca para sobrescrever o
+// arquivo `correcao-bible-data-<lang>.json`.
+filesToProcess.sort((a, b) => correctionPriority(a) - correctionPriority(b) || a.localeCompare(b));
+
 const languagesModified = new Set();
 const processedFiles = [];
 let totalEntriesApplied = 0;
@@ -365,15 +478,11 @@ for (const filePath of filesToProcess) {
     const n = lookupKey(palavra, lang);
     if (!wordsMap.has(n)) wordsMap.set(n, []);
     wordsMap.get(n).push({ original: palavra, dados });
-    const ci = foldKey(n);
+    const ci = foldKey(n, lang);
     if (!ciToExact.has(ci)) ciToExact.set(ci, []);
     ciToExact.get(ci).push(n);
   }
-  const matchExactKeys = (candidate) => {
-    const ek = lookupKey(candidate, lang);
-    if (wordsMap.has(ek)) return [ek];
-    return ciToExact.get(foldKey(ek)) ?? [];
-  };
+  const matchExactKeys = (candidate) => keysForCorrection(candidate, lang, wordsMap, ciToExact);
 
   // Identificar em quais livros bíblicos as palavras ocorrem
   console.log(`  Identificando livros bíblicos para [${lang}]...`);
@@ -466,7 +575,7 @@ for (const filePath of filesToProcess) {
     const ciIndex = new Map();
     for (const existingKey of Object.keys(bookData)) {
       const ek = lookupKey(existingKey, lang);
-      const ci = foldKey(ek);
+      const ci = foldKey(ek, lang);
       if (!exactIndex.has(ek)) exactIndex.set(ek, []);
       exactIndex.get(ek).push(existingKey);
       if (!ciIndex.has(ci)) ciIndex.set(ci, []);
@@ -484,7 +593,7 @@ for (const filePath of filesToProcess) {
       if (exactHits?.length) {
         for (const k of exactHits) keysToTouch.add(k);
       } else {
-        const ciHits = ciIndex.get(foldKey(normKey));
+        const ciHits = ciIndex.get(foldKey(normKey, lang));
         if (ciHits?.length) {
           for (const k of ciHits) keysToTouch.add(k);
         } else {
