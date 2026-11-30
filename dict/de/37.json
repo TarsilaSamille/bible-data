@@ -295,12 +295,12 @@
   },
   "zu": {
     "root": "zu",
-    "en": "to; at; for; too",
+    "en": "to; unto; at; too; closed",
     "translit": "zu",
     "pt": "a; para; junto a; demasiado",
     "es": "a; para; junto a; demasiado",
-    "id": "ke; kepada; untuk; terlalu",
-    "pos": "ADP/PART",
+    "id": "kepada; ke; di; terlalu",
+    "pos": "ADP/PART/ADV",
     "pos_counts": {
       "ADP": 7,
       "PART": 2
@@ -1177,11 +1177,11 @@
   },
   "erwärmen": {
     "root": "erwärmen",
-    "en": "to warm, to heat",
+    "en": "warm; warm oneself",
     "translit": "erwärmen",
-    "pt": "quente",
-    "es": "calor",
-    "id": "hangat",
+    "pt": "aquecer; aquecer-se",
+    "es": "calentar; calentarse",
+    "id": "menghangatkan diri",
     "pos": "VERB",
     "verses": [
       "1:6"
@@ -1214,11 +1214,11 @@
   },
   "verdient": {
     "root": "verdienen",
-    "en": "worthy",
+    "en": "deserved; earned; deserves",
     "translit": "verdient",
-    "pt": "digno",
-    "es": "dignos",
-    "id": "layak",
+    "pt": "merecido; merece; ganha",
+    "es": "merecido; merece; gana",
+    "id": "patut menerima; layak; mendapat",
     "pos": "VERB",
     "verses": [
       "1:6"
@@ -1274,10 +1274,10 @@
   "gehet": {
     "root": "gehen",
     "en": "go; walk",
-    "translit": "Gehet",
+    "translit": "gehet",
     "pt": "ide; andai",
     "es": "id; andad",
-    "id": "pergilah",
+    "id": "pergilah; berjalanlah",
     "pos": "VERB",
     "proper": true,
     "verses": [
@@ -3501,7 +3501,7 @@
   },
   "nein": {
     "root": "nein",
-    "translit": "Nein",
+    "translit": "nein",
     "en": "no",
     "pt": "não",
     "es": "no",
@@ -3663,11 +3663,11 @@
   "all": {
     "root": "all",
     "translit": "all",
-    "en": "all",
+    "en": "all; every",
     "pt": "todo; tudo",
     "es": "todo",
-    "id": "semua",
-    "pos": "DET",
+    "id": "semua; segala",
+    "pos": "DET/PRON",
     "verses": [
       "2:14",
       "2:17"
@@ -4489,13 +4489,13 @@
     ]
   },
   "meinen": {
-    "root": "mein; meinen",
+    "root": "mein",
     "translit": "meinen",
-    "en": "my; to think; suppose; mean",
+    "en": "my; to think; to mean",
     "pt": "meu; meus; minhas; pensar; julgar",
-    "es": "mi; mis; pensar; creer",
-    "id": "-ku; mengira; bermaksud",
-    "pos": "DET/VERB",
+    "es": "mi; mis; pensar; opinar",
+    "id": "milikku; berpikir; mengira",
+    "pos": "DET/PRON/VERB",
     "verses": [
       "2:23"
     ]
@@ -4760,12 +4760,12 @@
   },
   "Herr": {
     "root": "Herr",
-    "translit": "HERR",
-    "en": "Lord; lord; master",
+    "translit": "Herr",
+    "en": "Lord; master; sir",
     "pt": "Senhor; dono; mestre",
     "es": "Señor; dueño; amo",
-    "id": "Tuhan; tuan; pemilik",
-    "pos": "NOUN"
+    "id": "Tuhan; tuan",
+    "pos": "NOUN/PROPN"
   },
   "Herrlichkeit": {
     "root": "Herrlichkeit",
@@ -4996,13 +4996,13 @@
     "pos": "VERB/NOUN"
   },
   "Meinen": {
-    "root": "mein; meinen",
-    "translit": "meinen",
-    "en": "my; to think; suppose; mean",
+    "root": "mein",
+    "translit": "Meinen",
+    "en": "my; to think; to mean",
     "pt": "meu; meus; minhas; pensar; julgar",
-    "es": "mi; mis; pensar; creer",
-    "id": "-ku; mengira; bermaksud",
-    "pos": "DET/VERB"
+    "es": "mi; mis; pensar; opinar",
+    "id": "milikku; berpikir; mengira",
+    "pos": "DET/PRON/VERB"
   },
   "Ölbaum": {
     "root": "Ölbaum",
@@ -5330,20 +5330,20 @@
   "Hause": {
     "root": "Haus",
     "translit": "Hause",
-    "en": "house; home",
-    "pt": "casa; lar",
-    "es": "casa; hogar",
-    "id": "rumah",
-    "pos": "NOUN"
+    "en": "house; home; dwell",
+    "pt": "casa; lar; habite; more",
+    "es": "casa; hogar; habite",
+    "id": "rumah; tinggal",
+    "pos": "NOUN/VERB"
   },
   "Toten": {
     "root": "Tote",
     "translit": "Toten",
-    "en": "the dead",
-    "pt": "os mortos",
-    "es": "los muertos",
-    "id": "orang-orang mati",
-    "pos": "NOUN"
+    "en": "the dead; dead",
+    "pt": "os mortos; morto",
+    "es": "los muertos; muerto",
+    "id": "orang mati; mati",
+    "pos": "NOUN/ADJ"
   },
   "Trockene": {
     "root": "Trockene",
@@ -5415,6 +5415,15 @@
     "pt": "do mês",
     "es": "del mes",
     "id": "bulan itu",
+    "pos": "NOUN"
+  },
+  "Kleides": {
+    "root": "Kleid",
+    "translit": "Kleides",
+    "en": "of the garment; of the robe",
+    "pt": "da veste; da roupa",
+    "es": "del vestido; de la vestidura",
+    "id": "pakaian; jubah",
     "pos": "NOUN"
   }
 }
