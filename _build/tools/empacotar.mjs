@@ -19,7 +19,7 @@
  * pacote `pt` estar instalado.
  */
 
-import { existsSync, mkdirSync, rmSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, rmSync, readdirSync, readFileSync, writeFileSync, statSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 import { join } from 'node:path';
 import { execFile } from 'node:child_process';
@@ -127,10 +127,10 @@ const NOMES_LIVROS = [
 /** Traduções que têm capítulos em `bolls/`. */
 export function traducoesBolls() {
   if (!existsSync(BOLLS_DIR)) return [];
-  return readdirSync(BOLLS_DIR).filter((n) =>
-    existsSync(join(BOLLS_DIR, n)) &&
-    readdirSync(join(BOLLS_DIR, n)).some((d) => /^\d+$/.test(d))
-  ).sort();
+  return readdirSync(BOLLS_DIR).filter((n) => {
+    const p = join(BOLLS_DIR, n);
+    return statSync(p).isDirectory() && readdirSync(p).some((d) => /^\d+$/.test(d));
+  }).sort();
 }
 
 /**
