@@ -7,7 +7,7 @@ import { join, dirname } from 'node:path';
 function findDictReview(start) {
   let dir = start;
   for (let i = 0; i < 6; i++) {
-    const cand = join(dir, 'dict review');
+    const cand = join(dir, 'dict-review');
     if (existsSync(cand)) return cand;
     dir = dirname(dir);
   }

@@ -33,7 +33,7 @@ const BIBLE_READER_WEB_ROOT = existsSync(join(WEB_ROOT_FROM_SUBMODULE, '.git'))
   ? WEB_ROOT_FROM_SUBMODULE
   : join(REPO_DATA_ROOT, '..', 'bible-reader-web');
 const MESTRADO_ROOT = join(BIBLE_READER_WEB_ROOT, '..');
-const DICT_REVIEW_DIR = join(MESTRADO_ROOT, 'dict review');
+const DICT_REVIEW_DIR = join(MESTRADO_ROOT, 'dict-review');
 
 // Mapeamento de sufixos/nomes para código canônico de pasta em dict/
 const SUFFIX_TO_LANG = {
