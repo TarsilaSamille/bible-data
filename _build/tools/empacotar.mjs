@@ -19,12 +19,12 @@
  * pacote `pt` estar instalado.
  */
 
-import { existsSync, mkdirSync, rmSync, readdirSync } from 'node:fs';
+import { existsSync, mkdirSync, rmSync, readdirSync, readFileSync, writeFileSync, statSync, copyFileSync } from 'node:fs';
+import { gzipSync } from 'node:zlib';
 import { join } from 'node:path';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { availableParallelism } from 'node:os';
-import { copyFileSync } from 'node:fs';
 import { RAIZ, DICT_DIR, pacotes, livrosDo, lerJson, escreverJson } from './lib/io.mjs';
 import { entradaMobile, glosaUtil } from './lib/schema.mjs';
 
@@ -50,6 +50,123 @@ const DIST = join(RAIZ, '_build', 'dist');
  * `DictPackStore`).
  */
 export const PACOTES_MOBILE = ['ar', 'de', 'en', 'es', 'fr', 'gn', 'id', 'it', 'ja', 'ko', 'la', 'pt', 'ru', 'zh'];
+
+/** Diretório das traduções bíblicas (capítulos por livro). */
+export const BOLLS_DIR = join(RAIZ, 'bolls');
+
+/** Nomes dos 66 livros na ordem dos IDs bolls (1..66). */
+const NOMES_LIVROS = [
+  'Genesis',
+  'Exodus',
+  'Leviticus',
+  'Numbers',
+  'Deuteronomy',
+  'Joshua',
+  'Judges',
+  'Ruth',
+  '1 Samuel',
+  '2 Samuel',
+  '1 Kings',
+  '2 Kings',
+  '1 Chronicles',
+  '2 Chronicles',
+  'Ezra',
+  'Nehemiah',
+  'Esther',
+  'Job',
+  'Psalms',
+  'Proverbs',
+  'Ecclesiastes',
+  'Song of Solomon',
+  'Isaiah',
+  'Jeremiah',
+  'Lamentations',
+  'Ezekiel',
+  'Daniel',
+  'Hosea',
+  'Joel',
+  'Amos',
+  'Obadiah',
+  'Jonah',
+  'Micah',
+  'Nahum',
+  'Habakkuk',
+  'Zephaniah',
+  'Haggai',
+  'Zechariah',
+  'Malachi',
+  'Matthew',
+  'Mark',
+  'Luke',
+  'John',
+  'Acts',
+  'Romans',
+  '1 Corinthians',
+  '2 Corinthians',
+  'Galatians',
+  'Ephesians',
+  'Philippians',
+  'Colossians',
+  '1 Thessalonians',
+  '2 Thessalonians',
+  '1 Timothy',
+  '2 Timothy',
+  'Titus',
+  'Philemon',
+  'Hebrews',
+  'James',
+  '1 Peter',
+  '2 Peter',
+  '1 John',
+  '2 John',
+  '3 John',
+  'Jude',
+  'Revelation',
+];
+
+/** Traduções que têm capítulos em `bolls/`. */
+export function traducoesBolls() {
+  if (!existsSync(BOLLS_DIR)) return [];
+  return readdirSync(BOLLS_DIR).filter((n) => {
+    const p = join(BOLLS_DIR, n);
+    return statSync(p).isDirectory() && readdirSync(p).some((d) => /^\d+$/.test(d));
+  }).sort();
+}
+
+/**
+ * Pacote de texto de uma tradução no formato do bible-reader-web.
+ *
+ * O web usa `fflate.unzipSync` e abre `<nome do livro>/<cap>.json.gz` para cada
+ * livro que a tradução cobre. Os releases antigos publicavam o formato do
+ * Android (`<id do livro>/<cap>.json`, sem gzip), que o web não consegue ler:
+ * por isso o download falhava em produção mesmo com o CSP correto.
+ */
+export function pacoteBollsMobile(trad, saidaDir) {
+  const origem = join(BOLLS_DIR, trad);
+  rmSync(saidaDir, { recursive: true, force: true });
+  mkdirSync(saidaDir, { recursive: true });
+
+  let livros = 0;
+  let capitulos = 0;
+  for (let b = 1; b <= NOMES_LIVROS.length; b++) {
+    const dirLivro = join(origem, String(b));
+    if (!existsSync(dirLivro)) continue;
+    const nome = NOMES_LIVROS[b - 1];
+    mkdirSync(join(saidaDir, nome), { recursive: true });
+    let n = 0;
+    for (const f of readdirSync(dirLivro)) {
+      if (!/^\d+\.json$/.test(f)) continue;
+      const cap = Number(f.replace('.json', ''));
+      if (!Number.isInteger(cap) || cap < 1) continue;
+      const dados = readFileSync(join(dirLivro, f));
+      writeFileSync(join(saidaDir, nome, `${cap}.json.gz`), gzipSync(dados, { mtime: 0 }));
+      capitulos++;
+      n++;
+    }
+    if (n > 0) livros++;
+  }
+  return { livros, capitulos };
+}
 
 /**
  * Pacote mobile de um idioma: os mesmos livros, com o formato enxuto.
@@ -183,6 +300,19 @@ export async function empacotar(opcoes = {}) {
     }
   }
 
+  // 3. Pacotes de texto (bolls-mobile-<TRAD>.zip) — consumidos pelo web.
+  //    Formato: <nome do livro>/<cap>.json.gz (ver pacoteBollsMobile).
+  if (mobile) {
+    for (const trad of traducoesBolls()) {
+      tarefas.push(async () => {
+        const dir = join(DIST, 'bolls-mobile', trad);
+        const res = pacoteBollsMobile(trad, dir);
+        const zip = await zipar(dir, join(DIST, `bolls-mobile-${trad}.zip`));
+        return { trad, tipo: 'bolls-mobile', zip, capitulos: res.capitulos };
+      });
+    }
+  }
+
   const feitos = await asyncPool(concurrency, tarefas, (task) => task());
   return feitos;
 }
@@ -194,7 +324,7 @@ if (process.argv[1] && process.argv[1].endsWith('empacotar.mjs')) {
     .then((feitos) => {
       console.log(`${feitos.length} pacote(s) em dist/ em ${((Date.now() - t0) / 1000).toFixed(1)}s`);
       for (const f of feitos) {
-        const extra = f.entradas ? `${f.entradas} entradas` : '';
+        const extra = f.entradas ? `${f.entradas} entradas` : (f.capitulos ? `${f.capitulos} capítulos` : '');
         console.log(`  ${f.zip.split('/').pop().padEnd(26)} ${extra}`);
       }
     })
