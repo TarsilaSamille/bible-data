@@ -11,7 +11,7 @@ const RAIZ = process.cwd();
 function findDictReview(start) {
   let dir = start;
   for (let i = 0; i < 6; i++) {
-    const cand = join(dir, 'dict review');
+    const cand = join(dir, 'dict-review');
     if (existsSync(cand)) return cand;
     dir = dirname(dir);
   }
@@ -20,7 +20,7 @@ function findDictReview(start) {
 
 const dir = findDictReview(RAIZ);
 if (!dir) {
-  console.error('gen-corrected-keys: pasta "dict review" não encontrada');
+  console.error('gen-corrected-keys: pasta "dict-review" não encontrada');
   process.exit(1);
 }
 
