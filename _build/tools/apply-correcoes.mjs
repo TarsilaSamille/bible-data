@@ -20,20 +20,90 @@
  */
 
 import { existsSync, readFileSync, writeFileSync, readdirSync, statSync } from 'node:fs';
-import { join, dirname, basename } from 'node:path';
+import { join, dirname, basename, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execSync } from 'node:child_process';
 import assert from 'node:assert/strict';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
-const REPO_DATA_ROOT = join(__dirname, '..', '..');
-const WEB_ROOT_FROM_SUBMODULE = join(REPO_DATA_ROOT, '..', '..');
-const BIBLE_READER_WEB_ROOT = existsSync(join(WEB_ROOT_FROM_SUBMODULE, '.git'))
-  ? WEB_ROOT_FROM_SUBMODULE
-  : join(REPO_DATA_ROOT, '..', 'bible-reader-web');
-const MESTRADO_ROOT = join(BIBLE_READER_WEB_ROOT, '..');
+
+/**
+ * Sobe a árvore a partir de `start` até encontrar a raiz do monorepo mestrado.
+ * Critério: diretório que tenha `scriptorium` e `scriptorium-mobile` como irmãos.
+ * Isso faz o script funcionar a partir de QUALQUER uma das três cópias
+ * (bible-data/, scriptorium/public/data/ e scriptorium-mobile/dict-src/).
+ */
+function findMonorepoRoot(start) {
+  let dir = resolve(start);
+  for (let i = 0; i < 12; i++) {
+    if (existsSync(join(dir, 'scriptorium')) && existsSync(join(dir, 'scriptorium-mobile'))) return dir;
+    const parent = dirname(dir);
+    if (parent === dir) break;
+    dir = parent;
+  }
+  return null;
+}
+
+const MESTRADO_ROOT = findMonorepoRoot(__dirname) || findMonorepoRoot(process.cwd());
+if (!MESTRADO_ROOT) {
+  console.error(
+    `ERRO: raiz do monorepo mestrado não encontrada a partir de ${__dirname} ` +
+      `(procurando um diretório com scriptorium/ e scriptorium-mobile/).`
+  );
+  process.exit(1);
+}
+const WEB_ROOT = join(MESTRADO_ROOT, 'scriptorium');
+const MOBILE_ROOT = join(MESTRADO_ROOT, 'scriptorium-mobile');
+// Checkout canônico dos dados: o submódulo usado pelo Web. Usar sempre este
+// caminho (e não o diretório da cópia do script) mantém o cwd correto para
+// gen-corrected-keys.mjs, que escreve em <cwd>/../../src/lib/dictionary/.
+const DATA_ROOT = join(WEB_ROOT, 'public', 'data');
+const MOBILE_DICT_SRC = join(MOBILE_ROOT, 'dict-src');
 const DICT_REVIEW_DIR = join(MESTRADO_ROOT, 'dict-review');
+
+function missingPaths() {
+  const required = [
+    [MESTRADO_ROOT, 'raiz do monorepo'],
+    [WEB_ROOT, 'Web (scriptorium)'],
+    [join(WEB_ROOT, '.git'), '.git do Web'],
+    [join(WEB_ROOT, 'src', 'hooks', 'profile', 'usePreferences.ts'), 'usePreferences.ts do Web'],
+    [join(WEB_ROOT, 'src', 'lib', 'dictionary'), 'pasta corrected-keys.generated.json do Web'],
+    [DATA_ROOT, 'checkout canônico de bible-data (scriptorium/public/data)'],
+    [join(DATA_ROOT, '.git'), '.git do submódulo public/data'],
+    [join(DATA_ROOT, '_build', 'tools', 'gen-corrected-keys.mjs'), 'gen-corrected-keys.mjs'],
+    [DICT_REVIEW_DIR, 'diretório de correções (dict-review)'],
+    [MOBILE_ROOT, 'Mobile (scriptorium-mobile)'],
+    [join(MOBILE_ROOT, '.git'), '.git do Mobile'],
+    [MOBILE_DICT_SRC, 'submódulo dict-src do Mobile'],
+    [join(MOBILE_DICT_SRC, '.git'), '.git do submódulo dict-src'],
+  ];
+  return required.filter(([p]) => !existsSync(p));
+}
+
+function printPaths() {
+  console.log(`  monorepo : ${MESTRADO_ROOT}`);
+  console.log(`  web      : ${WEB_ROOT}`);
+  console.log(`  dados    : ${DATA_ROOT}`);
+  console.log(`  mobile   : ${MOBILE_ROOT}`);
+  console.log(`  dict-src : ${MOBILE_DICT_SRC}`);
+  console.log(`  correções: ${DICT_REVIEW_DIR}`);
+  const missing = missingPaths();
+  if (missing.length) {
+    for (const [p, label] of missing) console.error(`  FALTANDO: ${label} -> ${p}`);
+  } else {
+    console.log('  Todos os caminhos necessários existem.');
+  }
+}
+
+/** Apenas leitura: usado pelos modos --dry-run/--check-paths. */
+function readHead(cwd) {
+  try {
+    return execSync('git rev-parse --short HEAD', { cwd, encoding: 'utf8' }).trim();
+  } catch {
+    return '(indisponível)';
+  }
+}
 
 // Mapeamento de sufixos/nomes para código canônico de pasta em dict/
 const SUFFIX_TO_LANG = {
@@ -158,6 +228,9 @@ const AR_EDITORIAL = /\[\[[^\]]*\]\]|\[[^\]]*\]\]/gu;
  *  - ar: U+00AD, notas `[[...]]`, `P` colado em palavra e `÷`→ shadda+dammatan.
  */
 const normCache = new Map();
+// Remove pontuação colada no INÍCIO e FIM da palavra (não só no fim)
+// PUNCT_START_END removed - using trailing-only punctuation removal
+
 function lookupKey(word, lang) {
   if (!word || typeof word !== 'string') return '';
   const cacheKey = `${lang}:${word}`;
@@ -179,15 +252,26 @@ function lookupKey(word, lang) {
       .replace(AR_DIVISION, '\u0651\u064C')
       .replace(AR_EDITORIAL, '');
   }
+  // Remove pontuação colada nas bordas (início e fim)
+  // PUNCT_START_END removido: use trailing-only regex acima + case-insensitive lookup
 
   const res = src
     .normalize('NFC')
     .replace(/[\u2018\u2019\u02BC]/g, "'")
-    .replace(/[\u037E;.,\]…?؟]+$/u, '')
+    .replace(/[\u037E;.,:!?\]…\u061F?？]+$/u, '')
     .trim();
 
   normCache.set(cacheKey, res);
   return res;
+}
+
+// Lookup case-insensitive para todos exceto alemão (que é case-sensitive)
+function lookupDict(dictData, normKey, lang) {
+  if (dictData[normKey]) return dictData[normKey];
+  if (lang === 'de') return undefined;
+  const lower = normKey.toLowerCase();
+  if (lower !== normKey && dictData[lower]) return dictData[lower];
+  return undefined;
 }
 
 /** 2º nível de fallback: diferencia maiúsculas/minúsculas mas PRESERVA
@@ -210,6 +294,9 @@ function keysForCorrection(candidate, lang, wordsMap, ciToExact) {
   const ek = lookupKey(candidate, lang);
   if (wordsMap.has(ek)) return [ek];
   if (lang === 'de') return [];
+  // Tenta lookup case-insensitive direto no índice de chaves exatas
+  const byCi = lookupDict(wordsMap, ek, lang);
+  if (byCi) return byCi;
   return ciToExact.get(foldKey(ek, lang)) ?? [];
 }
 
@@ -246,7 +333,7 @@ if (process.argv.includes('--normalize-pos')) {
   let arquivos = 0, chaves = 0;
   const langs = [...new Set(Object.values(SUFFIX_TO_LANG))];
   for (const lang of langs) {
-    const dir = join(REPO_DATA_ROOT, 'dict', lang);
+    const dir = join(DATA_ROOT, 'dict', lang);
     if (!existsSync(dir)) continue;
     for (const f of readdirSync(dir).filter(f => /^\d+\.json$/.test(f))) {
       const p = join(dir, f);
@@ -261,6 +348,37 @@ if (process.argv.includes('--normalize-pos')) {
     }
   }
   console.log(`normalize-pos: ${chaves} chaves em ${arquivos} arquivos ajustadas (fusão +).`);
+  process.exit(0);
+}
+
+// Inspeção sem mutação: node apply-correcoes.mjs --dry-run (ou --check-paths)
+if (process.argv.includes('--dry-run') || process.argv.includes('--check-paths')) {
+  console.log('\n=== MODO DRY-RUN / CHECK-PATHS (nenhuma operação será executada) ===');
+  console.log('Caminhos resolvidos:');
+  printPaths();
+  console.log(`\nHEAD atual de ${DATA_ROOT}: ${readHead(DATA_ROOT)}`);
+  console.log('\nOperações git planejadas (SHA do novo commit = <NOVO_SHA>):');
+  console.log(`[1] bible-data em ${DATA_ROOT}`);
+  console.log('    git fetch origin');
+  console.log('    git add .');
+  console.log('    git commit -m "feat(dict): aplica correções léxicas [...] e atualiza índices"');
+  console.log('    git rebase --onto origin/main <merge-base(HEAD,origin/main)> HEAD   # se houver commits locais');
+  console.log('    git push origin HEAD:main');
+  console.log(`[2] tag/release em ${DATA_ROOT}`);
+  console.log('    git tag -a vYYYY.MM.DD.NN -m "Release ..."   # se a tag não existir');
+  console.log('    git push origin <tag>');
+  console.log('    gh release create <tag> <zips> ...            # se o release não existir');
+  console.log(`[3] Web em ${WEB_ROOT}`);
+  console.log(`    (em ${DATA_ROOT}) git fetch origin && git checkout <NOVO_SHA>`);
+  console.log('    git add public/data src/hooks/profile/usePreferences.ts src/lib/dictionary/corrected-keys.generated.json');
+  console.log('    git commit -m "chore(dict): atualiza submódulo bible-data ..."');
+  console.log('    git fetch origin; git rebase --onto origin/main <base> HEAD; git push origin HEAD:main');
+  console.log(`[4] Mobile em ${MOBILE_ROOT}`);
+  console.log(`    (em ${MOBILE_DICT_SRC}) git fetch origin && git checkout <NOVO_SHA>`);
+  console.log('    git add dict-src');
+  console.log('    git commit -m "chore(dict): atualiza submódulo dict-src ..."');
+  console.log('    git fetch origin; git rebase --onto origin/main <base> HEAD; git push origin HEAD:main');
+  console.log('[5] Esvaziar JSONs de correção processados SOMENTE se [1]..[4] não falharem.');
   process.exit(0);
 }
 
@@ -347,7 +465,28 @@ if (process.argv.includes('--self-test')) {
   assert.equal(normalizePosForFusion('pt', 'Cristo', 'NOUN+PROPN'), 'NOUN+PROPN');
   assert.equal(normalizePosForFusion('grc', 'λόγος', 'NOUN/VERB'), 'NOUN/VERB');
   assert.equal(normalizePosForFusion('heb', 'אֱלֹהִים', 'NOUN+PROPN'), 'NOUN+PROPN');
-  console.log('apply-correcoes: chave exata NFC, limpezas por idioma, precedência e POS OK');
+
+  // Resolução de caminhos a partir de QUALQUER uma das três cópias do script.
+  const copias = [
+    join(MESTRADO_ROOT, 'bible-data', '_build', 'tools', 'apply-correcoes.mjs'),
+    join(DATA_ROOT, '_build', 'tools', 'apply-correcoes.mjs'),
+    join(MOBILE_DICT_SRC, '_build', 'tools', 'apply-correcoes.mjs'),
+  ];
+  for (const copia of copias) {
+    assert.ok(existsSync(copia), `cópia do script existe: ${copia}`);
+    assert.equal(findMonorepoRoot(dirname(copia)), MESTRADO_ROOT, `raiz detectada a partir de ${copia}`);
+  }
+  assert.equal(WEB_ROOT, join(MESTRADO_ROOT, 'scriptorium'), 'WEB_ROOT');
+  assert.equal(MOBILE_ROOT, join(MESTRADO_ROOT, 'scriptorium-mobile'), 'MOBILE_ROOT');
+  assert.equal(DATA_ROOT, join(WEB_ROOT, 'public', 'data'), 'DATA_ROOT usa o submódulo do Web');
+  assert.equal(MOBILE_DICT_SRC, join(MOBILE_ROOT, 'dict-src'), 'MOBILE_DICT_SRC');
+  assert.equal(DICT_REVIEW_DIR, join(MESTRADO_ROOT, 'dict-review'), 'DICT_REVIEW_DIR');
+  assert.deepEqual(missingPaths(), [], 'todos os caminhos necessários existem');
+  assert.ok(
+    existsSync(join(WEB_ROOT, 'src', 'lib', 'dictionary')),
+    'destino de corrected-keys.generated.json existe',
+  );
+  console.log('apply-correcoes: chave exata NFC, limpezas por idioma, precedência, POS e caminhos OK');
   process.exit(0);
 }
 
@@ -384,8 +523,8 @@ const filesToProcess = [];
 const searchDirs = [
   DICT_REVIEW_DIR,
   MESTRADO_ROOT,
-  BIBLE_READER_WEB_ROOT,
-  REPO_DATA_ROOT,
+  WEB_ROOT,
+  DATA_ROOT,
   process.cwd(),
   join(process.cwd(), '..')
 ];
@@ -462,7 +601,7 @@ for (const filePath of filesToProcess) {
   }
 
   const lang = detectLanguage(filePath, data);
-  const dictLangDir = join(REPO_DATA_ROOT, 'dict', lang);
+  const dictLangDir = join(DATA_ROOT, 'dict', lang);
   if (!existsSync(dictLangDir)) {
     console.warn(`- ${basename(filePath)}: diretório dict/${lang} não encontrado. Ignorando.`);
     continue;
@@ -508,7 +647,7 @@ for (const filePath of filesToProcess) {
   // 2) Escanear textos bíblicos correspondentes em bolls/
   const textNames = CANONICAL_TEXTS[lang] || [];
   for (const tName of textNames) {
-    const tDir = join(REPO_DATA_ROOT, 'bolls', tName);
+    const tDir = join(DATA_ROOT, 'bolls', tName);
     if (!existsSync(tDir)) continue;
     try {
       const bookDirs = readdirSync(tDir).filter(d => /^\d+$/.test(d));
@@ -652,26 +791,26 @@ if (languagesModified.size === 0) {
 console.log(`\n=== REGENERANDO ÍNDICES DE BIBLE-DATA ===`);
 if (languagesModified.has('grc')) {
   console.log(`- Regenerando grc-index.json...`);
-  execSync(`node _build/tools/gerar-grc-index.mjs`, { cwd: REPO_DATA_ROOT, stdio: 'inherit' });
+  execSync(`node _build/tools/gerar-grc-index.mjs`, { cwd: DATA_ROOT, stdio: 'inherit' });
 }
 
 for (const lang of languagesModified) {
   console.log(`- Regenerando master.json para [${lang}]...`);
-  execSync(`node _build/tools/gen-master.mjs ${lang}`, { cwd: REPO_DATA_ROOT, stdio: 'inherit' });
+  execSync(`node _build/tools/gen-master.mjs ${lang}`, { cwd: DATA_ROOT, stdio: 'inherit' });
 }
 
 console.log(`- Regenerando corrected-keys.generated.json (precedência do JSON no runtime)...`);
-execSync(`node _build/tools/gen-corrected-keys.mjs`, { cwd: REPO_DATA_ROOT, stdio: 'inherit' });
+execSync(`node _build/tools/gen-corrected-keys.mjs`, { cwd: DATA_ROOT, stdio: 'inherit' });
 
 console.log(`- Regenerando pt_master_glossary.json...`);
-execSync(`node _build/tools/gen-pt-glossary.mjs`, { cwd: REPO_DATA_ROOT, stdio: 'inherit' });
+execSync(`node _build/tools/gen-pt-glossary.mjs`, { cwd: DATA_ROOT, stdio: 'inherit' });
 
 console.log(`- Empacotando arquivos zip para [${[...languagesModified].join(', ')}]...`);
 const langsArgs = [...languagesModified].join(' ');
-execSync(`node _build/tools/empacotar.mjs ${langsArgs}`, { cwd: REPO_DATA_ROOT, stdio: 'inherit' });
+execSync(`node _build/tools/empacotar.mjs ${langsArgs}`, { cwd: DATA_ROOT, stdio: 'inherit' });
 
 // 3. Invalidação de Cache no Web/PWA
-const usePrefPath = join(BIBLE_READER_WEB_ROOT, 'src', 'hooks', 'profile', 'usePreferences.ts');
+const usePrefPath = join(WEB_ROOT, 'src', 'hooks', 'profile', 'usePreferences.ts');
 if (existsSync(usePrefPath)) {
   try {
     let prefContent = readFileSync(usePrefPath, 'utf8');
@@ -688,119 +827,221 @@ if (existsSync(usePrefPath)) {
   }
 }
 
-// 4. Git, Tag e Release
+// 4. Git, Tag e Release — etapas independentes: uma falha NÃO aborta as demais.
 console.log(`\n=== PUBLICANDO ALTERAÇÕES ===`);
-try {
-  execSync(`git add .`, { cwd: REPO_DATA_ROOT, stdio: 'inherit' });
-  // GitHub recusa qualquer arquivo > 100 MB (GH001) e o pre-receive hook rejeita
-  // o push inteiro. Um artefato derivado (ex.: `dict/heb/expanded_heb.json`,
-  // 747 MB) entrava no `git add .` e travava a publicação. Fala antes do
-  // commit/push, quando ainda é só remover o caminho do .gitignore.
+const errors = [];
+const warnings = [];
+const langListStr = [...languagesModified].join(', ');
+
+function sh(command, cwd) {
+  return execSync(command, { cwd, encoding: 'utf8' }).trim();
+}
+
+function stage(name, fn) {
+  console.log(`\n--- ${name} ---`);
+  try {
+    return fn();
+  } catch (err) {
+    const msg = err?.message || String(err);
+    console.error(`FALHA em ${name}: ${msg}`);
+    errors.push(`${name}: ${msg}`);
+    return null;
+  }
+}
+
+/**
+ * Commita (quando há alterações), rebaseia em cima de origin/main SEM perder
+ * trabalho e empurra HEAD:main. Funciona tanto em HEAD destacado quanto em
+ * branch main: o rebase usa o merge-base como ponto de corte, preservando os
+ * commits locais que ainda não estão no remoto.
+ */
+function commitFetchRebasePush(cwd, message, { add, beforeCommit } = {}) {
+  execSync('git fetch origin', { cwd, stdio: 'inherit' });
+  execSync(add, { cwd, stdio: 'inherit' });
+  if (beforeCommit) beforeCommit();
+
+  const status = sh('git status --porcelain', cwd);
+  if (status) {
+    execSync(`git commit -m ${JSON.stringify(message)}`, { cwd, stdio: 'inherit' });
+  } else {
+    console.log('  Sem alterações para commitar; verificando histórico local...');
+  }
+
+  const head = sh('git rev-parse HEAD', cwd);
+  const upstream = sh('git rev-parse origin/main', cwd);
+  const base = sh('git merge-base HEAD origin/main', cwd);
+  if (head !== upstream && base === head) {
+    // HEAD já é ancestral de origin/main: avanço em fast-forward (sem reset).
+    console.log(`  HEAD já está em origin/main; avançando para ${upstream.slice(0, 10)}...`);
+    execSync('git merge --ff-only origin/main', { cwd, stdio: 'inherit' });
+  } else if (head !== upstream && base !== head) {
+    console.log(`  Rebase: ${head.slice(0, 10)} (base ${base.slice(0, 10)}) -> origin/main (${upstream.slice(0, 10)})`);
+    try {
+      execSync(`git rebase --onto origin/main ${base} HEAD`, { cwd, stdio: 'inherit' });
+    } catch (rebaseErr) {
+      // --abort desfaz só o rebase em andamento: não é reset --hard e não
+      // descarta commits nem alterações locais.
+      try { execSync('git rebase --abort', { cwd, stdio: 'ignore' }); } catch {}
+      throw new Error(`conflito no rebase; nada foi empurrado (${rebaseErr.message}). Resolva manualmente em ${cwd}`);
+    }
+  }
+  const newSha = sh('git rev-parse HEAD', cwd);
+  execSync('git push origin HEAD:main', { cwd, stdio: 'inherit' });
+  return newSha;
+}
+
+function guardLargeFiles(cwd) {
+  // GitHub recusa arquivos > 100 MB (GH001) e o pre-receive hook rejeita o
+  // push inteiro. Falha ANTES do commit, quando basta ajustar o .gitignore.
   const LIMITE_MB = 100;
-  const staged = execSync(`git diff --cached --name-only -z`, { cwd: REPO_DATA_ROOT, encoding: 'buffer' })
+  const staged = execSync('git diff --cached --name-only -z', { cwd, encoding: 'buffer' })
     .toString('utf8').split('\0').filter(Boolean);
   const gigantes = [];
   for (const f of staged) {
     try {
-      const sz = statSync(join(REPO_DATA_ROOT, f)).size;
+      const sz = statSync(join(cwd, f)).size;
       if (sz > LIMITE_MB * 1024 * 1024) gigantes.push(`${(sz / 1048576).toFixed(1)} MB  ${f}`);
     } catch {}
   }
   if (gigantes.length) {
-    console.error(`\nERRO: arquivo(s) acima de ${LIMITE_MB} MB no commit (GitHub recusa > 100 MB):`);
-    for (const g of gigantes) console.error(`  - ${g}`);
-    console.error(`\nArtefato derivado: adicione o caminho em .gitignore. Nada foi commitado.`);
-    process.exit(1);
+    throw new Error(`arquivo(s) acima de ${LIMITE_MB} MB no commit (GitHub recusa > 100 MB): ${gigantes.join('; ')}. Adicione o caminho em .gitignore; nada foi commitado.`);
   }
-  const status = execSync(`git status --porcelain`, { cwd: REPO_DATA_ROOT, encoding: 'utf8' }).trim();
-  const langListStr = [...languagesModified].join(', ');
-  if (status) {
-    execSync(`git commit -m "feat(dict): aplica correções léxicas [${langListStr}] e atualiza índices"`, { cwd: REPO_DATA_ROOT, stdio: 'inherit' });
-    execSync(`git push origin main`, { cwd: REPO_DATA_ROOT, stdio: 'inherit' });
-  }
-
-  // Próxima tag vYYYY.MM.DD.XX
-  const now = new Date();
-  const yyyy = now.getFullYear();
-  const mm = String(now.getMonth() + 1).padStart(2, '0');
-  const dd = String(now.getDate()).padStart(2, '0');
-  const prefix = `v${yyyy}.${mm}.${dd}.`;
-
-  const existingTagsRaw = execSync(`git tag -l "${prefix}*"`, { cwd: REPO_DATA_ROOT, encoding: 'utf8' }).trim();
-  let maxSeq = 0;
-  if (existingTagsRaw) {
-    for (const t of existingTagsRaw.split('\n')) {
-      const numPart = t.replace(prefix, '').trim();
-      const num = parseInt(numPart, 10);
-      if (!isNaN(num) && num > maxSeq) maxSeq = num;
-    }
-  }
-  const nextSeq = maxSeq + 1;
-  const newTag = `${prefix}${nextSeq}`;
-
-  console.log(`Criando e enviando nova tag: ${newTag}`);
-  execSync(`git tag -a "${newTag}" -m "Release ${newTag} [${langListStr}]"`, { cwd: REPO_DATA_ROOT, stdio: 'inherit' });
-  execSync(`git push origin "${newTag}"`, { cwd: REPO_DATA_ROOT, stdio: 'inherit' });
-
-  try {
-    const assetsDist = join(REPO_DATA_ROOT, '_build', 'dist');
-    const zipFiles = existsSync(assetsDist) ? readdirSync(assetsDist).filter(f => f.endsWith('.zip')).map(f => join(assetsDist, f)) : [];
-    if (zipFiles.length > 0) {
-      console.log(`Publicando release com ${zipFiles.length} zip(s) via gh release...`);
-      execSync(`gh release create "${newTag}" ${zipFiles.map(z => `"${z}"`).join(' ')} --repo TarsilaSamille/bible-data --title "${newTag}" --notes "Atualização multilingue de dicionários (${langListStr}) - ${newTag}"`, { cwd: REPO_DATA_ROOT, stdio: 'inherit' });
-    }
-  } catch {
-    console.log(`Nota: GitHub Actions publicará os assets automaticamente a partir da tag ${newTag}.`);
-  }
-
-  console.log(`\nTag ${newTag} publicada com sucesso!`);
-
-  // 5. Atualizar o submódulo e versão de cache no bible-reader-web (Web/PWA)
-  if (existsSync(join(BIBLE_READER_WEB_ROOT, '.git'))) {
-    console.log(`\n=== ATUALIZANDO REPOSITÓRIO WEB (bible-reader-web) ===`);
-    try {
-      execSync(`git add public/data src/hooks/profile/usePreferences.ts`, { cwd: BIBLE_READER_WEB_ROOT, stdio: 'inherit' });
-      const webStatus = execSync(`git status --porcelain public/data src/hooks/profile/usePreferences.ts`, { cwd: BIBLE_READER_WEB_ROOT, encoding: 'utf8' }).trim();
-      if (webStatus) {
-        console.log(`Comitando atualização do submódulo bible-data (${newTag}) e usePreferences.ts no Web...`);
-        execSync(`git commit -m "chore(dict): atualiza submódulo bible-data para ${newTag} e invalida cache"`, { cwd: BIBLE_READER_WEB_ROOT, stdio: 'inherit' });
-        execSync(`git push origin main`, { cwd: BIBLE_READER_WEB_ROOT, stdio: 'inherit' });
-        console.log(`✓ Repositório bible-reader-web atualizado com sucesso (Vercel iniciará o deploy)!`);
-      } else {
-        console.log(`Nenhuma alteração pendente no repositório bible-reader-web.`);
-      }
-    } catch (webErr) {
-      console.warn(`Aviso ao atualizar repositório bible-reader-web:`, webErr.message);
-    }
-  }
-
-  // 6. Atualizar o submódulo no bible-app-mobile (dict-src)
-  const BIBLE_APP_MOBILE_ROOT = join(MESTRADO_ROOT, 'bible-app-mobile');
-  const mobileDictSrc = join(BIBLE_APP_MOBILE_ROOT, 'dict-src');
-  if (existsSync(join(mobileDictSrc, '.git'))) {
-    console.log(`\n=== ATUALIZANDO SUBMÓDULO DO MOBILE (bible-app-mobile/dict-src) ===`);
-    try {
-      execSync(`git fetch origin main && git checkout origin/main`, { cwd: mobileDictSrc, stdio: 'inherit' });
-      execSync(`git add dict-src`, { cwd: BIBLE_APP_MOBILE_ROOT, stdio: 'inherit' });
-      const mobileStatus = execSync(`git status --porcelain dict-src`, { cwd: BIBLE_APP_MOBILE_ROOT, encoding: 'utf8' }).trim();
-      if (mobileStatus) {
-        console.log(`Comitando atualização do submódulo dict-src (${newTag}) no mobile...`);
-        execSync(`git commit -m "chore(dict): atualiza submódulo dict-src para ${newTag}"`, { cwd: BIBLE_APP_MOBILE_ROOT, stdio: 'inherit' });
-        execSync(`git push origin main`, { cwd: BIBLE_APP_MOBILE_ROOT, stdio: 'inherit' });
-        console.log(`✓ Repositório bible-app-mobile atualizado com sucesso!`);
-      } else {
-        console.log(`Submódulo dict-src no mobile já está atualizado.`);
-      }
-    } catch (mobileErr) {
-      console.warn(`Aviso ao atualizar submódulo no mobile:`, mobileErr.message);
-    }
-  }
-} catch (gitErr) {
-  console.error(`ERRO no git:`, gitErr.message);
-  process.exit(1);
 }
 
-// 7. Esvaziar os arquivos de correções processados
+function tagExistsRemote(tag) {
+  try {
+    return !!sh(`git ls-remote --tags origin "refs/tags/${tag}"`, DATA_ROOT);
+  } catch {
+    return false;
+  }
+}
+
+const missing = missingPaths();
+for (const [p, label] of missing) {
+  console.error(`FALTANDO: ${label} -> ${p}`);
+  errors.push(`caminho obrigatório ausente: ${label} (${p})`);
+}
+
+// 4.1 Publicar bible-data (funciona em HEAD destacado ou em main).
+const newSha = missing.length
+  ? null
+  : stage('ETAPA 1/4: bible-data', () =>
+      commitFetchRebasePush(
+        DATA_ROOT,
+        `feat(dict): aplica correções léxicas [${langListStr}] e atualiza índices`,
+        { add: 'git add .', beforeCommit: () => guardLargeFiles(DATA_ROOT) },
+      ),
+    );
+
+// 4.2 Tag/release — uma tag ou release existente não aborta as etapas seguintes.
+let newTag = null;
+if (newSha) {
+  newTag = stage('ETAPA 2/4: tag/release', () => {
+    const now = new Date();
+    const prefix = `v${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, '0')}.${String(now.getDate()).padStart(2, '0')}.`;
+    const existingTagsRaw = sh(`git tag -l "${prefix}*"`, DATA_ROOT);
+    let maxSeq = 0;
+    for (const t of existingTagsRaw ? existingTagsRaw.split('\n') : []) {
+      const num = parseInt(t.replace(prefix, '').trim(), 10);
+      if (!isNaN(num) && num > maxSeq) maxSeq = num;
+    }
+    const tag = `${prefix}${maxSeq + 1}`;
+    newTag = tag;
+
+    if (sh(`git tag -l "${tag}"`, DATA_ROOT)) {
+      console.log(`Tag ${tag} já existe localmente; reaproveitando sem recriar.`);
+    } else if (tagExistsRemote(tag)) {
+      console.log(`Tag ${tag} já existe no remoto; reaproveitando sem recriar.`);
+    } else {
+      try {
+        execSync(`git tag -a "${tag}" -m "Release ${tag} [${langListStr}]"`, { cwd: DATA_ROOT, stdio: 'inherit' });
+        execSync(`git push origin "${tag}"`, { cwd: DATA_ROOT, stdio: 'inherit' });
+        console.log(`Tag ${tag} criada e enviada.`);
+      } catch (tagErr) {
+        if (/already exists/i.test(tagErr.message || '')) {
+          warnings.push(`tag ${tag} já existe; reaproveitada.`);
+        } else {
+          errors.push(`tag ${tag}: ${tagErr.message}`);
+        }
+      }
+    }
+
+    try {
+      const assetsDist = join(DATA_ROOT, '_build', 'dist');
+      const zipFiles = existsSync(assetsDist)
+        ? readdirSync(assetsDist).filter(f => f.endsWith('.zip')).map(f => join(assetsDist, f))
+        : [];
+      if (zipFiles.length) {
+        console.log(`Publicando release com ${zipFiles.length} zip(s) via gh release...`);
+        execSync(
+          `gh release create "${tag}" ${zipFiles.map(z => `"${z}"`).join(' ')} --repo TarsilaSamille/bible-data --title "${tag}" --notes "Atualização multilingue de dicionários (${langListStr}) - ${tag}"`,
+          { cwd: DATA_ROOT, stdio: 'inherit' },
+        );
+      } else {
+        console.log('Sem zips para anexar; GitHub Actions publicará os assets a partir da tag.');
+      }
+    } catch (releaseErr) {
+      const msg = releaseErr.message || String(releaseErr);
+      if (/already exists|already_exists|422/i.test(msg)) warnings.push(`release ${tag} já existe; mantido.`);
+      else warnings.push(`gh release create falhou (${msg}); GitHub Actions publicará assets a partir da tag ${tag}.`);
+    }
+    return tag;
+  });
+} else {
+  errors.push('ETAPAS 2/4, 3/4 e 4/4: puladas porque a publicação de bible-data falhou');
+}
+
+// 4.3 Web: ponteiro do submódulo no SHA EXATO + corrected-keys no commit.
+if (newSha) {
+  stage('ETAPA 3/4: Web (scriptorium)', () => {
+    execSync('git fetch origin', { cwd: DATA_ROOT, stdio: 'inherit' });
+    const dataHead = sh('git rev-parse HEAD', DATA_ROOT);
+    if (dataHead !== newSha) {
+      console.log(`Ajustando public/data para o commit exato ${newSha.slice(0, 12)}...`);
+      execSync(`git checkout ${newSha}`, { cwd: DATA_ROOT, stdio: 'inherit' });
+    } else {
+      console.log(`public/data já aponta para ${newSha.slice(0, 12)}.`);
+    }
+    return commitFetchRebasePush(
+      WEB_ROOT,
+      `chore(dict): atualiza submódulo bible-data para ${newTag || newSha.slice(0, 12)} e invalida cache`,
+      {
+        add: 'git add public/data src/hooks/profile/usePreferences.ts src/lib/dictionary/corrected-keys.generated.json',
+      },
+    );
+  });
+
+  // 4.4 Mobile: scriptorium-mobile/dict-src no SHA exato do bible-data.
+  stage('ETAPA 4/4: Mobile (scriptorium-mobile/dict-src)', () => {
+    execSync('git fetch origin', { cwd: MOBILE_DICT_SRC, stdio: 'inherit' });
+    const dictHead = sh('git rev-parse HEAD', MOBILE_DICT_SRC);
+    if (dictHead !== newSha) {
+      console.log(`Ajustando dict-src para o commit exato ${newSha.slice(0, 12)}...`);
+      execSync(`git checkout ${newSha}`, { cwd: MOBILE_DICT_SRC, stdio: 'inherit' });
+    } else {
+      console.log(`dict-src já aponta para ${newSha.slice(0, 12)}.`);
+    }
+    return commitFetchRebasePush(
+      MOBILE_ROOT,
+      `chore(dict): atualiza submódulo dict-src para ${newTag || newSha.slice(0, 12)}`,
+      { add: 'git add dict-src' },
+    );
+  });
+}
+
+// 5. Esvaziar os arquivos de correção SOMENTE se todas as etapas críticas passaram.
+if (errors.length) {
+  console.error('\n=== FALHAS NA PUBLICAÇÃO ===');
+  for (const e of errors) console.error(`- ${e}`);
+  for (const w of warnings) console.warn(`- aviso: ${w}`);
+  console.error('\nArquivos de correção NÃO foram esvaziados; reexecute após corrigir as falhas.');
+  process.exit(1);
+}
+if (warnings.length) {
+  console.warn('\n=== AVISOS (não bloqueantes) ===');
+  for (const w of warnings) console.warn(`- ${w}`);
+}
+
 console.log(`\nEsvaziando arquivos de correções processados...`);
 for (const p of processedFiles) {
   writeFileSync(p, '{}\n', 'utf8');
