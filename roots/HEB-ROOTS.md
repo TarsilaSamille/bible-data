@@ -1,4 +1,4 @@
-# 1. כ ת ב — KTV (Escrita)
+# 1. כ ת ב — KTV
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → כָּתַב → Katav → He wrote / Ele escreveu
 * 1-[O]-2-[E]-3 → כּוֹתֵב → Kotev → Writer, writing / Escritor, escrevendo
@@ -13,7 +13,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 2. ש ל ם — ShLM (Paz, Integridade, Pagamento)
+# 2. ש ל ם — ShLM
 Pattern → Word → Meaning
 * 1-[A]-2-[O]-3 → שָׁלוֹם → Shalom → Peace / Paz
 * 1-[A]-2-[E]-3 → שָׁלֵם → Shalem → Whole, intact / Inteiro, completo
@@ -28,7 +28,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 3. ל מ ד — LMD (Aprendizado, Instrução)
+# 3. ל מ ד — LMD
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → לָמַד → Lamad → He learned / Ele aprendeu
 * 1-[O]-2-[E]-3 → לוֹמֵד → Lomed → Student, learner / Estudante
@@ -43,7 +43,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 4. ס ג ר — SGR (Fechamento, Isolamento)
+# 4. ס ג ר — SGR
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → סָגַר → Sagar → He closed / Ele fechou
 * 1-[O]-2-[E]-3 → סוֹגֵר → Soger → Fastener, clasp / Fecho
@@ -58,7 +58,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 5. פ ק ד — PQD (Ordem, Comando, Visita)
+# 5. פ ק ד — PQD
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → פָּקַד → Pakad → He commanded, visited / Ordenou, visitou
 * 1-[O]-2-[E]-3 → פּוֹקֵד → Poked → Visitor, counting / Visitante
@@ -73,7 +73,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 6. ע ב ד — EvD (Trabalho, Serviço)
+# 6. ע ב ד — EvD
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → עָבַד → Avad → He worked / Ele trabalhou
 * 1-[O]-2-[E]-3 → עוֹבֵד → Oved → Worker / Trabalhador
@@ -88,7 +88,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 7. ס ד ר — SDR (Ordem, Organização)
+# 7. ס ד ר — SDR
 Pattern → Word → Meaning
 * 1-[E]-2-[E]-3 → סֵדֶר → Seder → Order, Passover meal / Ordem, ritual
 * 1-[I]-2-2-[E]-3 → סִדֵּר → Sider → He organized / Ele arrumou
@@ -103,7 +103,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 8. ש מ ר — ShMR (Guarda, Preservação)
+# 8. ש מ ר — ShMR
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → שָׁמַר → Shamar → He guarded / Ele guardou
 * 1-[O]-2-[E]-3 → שׁוֹמֵר → Shomer → Guard / Guarda, vigia
@@ -118,7 +118,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 9. ח ש ב — HShB (Pensamento, Cálculo)
+# 9. ח ש ב — HShB
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → חָשַׁב → Hashav → He thought / Ele pensou
 * 1-[O]-2-[E]-3 → חוֹשֵׁב → Hoshev → Thinking / Pensando
@@ -133,7 +133,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 10. ב ד ק — BDQ (Verificação, Exame)
+# 10. ב ד ק — BDQ
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → בָּדַק → Badak → He checked / Ele verificou
 * 1-[O]-2-[E]-3 → בּוֹדֵק → Bodek → Inspector / Inspetor
@@ -148,7 +148,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 11. פ ת ח — PTH (Abertura)
+# 11. פ ת ח — PTH
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → פָּתַח → Patah → He opened / Ele abriu
 * 1-[O]-2-[E]-3 → פּוֹתֵחַ → Poteah → Opener / Abridor
@@ -163,7 +163,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 12. ש ב ר — ShBR (Quebra, Fratura)
+# 12. ש ב ר — ShBR
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → שָׁבַר → Shavar → He broke / Ele quebrou
 * 1-[O]-2-[E]-3 → שׁוֹבֵר → Shover → Voucher, receipt / Comprovante
@@ -178,7 +178,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 13. ז כ ר — ZKR (Memória, Lembrança)
+# 13. ז כ ר — ZKR
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → זָכַר → Zakhar → He remembered / Ele lembrou
 * 1-[O]-2-[E]-3 → זוֹכֵר → Zokher → Remembering / Lembrando
@@ -193,7 +193,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 14. ח ב ר — HBR (Conexão, Amizade)
+# 14. ח ב ר — HBR
 Pattern → Word → Meaning
 * 1-[A]-2-[E]-3 → חָבֵר → Haver → Friend / Amigo
 * 1-[A]-2-[E]-3-[A] → חֲבֵרָה → Havera → Company, society / Empresa, amiga
@@ -208,7 +208,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 15. ר ג ל — RGL (Pé, Costume, Treino)
+# 15. ר ג ל — RGL
 Pattern → Word → Meaning
 * 1-[E]-2-[E]-3 → רֶגֶל → Regel → Foot, leg / Pé, perna
 * 1-[A]-2-2-[A]-3 → רַגָּל → Ragal → Pedestrian / Pedestre
@@ -223,7 +223,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 16. ק ב ל — QBL (Recepção, Aceitação)
+# 16. ק ב ל — QBL
 Pattern → Word → Meaning
 * 1-[I]-2-2-[E]-3 → קִבֵּל → Kibel → He received / Ele recebeu
 * [ME]-1-2-2-[E]-3 → מְקַבֵּל → Mekabel → Recipient, receiving / Recebedor
@@ -238,7 +238,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 17. פ ע ל — P'EL (Ação, Atividade)
+# 17. פ ע ל — P'EL
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → פָּעַל → Pa'al → He acted / Ele agiu
 * 1-[O]-2-[E]-3 → פּוֹעֵל → Po'el → Laborer, verb / Trabalhador, verbo
@@ -253,7 +253,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 18. ש פ ט — ShFT (Julgamento, Justiça)
+# 18. ש פ ט — ShFT
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → שָׁפַט → Shafat → He judged / Ele julgou
 * 1-[O]-2-[E]-3 → שׁוֹפֵט → Shofet → Judge / Juiz
@@ -268,7 +268,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 19. ק ש ר — QShR (Vínculo, Conexão)
+# 19. ק ש ר — QShR
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → קָשַׁר → Kashar → He tied / Ele amarrou
 * 1-[O]-2-[E]-3 → קוֹשֵׁר → Kosher → Tying / Amarrando
@@ -283,7 +283,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 20. ח ל ק — HLQ (Divisão, Parte)
+# 20. ח ל ק — HLQ
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → חָלַק → Halak → He divided, disagreed / Dividiu, discordou
 * 1-[E]-2-[E]-3 → חֵלֶק → Helek → Part, portion / Parte
@@ -298,7 +298,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 21. ב ח ר — BHR (Escolha, Eleição)
+# 21. ב ח ר — BHR
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → בָּחַר → Bahar → He chose / Ele escolheu
 * 1-[O]-2-[E]-3 → בּוֹחֵר → Boher → Voter / Eleitor
@@ -313,7 +313,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 22. נ ה ג — NHG (Condução, Costume)
+# 22. נ ה ג — NHG
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → נָהַג → Nahag → He drove / Ele dirigiu
 * 1-[A]-2-2-[A]-3 → נַהָג → Nahag → Driver / Motorista
@@ -328,7 +328,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 23. ע ר ך — ErK (Edição, Valor, Arranjo)
+# 23. ע ר ך — ErK
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → עָרַךְ → Arakh → He edited, set the table / Editou, arrumou
 * 1-[O]-2-[E]-3 → עוֹרֵךְ → Orekh → Editor / Editor
@@ -343,7 +343,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 24. ח ז ק — HZQ (Força, Firmeza)
+# 24. ח ז ק — HZQ
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → חָזַק → Hazak → Strong / Forte
 * 1-[O]-2-[E]-3 → חֹזֶק → Hozek → Strength / Força
@@ -358,7 +358,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 25. ג ד ל — GDL (Crescimento, Tamanho)
+# 25. ג ד ל — GDL
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → גָּדַל → Gadal → He grew / Ele cresceu
 * 1-[A]-2-[O]-3 → גָּדוֹל → Gadol → Big, large / Grande
@@ -373,7 +373,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 26. מ ל ך — MLK (Realeza, Governo)
+# 26. מ ל ך — MLK
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → מָלַךְ → Malakh → He reigned / Ele reinou
 * 1-[E]-2-[E]-3 → מֶלֶךְ → Melekh → King / Rei
@@ -388,7 +388,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 27. צ ל ח — TZLH (Sucesso, Travessia)
+# 27. צ ל ח — TZLH
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → צָלַח → Tzalah → He crossed (river), succeeded / Atravessou
 * [HI]-1-2-[I]-3 → הִצְלִיחַ → Hitzliah → He succeeded / Teve sucesso
@@ -403,7 +403,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 28. ע ז ר — EZR (Ajuda, Socorro)
+# 28. ע ז ר — EZR
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → עָזַר → Azar → He helped / Ele ajudou
 * 1-[O]-2-[E]-3 → עוֹזֵר → Ozer → Assistant / Assistente
@@ -418,7 +418,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 29. ש מ ע — ShM' (Audição, Compreensão)
+# 29. ש מ ע — ShM'
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → שָׁמַע → Shama → He heard / Ele ouviu
 * 1-[O]-2-[E]-3 → שׁוֹמֵעַ → Shomea → Listener / Ouvinte
@@ -433,7 +433,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 30. ד ב ר — DBR (Fala, Palavra, Assunto)
+# 30. ד ב ר — DBR
 Pattern → Word → Meaning
 * 1-[I]-2-2-[E]-3 → דִּבֵּר → Diber → He spoke / Ele falou
 * [ME]-1-2-2-[E]-3 → מְדַבֵּר → Medaber → Speaker / Falante
@@ -450,7 +450,7 @@ Aqui estão **mais 30 Cartões de Raízes (Shorashim 31 a 60)**, cada um contend
 
 ---
 
-# 31. ח ל ם — HLM (Sonho, Recuperação)
+# 31. ח ל ם — HLM
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → חָלַם → Halam → He dreamed / Ele sonhou
 * 1-[O]-2-[E]-3 → חוֹלֵם → Holem → Dreamer / Sonhador
@@ -465,7 +465,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 32. ל ח ם — LHM (Luta, Alimento/Pão)
+# 32. ל ח ם — LHM
 Pattern → Word → Meaning
 * 1-[E]-2-[E]-3 → לֶחֶם → Lehem → Bread / Pão
 * [NI]-1-2-[A]-3 → נִלְחַם → Nilham → He fought / Ele lutou
@@ -480,7 +480,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 33. ש ל ח — ShLH (Envio, Despacho)
+# 33. ש ל ח — ShLH
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → שָׁלַח → Shalah → He sent / Ele enviou
 * 1-[O]-2-[E]-3 → שׁוֹלֵחַ → Sholeah → Sender / Remetente
@@ -495,7 +495,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 34. י ר ד — YRD (Descida, Queda)
+# 34. י ר ד — YRD
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → יָרַד → Yarad → He descended / Ele desceu
 * 1-[O]-2-[E]-3 → יוֹרֵד → Yored → Descending, emigrant / Descendo, emigrante
@@ -510,7 +510,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 35. ע ל ה — ELH (Subida, Elevação, Custo)
+# 35. ע ל ה — ELH
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → עָלָה → Alah → He ascended, it cost / Subiu, custou
 * 1-[O]-2-[E]-3 → עוֹלֶה → Oleh → Ascending, immigrant / Subindo, imigrante
@@ -525,7 +525,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 36. י צ א — YTZ' (Saída, Origem)
+# 36. י צ א — YTZ'
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → יָצָא → Yatza → He exited / Ele saiu
 * 1-[O]-2-[E]-3 → יוֹצֵא → Yotze → Exiting, outgoing / Saindo
@@ -540,7 +540,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 37. כ נ ס — KNS (Entrada, Reunião)
+# 37. כ נ ס — KNS
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → כָּנַס → Kanas → He convened, collected / Reuniu
 * 1-[O]-2-[E]-3 → כּוֹנֵס → Kones → Liquidator, receiver / Administrador judicial
@@ -555,7 +555,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 38. ל ק ח — LQH (Tomada, Lição)
+# 38. ל ק ח — LQH
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → לָקַח → Lakah → He took / Ele pegou, tomou
 * 1-[O]-2-[E]-3 → לוֹקֵחַ → Lokeah → Taking / Tomando
@@ -570,7 +570,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 39. מ צ א — MTZ' (Encontro, Descoberta)
+# 39. מ צ א — MTZ'
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → מָצָא → Matza → He found / Ele encontrou
 * 1-[O]-2-[E]-3 → מוֹצֵא → Motze → Finding / Encontrando
@@ -585,7 +585,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 40. נ פ ל — NFL (Queda, Aborto)
+# 40. נ פ ל — NFL
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → נָפַל → Nafal → He fell / Ele caiu
 * 1-[O]-2-[E]-3 → נוֹפֵל → Nofel → Falling, casualty / Caindo, vítima caída
@@ -600,7 +600,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 41. ע מ ד — EMD (Posição, Coluna)
+# 41. ע מ ד — EMD
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → עָמַד → Amad → He stood / Ficou de pé, parou
 * 1-[O]-2-[E]-3 → עוֹמֵד → Omed → Standing / Em pé
@@ -615,7 +615,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 42. ע ז ב — EZB (Abandono)
+# 42. ע ז ב — EZB
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → עָזַב → Azav → He left, abandoned / Abandonou
 * 1-[O]-2-[E]-3 → עוֹזֵב → Ozev → Leaving / Deixando
@@ -630,7 +630,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 43. ח ז ר — HZR (Retorno, Repetição)
+# 43. ח ז ר — HZR
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → חָזַר → Hazar → He returned / Ele voltou
 * 1-[O]-2-[E]-3 → חוֹזֵר → Hozer → Returning, circular / Voltando, circular
@@ -645,7 +645,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 44. פ ס ק — PSQ (Parada, Decisão)
+# 44. פ ס ק — PSQ
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → פָּסַק → Pasak → He stopped, ruled / Parou, sentenciou
 * 1-[O]-2-[E]-3 → פּוֹסֵק → Posek → Halakhic arbiter / Árbitro rabínico
@@ -660,7 +660,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 45. ח ת ם — HTM (Assinatura, Selo)
+# 45. ח ת ם — HTM
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → חָתַם → Hatam → He signed, sealed / Assinou, selou
 * 1-[O]-2-[E]-3 → חוֹתֵם → Hotem → Signatory / Signatário
@@ -675,7 +675,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 46. ק ר א — QR' (Leitura, Chamado)
+# 46. ק ר א — QR'
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → קָרָא → Kara → He read, called / Leu, chamou
 * 1-[O]-2-[E]-3 → קוֹרֵא → Kore → Reader / Leitor
@@ -690,7 +690,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 47. ר א ה — R'H (Visão, Aparência)
+# 47. ר א ה — R'H
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → רָאָה → Ra'ah → He saw / Ele viu
 * 1-[O]-2-[E]-3 → רוֹאֶה → Ro'eh → Seeing, seer / Vendo, vidente
@@ -705,7 +705,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 48. ש כ ב — ShKB (Deitar, Repouso)
+# 48. ש כ ב — ShKB
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → שָׁכַב → Shakhav → He lay down / Ele deitou-se
 * 1-[O]-2-[E]-3 → שׁוֹכֵב → Shokhev → Lying down / Deitado
@@ -720,7 +720,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 49. י ש ב — YShB (Assento, Moradia)
+# 49. י ש ב — YShB
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → יָשַׁב → Yashav → He sat / Ele sentou
 * 1-[O]-2-[E]-3 → יוֹשֵׁב → Yoshev → Sitting / Sentado
@@ -735,7 +735,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 50. ט פ ל — TPL (Cuidado, Tratamento)
+# 50. ט פ ל — TPL
 Pattern → Word → Meaning
 * 1-[I]-2-2-[E]-3 → טִפֵּל → Tipel → He took care of / Cuidou
 * [ME]-1-2-2-[E]-3 → מְטַפֵּל → Metapel → Therapist, carer / Terapeuta, cuidador
@@ -750,7 +750,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 51. ש כ ח — ShKH (Esquecimento)
+# 51. ש כ ח — ShKH
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → שָׁכַח → Shakhah → He forgot / Ele esqueceu
 * 1-[O]-2-[E]-3 → שׁוֹכֵחַ → Shokheah → Forgetting / Esquecendo
@@ -765,7 +765,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 52. ז מ נ — ZMN (Tempo, Convocação)
+# 52. ז מ נ — ZMN
 Pattern → Word → Meaning
 * 1-[E]-2-[E]-3 → זְמַן → Zman → Time / Tempo
 * [HI]-1-2-[I]-3 → הִזְמִין → Hizmin → He ordered, invited / Pediu, convidou
@@ -780,7 +780,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 53. ב נ ה — BNH (Construção, Estrutura)
+# 53. ב נ ה — BNH
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → בָּנָה → Bana → He built / Ele construiu
 * 1-[O]-2-[E]-3 → בּוֹנֶה → Boneh → Builder / Construtor
@@ -795,7 +795,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 54. ר צ ה — RTZH (Vontade, Desejo)
+# 54. ר צ ה — RTZH
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → רָצָה → Ratza → He wanted / Ele quis
 * 1-[O]-2-[E]-3 → רוֹצֶה → Rotzeh → Wanting / Querendo
@@ -810,7 +810,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 55. פ ג ש — FGSh (Encontro, Contato)
+# 55. פ ג ש — FGSh
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → פָּגַשׁ → Pagash → He met / Ele encontrou
 * 1-[O]-2-[E]-3 → פּוֹגֵשׁ → Pogesh → Meeting / Encontrando
@@ -825,7 +825,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 56. ש ר ת — ShRT (Serviço, Suporte)
+# 56. ש ר ת — ShRT
 Pattern → Word → Meaning
 * 1-[I]-2-2-[E]-3 → שֵׁרֵת → Sheret → He served / Ele serviu
 * [ME]-1-2-2-[E]-3 → מְשָׁרֵת → Mesharet → Servant, server / Servidor
@@ -840,7 +840,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 57. ה ל ך — HLK (Caminho, Andar)
+# 57. ה ל ך — HLK
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → הָלַךְ → Halakh → He walked / Ele andou
 * 1-[O]-2-[E]-3 → הוֹלֵךְ → Holekh → Pedestrian, walking / Andando
@@ -855,7 +855,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 58. נ ת ן — NTN (Doação, Dado)
+# 58. נ ת ן — NTN
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → נָתַן → Natan → He gave / Ele deu
 * 1-[O]-2-[E]-3 → נוֹתֵן → Noten → Giver / Doador
@@ -870,7 +870,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 59. א כ ל — 'KL (Comida, Consumo)
+# 59. א כ ל — 'KL
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → אָכַל → Akhal → He ate / Ele comeu
 * 1-[O]-2-[E]-3 → אוֹכֵל → Okhel → Eating, food / Comendo, comida
@@ -885,7 +885,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 60. צ ל ם — TZLM (Imagem, Fotografia, Sombra)
+# 60. צ ל ם — TZLM
 Pattern → Word → Meaning
 * 1-[E]-2-[E]-3 → צֶלֶם → Tzelem → Image, icon / Ícone, imagem
 * 1-[I]-2-2-[E]-3 → צִלֵּם → Tzilem → He photographed / Fotografou
@@ -902,7 +902,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 61. ח ל פ — HLP (Troca, Passagem, Mudança)
+# 61. ח ל פ — HLP
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → חָלַף → Halaf → He passed, elapsed / Passou, decorreu
 * 1-[O]-2-[E]-3 → חוֹלֵף → Holef → Transient, passing / Passageiro
@@ -917,7 +917,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 62. ח ב ש — HBS (Curativo, Chapéu, Prisão)
+# 62. ח ב ש — HBS
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → חָבַשׁ → Havash → He bandaged, wore a hat / Fez curativo, pôs chapéu
 * 1-[O]-2-[E]-3 → חוֹבֵשׁ → Hovesh → Paramedic, medic / Paramédico
@@ -932,7 +932,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 63. ש פ ך — ShPK (Derramamento)
+# 63. ש פ ך — ShPK
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → שָׁפַךְ → Shafakh → He poured, spilled / Derramou
 * 1-[O]-2-[E]-3 → שׁוֹפֵךְ → Shofekh → Pouring / Derramando
@@ -947,7 +947,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 64. ת פ ס — TPS (Captura, Ocupação)
+# 64. ת פ ס — TPS
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → תָּפַס → Tafas → He seized, caught / Agarrou, pegou
 * 1-[O]-2-[E]-3 → תּוֹפֵס → Tofes → Catching, valid / Valendo, segurando
@@ -962,7 +962,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 65. ק ב ע — QB' (Determinação, Fixação)
+# 65. ק ב ע — QB'
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → קָבַע → Kava → He fixed, determined / Fixou, marcou
 * 1-[O]-2-[E]-3 → קוֹבֵעַ → Kovea → Deciding / Determinando
@@ -977,7 +977,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 66. מ ס ר — MSR (Entrega, Transmissão)
+# 66. מ ס ר — MSR
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → מָסַר → Masar → He handed over / Entregou
 * 1-[O]-2-[E]-3 → מוֹסֵר → Moser → Informer, passer / Passador
@@ -992,7 +992,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 67. ר שׁ ם — RShM (Registro, Desenho, Impressão)
+# 67. ר שׁ ם — RShM
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → רָשַׁם → Rasham → He registered, noted / Anotou, registrou
 * 1-[O]-2-[E]-3 → רוֹשֵׁם → Roshem → Impression / Impressão
@@ -1007,7 +1007,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 68. ח ק ר — HQR (Investigação, Pesquisa)
+# 68. ח ק ר — HQR
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → חָקַר → Hakar → He investigated / Investigou
 * 1-[O]-2-[E]-3 → חוֹקֵר → Hoker → Researcher / Pesquisador
@@ -1022,7 +1022,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 69. צ ע ק — TZ'Q (Grito, Clamor)
+# 69. צ ע ק — TZ'Q
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → צָעַק → Tza'ak → He shouted / Gritou
 * 1-[O]-2-[E]-3 → צוֹעֵק → Tzo'ek → Shouting / Gritando
@@ -1037,7 +1037,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 70. ט ע נ — T'N (Carga, Alegação)
+# 70. ט ע נ — T'N
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → טָעַן → Ta'an → He claimed, loaded / Alegou, carregou
 * 1-[O]-2-[E]-3 → טוֹעֵן → To'en → Charging, pleader / Carregando, argumentador
@@ -1052,7 +1052,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 71. ע צ ר — ETZR (Parada, Prisão)
+# 71. ע צ ר — ETZR
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → עָצַר → Atzar → He stopped, arrested / Parou, prendeu
 * 1-[O]-2-[E]-3 → עוֹצֵר → Otzer → Curfew, stopper / Toque de recolher
@@ -1067,7 +1067,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 72. ל ח ץ — LHTZ (Pressão, Aperto)
+# 72. ל ח ץ — LHTZ
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → לָחַץ → Lahatz → He pressed / Pressionou, apertou
 * 1-[O]-2-[E]-3 → לוֹחֵץ → Lohetz → Tight, urgent / Apertado
@@ -1082,7 +1082,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 73. שׁ ט ף — ShTF (Lavagem, Enxágue, Fluxo)
+# 73. שׁ ט ף — ShTF
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → שָׁטַף → Shataf → He rinsed / Lavou, enxaguou
 * 1-[O]-2-[E]-3 → שׁוֹטֵף → Shotef → Fluent, washing / Fluente
@@ -1097,7 +1097,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 74. ב ע ר — B'R (Fogo, Queima)
+# 74. ב ע ר — B'R
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → בָּעַר → Ba'ar → It burned / Queimou
 * 1-[O]-2-[E]-3 → בּוֹעֵר → Bo'er → Burning, urgent / Ardente, urgente
@@ -1112,7 +1112,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 75. שׁ כ ר — ShKR (Salário, Aluguel, Embriaguez)
+# 75. שׁ כ ר — ShKR
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → שָׂכַר → Sakhar → He rented, hired / Alugou
 * 1-[O]-2-[E]-3 → שׂוֹכֵר → Sokher → Tenant / Inquilino
@@ -1127,7 +1127,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 76. מ ל א — ML' (Plenitude, Preenchimento)
+# 76. מ ל א — ML'
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → מָלָא → Mala → It was full / Encheu
 * 1-[A]-2-[E]-3 → מָלֵא → Male → Full / Cheio
@@ -1142,7 +1142,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 77. פ ר ס — PRS (Fatia, Distribuição, Publicação)
+# 77. פ ר ס — PRS
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → פָּרַס → Paras → He sliced, spread / Fatiou, desdobrou
 * 1-[O]-2-[E]-3 → פּוֹרֵס → Pores → Slicing / Fatiando
@@ -1157,7 +1157,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 78. ח ת ך — HTK (Corte, Geometria)
+# 78. ח ת ך — HTK
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → חָתַךְ → Hatakh → He cut / Cortou
 * 1-[O]-2-[E]-3 → חוֹתֵךְ → Hotekh → Cutter, sharp / Cortador
@@ -1172,7 +1172,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 79. מ שׁ ך — MShK (Puxada, Duração, Atração)
+# 79. מ שׁ ך — MShK
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → מָשַׁךְ → Mashakh → He pulled, withdrew money / Puxou, sacou
 * 1-[O]-2-[E]-3 → מוֹשֵׁךְ → Moshekh → Attractive / Atraente
@@ -1187,7 +1187,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 80. ב ר ח — BRH (Fuga, Ferrolho)
+# 80. ב ר ח — BRH
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → בָּרַח → Barah → He escaped / Fugiu
 * 1-[O]-2-[E]-3 → בּוֹרֵחַ → Boreah → Fugitive, escaping / Fugindo
@@ -1202,7 +1202,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 81. ס ל ח — SLH (Perdão)
+# 81. ס ל ח — SLH
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → סָלַח → Salah → He forgave / Perdoou
 * 1-[O]-2-[E]-3 → סוֹלֵחַ → Soleh → Forgiver / Que perdoa
@@ -1217,7 +1217,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 82. צ י ר — TZYR (Desenho, Pintura, Imagem)
+# 82. צ י ר — TZYR
 Pattern → Word → Meaning
 * 1-[I]-2-2-[E]-3 → צִיֵּר → Tziyer → He drew / Desenhou
 * [ME]-1-2-2-[E]-3 → מְצַיֵּר → Metzayer → Painter / Desenhista, pintor
@@ -1232,7 +1232,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 83. ק פ ץ — QPTZ (Salto, Pulo)
+# 83. ק פ ץ — QPTZ
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → קָפַץ → Kafatz → He jumped / Pulou
 * 1-[O]-2-[E]-3 → קוֹפֵץ → Kofetz → Jumper / Saltador
@@ -1247,7 +1247,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 84. ד ל ק — DLQ (Fogo, Ignição, Perseguição)
+# 84. ד ל ק — DLQ
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → דָּלַק → Dalak → It was turned on, burned / Estava aceso
 * 1-[O]-2-[E]-3 → דּוֹלֵק → Dolek → Switched-on / Aceso
@@ -1262,7 +1262,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 85. צ פ ה — TZPH (Expectativa, Cobertura)
+# 85. צ פ ה — TZPH
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → צָפָה → Tzafa → He watched / Assistiu
 * 1-[O]-2-[E]-3 → צוֹפֶה → Tzofeh → Viewer, scout / Espectador, escoteiro
@@ -1277,7 +1277,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 86. פ ר ד — PRD (Separação, Detalhe)
+# 86. פ ר ד — PRD
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → פָּרַד → Parad → He separated / Separou
 * 1-[O]-2-[E]-3 → פּוֹרֵד → Pored → Separating / Separando
@@ -1292,7 +1292,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 87. כ ע ס — K'S (Raiva, Irritação)
+# 87. כ ע ס — K'S
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → כָּעַס → Ka'as → He was angry / Ficou com raiva
 * 1-[O]-2-[E]-3 → כּוֹעֵס → Ko'es → Angry / Bravo
@@ -1307,7 +1307,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 88. ק נ ה — QNH (Compra, Aquisição)
+# 88. ק נ ה — QNH
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → קָנָה → Kana → He bought / Comprou
 * 1-[O]-2-[E]-3 → קוֹנֶה → Koneh → Buyer / Comprador
@@ -1322,7 +1322,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 89. שׁ ת ה — ShTH (Bebida, Consumo)
+# 89. שׁ ת ה — ShTH
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → שָׁתָה → Shata → He drank / Bebeu
 * 1-[O]-2-[E]-3 → שׁוֹתֶה → Shoteh → Drinking / Bebendo
@@ -1337,7 +1337,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 90. ע נ ה — ENH (Resposta, Sofrimento)
+# 90. ע נ ה — ENH
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → עָנָה → Ana → He answered / Respondeu
 * 1-[O]-2-[E]-3 → עוֹנֶה → Oneh → Answering / Respondendo
@@ -1353,7 +1353,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 91. א ח ז — AhZ (Posse, Pegada, Apreensão)
+# 91. א ח ז — AhZ
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → אָחַז → Ahaz → He seized, held / Agarrou, segurou
 * 1-[O]-2-[E]-3 → אוֹחֵז → Ohez → Holding / Segurando
@@ -1368,7 +1368,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 92. א ס פ — AsF (Coleta, Reunião)
+# 92. א ס פ — AsF
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → אָסַף → Asaf → He collected, gathered / Recolheu, reuniu
 * 1-[O]-2-[E]-3 → אוֹסֵף → Osef → Collection / Coleção
@@ -1383,7 +1383,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 93. א ס ר — AsR (Prisão, Proibição)
+# 93. א ס ר — AsR
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → אָסַר → Asar → He forbade, arrested / Proibiu, prendeu
 * 1-[O]-2-[E]-3 → אוֹסֵר → Oser → Forbidding / Proibindo
@@ -1398,7 +1398,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 94. ב ג ד — BgD (Traição, Vestimenta)
+# 94. ב ג ד — BgD
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → בָּגַד → Bagad → He betrayed / Traiu
 * 1-[O]-2-[E]-3 → בּוֹגֵד → Boged → Traitor / Traidor
@@ -1413,7 +1413,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 95. ב ה ל — BhL (Pânico, Urgência)
+# 95. ב ה ל — BhL
 Pattern → Word → Meaning
 * [NI]-1-2-[A]-3 → נִבְהַל → Nivhal → He panicked / Entrou em pânico
 * [HI]-1-2-[I]-3 → הִבְהִיל → Hivhil → He frightened, rushed s'one / Assustou, levou às pressas
@@ -1428,7 +1428,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 96. ב ט ח — BtH (Confiança, Segurança)
+# 96. ב ט ח — BtH
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → בָּטַח → Batah → He trusted / Confiou
 * 1-[O]-2-[E]-3 → בּוֹטֵחַ → Boteah → Confident / Confiante
@@ -1443,7 +1443,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 97. ב ט ל — BtL (Cancelamento, Ócio)
+# 97. ב ט ל — BtL
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → בָּטַל → Batal → It was null and void / Ficou nulo
 * 1-[I]-2-2-[E]-3 → בִּטֵּל → Bitel → He canceled / Cancelou
@@ -1458,7 +1458,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 98. ב ל ע — Bl' (Deglutição, Absorção)
+# 98. ב ל ע — Bl'
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → בָּלַע → Bala → He swallowed / Engoliu
 * 1-[O]-2-[E]-3 → בּוֹלֵעַ → Bolea → Swallowing, absorbing / Absorvendo
@@ -1473,7 +1473,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 99. ב ק ר — BqR (Visita, Crítica)
+# 99. ב ק ר — BqR
 Pattern → Word → Meaning
 * 1-[I]-2-2-[E]-3 → בִּקֵּר → Biker → He visited, criticized / Visitou, criticou
 * [ME]-1-2-2-[E]-3 → מְבַקֵּר → Mevaker → Critic, visitor / Crítico, visitante
@@ -1488,7 +1488,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 100. ב ר א — Br' (Criação, Saúde)
+# 100. ב ר א — Br'
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → בָּרָא → Bara → He created / Criou (do nada)
 * 1-[O]-2-[E]-3 → בּוֹרֵא → Boreh → Creator (God) / O Criador
@@ -1503,7 +1503,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 101. ב ר ר — BrR (Seleção, Clareza)
+# 101. ב ר ר — BrR
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → בָּרַר → Barar → He sorted, selected / Selecionou
 * 1-[O]-2-[E]-3 → בּוֹרֵר → Borer → Arbitrator, sorter / Árbitro, selecionador
@@ -1518,7 +1518,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 102. ג ז ל — GzL (Roubo à Força, Rapina)
+# 102. ג ז ל — GzL
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → גָּזַל → Gazal → He robbed / Roubou com violência
 * 1-[O]-2-[E]-3 → גּוֹזֵל → Gozel → Robber, chick / Ladrão, filhote de ave
@@ -1533,7 +1533,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 103. ג נ ב — GnB (Furto, Ladroagem)
+# 103. ג נ ב — GnB
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → גָּנַב → Ganav → He stole / Furtou
 * 1-[A]-2-2-[A]-3 → גַּנָּב → Ganav → Thief / Ladrão
@@ -1548,7 +1548,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 104. ג ר ש — GrSh (Expulsão, Divórcio)
+# 104. ג ר ש — GrSh
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → גֵּרַשׁ → Gerash → He expelled / Expulsou
 * [ME]-1-2-2-[E]-3 → מְגָרֵשׁ → Megaresh → Expelling / Expulsando
@@ -1563,7 +1563,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 105. ד א ג — D'G (Preocupação, Cuidado)
+# 105. ד א ג — D'G
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → דָּאַג → Da'ag → He worried / Preocupou-se
 * 1-[O]-2-[E]-3 → דּוֹאֵג → Do'eg → Worrying / Preocupado
@@ -1578,7 +1578,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 106. ד ח ה — DhH (Adiamento, Rejeição)
+# 106. ד ח ה — DhH
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → דָּחָה → Daha → He rejected, postponed / Rejeitou, adiou
 * 1-[O]-2-[E]-3 → דּוֹחֶה → Doheh → Repulsive / Repugnante
@@ -1593,7 +1593,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 107. ד ר ש — DrSh (Exigência, Sermão, Busca)
+# 107. ד ר ש — DrSh
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → דָּרַשׁ → Darash → He demanded, preached / Exigiu, pregou
 * 1-[O]-2-[E]-3 → דּוֹרֵשׁ → Doresh → Demanding / Exigente
@@ -1608,7 +1608,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 108. ה ר ג — HrG (Morte, Assassinato)
+# 108. ה ר ג — HrG
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → הָרַג → Harag → He killed / Matou
 * 1-[O]-2-[E]-3 → הוֹרֵג → Horeg → Killer / Assassino
@@ -1623,7 +1623,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 109. ה ר ס — HrS (Destruição, Ruína)
+# 109. ה ר ס — HrS
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → הָרַס → Haras → He destroyed / Destruiu
 * 1-[O]-2-[E]-3 → הוֹרֵס → Hores → Destructive, gorgeous (slang) / Arrasador
@@ -1638,7 +1638,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 110. ז ה ר — ZhR (Brilho, Cuidado, Alerta)
+# 110. ז ה ר — ZhR
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → זָהַר → Zahar → He shone / Brilhou
 * 1-[O]-2-[E]-3 → זֹהַר → Zohar → Radiance, Zohar / Esplendor
@@ -1653,7 +1653,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 111. ז ו ז — ZwZ (Movimento, Deslocamento)
+# 111. ז ו ז — ZwZ
 Pattern → Word → Meaning
 * 1-[A]-2-3 → זָז → Zaz → He moved / Moveu-se
 * 1-[O]-2-3 → זָזָה → Zaza → Movement / Mexida
@@ -1668,7 +1668,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 112. ז ר ק — Zrq (Lançamento, Injeção)
+# 112. ז ר ק — Zrq
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → זָרַק → Zarak → He threw / Jogou, arremessou
 * 1-[O]-2-[E]-3 → זוֹרֵק → Zorek → Throwing / Jogando
@@ -1683,7 +1683,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 113. ח ב א — Hb' (Esconderijo, Ocultamento)
+# 113. ח ב א — Hb'
 Pattern → Word → Meaning
 * [HI]-1-2-[I]-3 → הֶחְבִּיא → Hehbi → He hid sth / Escondeu algo
 * [HIT]-1-2-2-[E]-3 → הִתְחַבֵּא → Hithabe → He hid himself / Escondeu-se
@@ -1698,7 +1698,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 114. ח ו ה — Hwh (Experiência, Opinião)
+# 114. ח ו ה — Hwh
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → חָוָה → Hava → He experienced / Vivenciou
 * 1-[O]-2-[E]-3 → חוֹוֶה → Hoveh → Experiencing / Vivenciando
@@ -1713,7 +1713,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 115. ח ל ה — Hlh (Doença, Enfermidade)
+# 115. ח ל ה — Hlh
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → חָלָה → Hala → He fell sick / Adoceu
 * 1-[O]-2-[E]-3 → חוֹלֶה → Holeh → Sick person, patient / Doente, paciente
@@ -1728,7 +1728,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 116. ח ס ר — Hsr (Falta, Ausência)
+# 116. ח ס ר — Hsr
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → חָסַר → Hasar → It was lacking / Faltou
 * 1-[A]-2-[E]-3 → חָסֵר → Haser → Missing, deficient / Em falta, incompleto
@@ -1743,7 +1743,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 117. ט ב ע — Tb' (Natureza, Afogamento, Moeda)
+# 117. ט ב ע — Tb'
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → טָבַע → Tava → He drowned, minted coin / Afogou-se, cunhou moeda
 * 1-[O]-2-[E]-3 → טוֹבֵעַ → Tovea → Drowning / Afogando-se
@@ -1758,7 +1758,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 118. ט ע ם — T'm (Sabor, Gosto, Motivo)
+# 118. ט ע ם — T'm
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → טָעַם → Ta'am → He tasted / Provou, saboreou
 * 1-[O]-2-[E]-3 → טוֹעֵם → To'em → Taster / Provador
@@ -1773,7 +1773,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 119. ט ר ד — TrD (Perturbação, Ocupação)
+# 119. ט ר ד — TrD
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → טָרַד → Tarad → He harassed, banished / Importunou, expulsou
 * 1-[O]-2-[E]-3 → טוֹרֵד → Tored → Troubling / Perturbador
@@ -1788,7 +1788,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 120. י כ ל — YkL (Capacidade, Poder)
+# 120. י כ ל — YkL
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → יָכֹל → Yakhol → He could, was able / Pôde, foi capaz
 * 1-[O]-2-[E]-3 → יָכוֹל → Yakhol → Can, able to / Pode, capaz
@@ -1803,7 +1803,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 121. י ס ד — YsD (Fundação, Base)
+# 121. י ס ד — YsD
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → יָסַד → Yasad → He founded / Fundou
 * 1-[I]-2-2-[E]-3 → יִסֵּד → Yised → He established / Instituiu
@@ -1818,7 +1818,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 122. י ע ץ — Y'tz (Conselho, Assessoria)
+# 122. י ע ץ — Y'tz
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → יָעַץ → Ya'atz → He advised / Aconselhou
 * 1-[O]-2-[E]-3 → יוֹעֵץ → Yo'etz → Advisor, consultant / Consultor
@@ -1833,7 +1833,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 123. כ ב ס — KbS (Lavagem de Roupas)
+# 123. כ ב ס — KbS
 Pattern → Word → Meaning
 * 1-[I]-2-2-[E]-3 → כִּבֵּס → Kibes → He washed clothes / Lavou roupa
 * [ME]-1-2-2-[E]-3 → מְכַבֵּס → Mekhabes → Washing clothes / Lavando roupa
@@ -1848,7 +1848,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 124. כ ב ש — KbSh (Conquista, Pistas, Salmoura)
+# 124. כ ב ש — KbSh
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → כָּבַשׁ → Kavash → He conquered, pickled / Conquistou, fez conserva
 * 1-[O]-2-[E]-3 → כּוֹבֵשׁ → Kovesh → Conqueror, captivating / Conquistador
@@ -1863,7 +1863,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 125. כ ו ן — Kwn (Direcionamento, Intenção)
+# 125. כ ו ן — Kwn
 Pattern → Word → Meaning
 * 1-[I]-2-2-[E]-3 → כִּוֵּן → Kiwen → He aimed, directed / Apontou, afinou instrumento
 * [ME]-1-2-2-[E]-3 → מְכַוֵּן → Mekhawen → Directing, tuning / Ajustando
@@ -1878,7 +1878,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 126. ל ו ה — Lwh (Empréstimo, Acompanhamento)
+# 126. ל ו ה — Lwh
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → לָוָה → Lava → He borrowed / Tomou emprestado
 * 1-[O]-2-[E]-3 → לוֹוֶה → Loveh → Borrower / Devedor
@@ -1893,7 +1893,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 127. ל כ ד — Lkd (Captura, Unidade)
+# 127. ל כ ד — Lkd
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → לָכַד → Lakhad → He captured, trapped / Capturou
 * 1-[O]-2-[E]-3 → לוֹכֵד → Lokhed → Trapper / Apanhador
@@ -1908,7 +1908,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 128. מ ה ר — Mhr (Pressa, Velocidade)
+# 128. מ ה ר — Mhr
 Pattern → Word → Meaning
 * 1-[I]-2-2-[E]-3 → מִהֵר → Miher → He hurried / Apressou-se
 * [ME]-1-2-2-[E]-3 → מְמַהֵר → Memaher → In a hurry / Com pressa
@@ -1923,7 +1923,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 129. מ כ ר — Mkr (Venda, Conhecido)
+# 129. מ כ ר — Mkr
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → מָכַר → Makhar → He sold / Vendeu
 * 1-[O]-2-[E]-3 → מוֹכֵר → Mokher → Seller / Vendedor
@@ -1938,7 +1938,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 130. נ ג ע — Ng' (Toque, Contato, Praga)
+# 130. נ ג ע — Ng'
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → נָגַע → Naga → He touched / Tocou
 * 1-[O]-2-[E]-3 → נוֹגֵעַ → Nogea → Touching, relevant / Pertinente, comovente
@@ -1953,7 +1953,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 131. נ ג ש — NgSh (Aproximação, Acesso)
+# 131. נ ג ש — NgSh
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → נִגַּשׁ → Nigash → He approached / Aproximou-se
 * [HI]-1-2-[I]-3 → הִגִּישׁ → Higish → He served food, submitted / Serviu, entregou
@@ -1968,7 +1968,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 132. נ צ ח — NtzH (Vitória, Eternidade, Regência)
+# 132. נ צ ח — NtzH
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → נִצַּח → Nitzah → He won, conducted orchestra / Venceu, regeu
 * [ME]-1-2-2-[E]-3 → מְנַצֵּחַ → Menatzeah → Winner, conductor / Maestro, vencedor
@@ -1983,7 +1983,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 133. נ ש א — Ns' (Porte, Casamento, Discurso)
+# 133. נ ש א — Ns'
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → נָשָׂא → Nasa → He carried, delivered speech / Carregou, discursou
 * 1-[O]-2-[E]-3 → נוֹשֵׂא → Noseh → Subject, bearer / Assunto, portador
@@ -1998,7 +1998,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 134. נ ש ק — NshQ (Beijo, Armamento)
+# 134. נ ש ק — NshQ
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → נָשַׁק → Nashak → He kissed, bordered on / Beijou, fez divisa
 * 1-[O]-2-[E]-3 → נוֹשֵׁק → Noshek → Kissing / Beijando
@@ -2013,7 +2013,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 135. ס ב ל — SbL (Sofrimento, Paciência, Frete)
+# 135. ס ב ל — SbL
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → סָבַל → Saval → He suffered, tolerated / Sofreu, suportou
 * 1-[O]-2-[E]-3 → סוֹבֵל → Sovel → Suffering / Sofrendo
@@ -2028,7 +2028,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 136. ס פ ר — SpR (Contagem, Livro, Barbeiro)
+# 136. ס פ ר — SpR
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → סָפַר → Safar → He counted / Contou (números)
 * 1-[O]-2-[E]-3 → סוֹפֵר → Sofer → Author, counting / Escritor, contando
@@ -2043,7 +2043,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 137. ע ו ר — Ewr (Despertar, Consciência)
+# 137. ע ו ר — Ewr
 Pattern → Word → Meaning
 * 1-[A]-2-3 → עָר → Ar → Awake / Acordado
 * [HIT]-1-2-2-[E]-3 → הִתְעוֹרֵר → Hit'orer → He woke up / Acordou
@@ -2058,7 +2058,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 138. פ ח ד — PhD (Medo, Pavor)
+# 138. פ ח ד — PhD
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → פָּחַד → Pahad → He feared / Teve medo
 * 1-[O]-2-[E]-3 → פּוֹחֵד → Pohed → Afraid / Com medo
@@ -2073,7 +2073,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 139. צ ד ק — TzdQ (Justiça, Razão, Correção)
+# 139. צ ד ק — TzdQ
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → צָדַק → Tzadak → He was right / Teve razão
 * 1-[O]-2-[E]-3 → צוֹדֵק → Tzedek → Being right / Tendo razão
@@ -2088,7 +2088,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 140. ר ח ק — RhQ (Distância, Afastamento)
+# 140. ר ח ק — RhQ
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → רָחַק → Rahak → He went far away / Distanciou-se
 * 1-[A]-2-[O]-3 → רָחוֹק → Rahok → Far, distant / Longe, distante
@@ -2104,7 +2104,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 141. שׁ ת ק — ShTQ (Silêncio, Mudez)
+# 141. שׁ ת ק — ShTQ
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → שָׁתַק → Shatak → He went silent / Calou-se
 * 1-[O]-2-[E]-3 → שׁוֹתֵק → Shotek → Being silent / Calado
@@ -2119,7 +2119,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 142. צ ח ק — TzHQ (Riso, Graça)
+# 142. צ ח ק — TzHQ
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → צָחַק → Tzahak → He laughed / Riu
 * 1-[O]-2-[E]-3 → צוֹחֵק → Tzohek → Laughing / Rindo
@@ -2134,7 +2134,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 143. ב כ ה — BKhH (Choro, Pranto)
+# 143. ב כ ה — BKhH
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → בָּכָה → Bakha → He cried / Chorou
 * 1-[O]-2-[E]-3 → בּוֹכֶה → Bokheh → Crying / Chorando
@@ -2149,7 +2149,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 144. צ מ ח — TzMH (Vegetação, Broto)
+# 144. צ מ ח — TzMH
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → צָמַח → Tzamah → It sprouted / Brotou
 * 1-[O]-2-[E]-3 → צוֹמֵחַ → Tzomeah → Sprouting, flora / Vegetando
@@ -2164,7 +2164,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 145. צ ע ד — Tz'D (Passo, Marcha)
+# 145. צ ע ד — Tz'D
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → צָעַד → Tza'ad → He marched, stepped / Deu passos
 * 1-[O]-2-[E]-3 → צוֹעֵד → Tzo'ed → Marcher / Marchador
@@ -2179,7 +2179,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 146. ט ע ה — T'H (Erro, Ilusão)
+# 146. ט ע ה — T'H
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → טָעָה → Ta'ah → He erred / Errou
 * 1-[O]-2-[E]-3 → טוֹעֶה → To'eh → Mistaken / Equivocado
@@ -2194,7 +2194,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 147. ז כ ה — ZKhH (Vitória, Mérito, Absolvição)
+# 147. ז כ ה — ZKhH
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → זָכָה → Zakha → He won, merited / Ganhou, mereceu
 * 1-[O]-2-[E]-3 → זוֹכֶה → Zokheh → Winner / Vencedor
@@ -2209,7 +2209,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 148. ח ג ג — HGG (Festa, Celebração)
+# 148. ח ג ג — HGG
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → חָגַג → Hagag → He celebrated / Festejou
 * 1-[O]-2-[E]-3 → חוֹגֵג → Hogeg → Celebrant / Comemorando
@@ -2224,7 +2224,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 149. ד ח ף — DHF (Empurrão, Urgência)
+# 149. ד ח ף — DHF
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → דָּחַף → Dahaf → He pushed / Empurrou
 * 1-[O]-2-[E]-3 → דּוֹחֵף → Dohef → Pushing / Empurrando
@@ -2239,7 +2239,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 150. פ ז ר — PZR (Dispersão, Distribuição)
+# 150. פ ז ר — PZR
 Pattern → Word → Meaning
 * 1-[I]-2-2-[E]-3 → פִּזֵּר → Pizer → He scattered / Espalhou
 * [ME]-1-2-2-[E]-3 → מְפַזֵּר → Mefazer → Scatterer / Dispersor
@@ -2254,7 +2254,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 151. כ ע ר — K'R (Feiura, Deformidade)
+# 151. כ ע ר — K'R
 Pattern → Word → Meaning
 * 1-[I]-2-2-[E]-3 → כִּעֵר → Ki'er → He made ugly / Afeiou
 * [ME]-1-2-2-[E]-3 → מְכֹעָר → Mekho'ar → Ugly / Feio
@@ -2269,7 +2269,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 152. י ב ש — YBSh (Seca, Aridez)
+# 152. י ב ש — YBSh
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → יָבַשׁ → Yavash → It dried up / Secou
 * 1-[A]-2-[E]-3 → יָבֵשׁ → Yavesh → Dry / Seco
@@ -2284,7 +2284,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 153. ט ר פ — TRP (Presa, Confusão)
+# 153. ט ר פ — TRP
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → טָרַף → Taraf → He preyed, shuffled cards / Devorou, embaralhou
 * 1-[O]-2-[E]-3 → טוֹרֵף → Toref → Predator / Predador
@@ -2299,7 +2299,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 154. ע ט ף — ETP (Envoltório, Capa)
+# 154. ע ט ף — ETP
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → עָטַף → Ataf → He wrapped / Embrulhou
 * 1-[O]-2-[E]-3 → עוֹטֵף → Otef → Wrapping / Envolvendo
@@ -2314,7 +2314,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 155. שׁ פ ר — ShPR (Melhoria, Aperfeiçoamento)
+# 155. שׁ פ ר — ShPR
 Pattern → Word → Meaning
 * 1-[I]-2-2-[E]-3 → שִׁפֵּר → Shiper → He improved / Melhorou
 * [ME]-1-2-2-[E]-3 → מְשַׁפֵּר → Meshaper → Improving / Aperfeiçoando
@@ -2329,7 +2329,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 156. ר ח ץ — RHTz (Lavagem Corporal, Banho)
+# 156. ר ח ץ — RHTz
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → רָחַץ → Rahatz → He washed / Lavou
 * 1-[O]-2-[E]-3 → רוֹחֵץ → Rohetz → Washing / Lavando
@@ -2344,7 +2344,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 157. ח ב ב — HBB (Afeição, Carinho)
+# 157. ח ב ב — HBB
 Pattern → Word → Meaning
 * 1-[I]-2-2-[E]-3 → חִבֵּב → Hibev → He liked / Gostou de
 * [ME]-1-2-2-[E]-3 → מְחַבֵּב → Mehabev → Liking / Apreciador
@@ -2359,7 +2359,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 158. פ ר ח — PRH (Flor, Voo)
+# 158. פ ר ח — PRH
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → פָּרַח → Parah → It blossomed, flew / Floresceu, voou
 * 1-[O]-2-[E]-3 → פּוֹרֵחַ → Poreah → Thriving, blooming / Florescente
@@ -2374,7 +2374,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 159. נ שׁ ם — NShM (Respiração, Alma)
+# 159. נ שׁ ם — NShM
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → נָשַׁם → Nasham → He breathed / Respirou
 * 1-[O]-2-[E]-3 → נוֹשֵׁם → Noshem → Breathing / Respirando
@@ -2389,7 +2389,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 160. ח ל ט — HLT (Decisão, Resolução)
+# 160. ח ל ט — HLT
 Pattern → Word → Meaning
 * [HI]-1-2-[I]-3 → הֶחְלִיט → Hehlit → He decided / Decidiu
 * [HA]-1-2-[A]-3-[A] → הַחְלָטָה → Hahlata → Decision / Decisão
@@ -2404,7 +2404,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 161. מ ע ד — M'D (Escorregão, Tropeço)
+# 161. מ ע ד — M'D
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → מָעַד → Ma'ad → He stumbled / Tropeçou
 * 1-[O]-2-[E]-3 → מוֹעֵד → Mo'ed → Holiday, date / Data festiva, tropeçando
@@ -2419,7 +2419,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 162. צ פ נ — TzPN (Norte, Cifra, Código)
+# 162. צ פ נ — TzPN
 Pattern → Word → Meaning
 * 1-[A]-2-[O]-3 → צָפוֹן → Tzafon → North / Norte
 * 1-[I]-2-2-[I] → צְפוֹנִי → Tzfoni → Northern / Setentrional
@@ -2434,7 +2434,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 163. פ ל ל — PLL (Oração, Julgamento)
+# 163. פ ל ל — PLL
 Pattern → Word → Meaning
 * [HIT]-1-2-2-[E]-3 → הִתְפַּלֵּל → Hitpalel → He prayed / Orou
 * [HIT]-1-2-2-[A] → תְּפִלָּה → Tfila → Prayer / Oração
@@ -2449,7 +2449,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 164. ק פ א — QP' (Congelamento, Geada)
+# 164. ק פ א — QP'
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → קָפָא → Kafa → It froze / Congelou
 * 1-[O]-2-[E]-3 → קוֹפֵא → Kofe → Freezing / Congelando
@@ -2464,7 +2464,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 165. ק ר ב — QRB (Aproximação, Batalha)
+# 165. ק ר ב — QRB
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → קָרַב → Karav → He approached / Aproximou-se
 * 1-[A]-2-[O]-3 → קָרוֹב → Karov → Close, relative / Perto, parente
@@ -2479,7 +2479,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 166. ר כ ב — RKB (Montaria, Veículo)
+# 166. ר כ ב — RKB
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → רָכַב → Rakhav → He rode / Montou, cavalgou
 * 1-[O]-2-[E]-3 → רוֹכֵב → Rokhev → Rider / Cavaleiro, ciclista
@@ -2494,7 +2494,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 167. ח ט א — HT' (Pecado, Erro Moral)
+# 167. ח ט א — HT'
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → חָטָא → Hata → He sinned / Pecou
 * 1-[O]-2-[E]-3 → חוֹטֵא → Hoteh → Sinner / Pecador
@@ -2509,7 +2509,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 168. ר פ א — RP' (Cura, Medicina)
+# 168. ר פ א — RP'
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → רָפָא → Rafa → He healed / Curou
 * 1-[O]-2-[E]-3 → רוֹפֵא → Rofeh → Doctor, physician / Médico
@@ -2524,7 +2524,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 169. מ ר ד — MRD (Revolta, Rebelião)
+# 169. מ ר ד — MRD
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → מָרַד → Marad → He rebelled / Rebelou-se
 * 1-[O]-2-[E]-3 → מוֹרֵד → Mored → Rebel / Rebelde
@@ -2539,7 +2539,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 170. שׁ ק ע — ShQ' (Afundamento, Investimento)
+# 170. שׁ ק ע — ShQ'
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → שָׁקַע → Shaka → It sank, set (sun) / Pôs-se (sol), afundou
 * 1-[O]-2-[E]-3 → שׁוֹקֵעַ → Shokea → Sinking / Poente
@@ -2554,7 +2554,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 171. ב ה ר — BHR (Claridade, Lucidez)
+# 171. ב ה ר — BHR
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → בָּהַר → Bahar → It cleared up / Clareou
 * 1-[A]-2-[I]-3 → בָּהִיר → Bahir → Bright, light-colored / Claro
@@ -2569,7 +2569,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 172. פ ל ט — PLT (Escape, Emissão)
+# 172. פ ל ט — PLT
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → פָּלַט → Palat → He blurted out, discharged / Soltou palavra, expeliu
 * 1-[O]-2-[E]-3 → פּוֹלֵט → Polet → Emitting / Emitindo
@@ -2584,7 +2584,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 173. ע ק ב — EQB (Seguimento, Calcanhar)
+# 173. ע ק ב — EQB
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → עָקַב → Akav → He followed, tracked / Seguiu, monitorou
 * 1-[O]-2-[E]-3 → עוֹקֵב → Okev → Follower / Seguidor
@@ -2599,7 +2599,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 174. כ ב ד — KBD (Peso, Honra, Fígado)
+# 174. כ ב ד — KBD
 Pattern → Word → Meaning
 * 1-[A]-2-[E]-3 → כָּבֵד → Kaved → Heavy, liver / Pesado, fígado
 * 1-[A]-2-[O]-3 → כָּבוֹד → Kavod → Respect, honor / Respeito, honra
@@ -2614,7 +2614,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 175. א ב ד — 'BD (Perda, Ruína, Extinção)
+# 175. א ב ד — 'BD
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → אָבַד → Avad → It was lost / Perdeu-se
 * 1-[A]-2-[U]-3 → אָבוּד → Avud → Lost, doomed / Perdido
@@ -2629,7 +2629,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 176. ח ב ל — HBL (Corda, Dano, Sabotagem)
+# 176. ח ב ל — HBL
 Pattern → Word → Meaning
 * 1-[E]-2-[E]-3 → חֶבֶל → Hevel → Rope, region / Corda, região
 * 1-[I]-2-2-[E]-3 → חִבֵּל → Hibel → He sabotaged / Sabotou
@@ -2644,7 +2644,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 177. ע מ ק — EMQ (Profundidade)
+# 177. ע מ ק — EMQ
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → עָמַק → Amak → It went deep / Aprofundou
 * 1-[A]-2-[O]-3 → עָמֹק → Amok → Deep / Profundo
@@ -2659,7 +2659,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 178. שׁ ק ל — ShQL (Peso, Balança, Moeda)
+# 178. שׁ ק ל — ShQL
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → שָׁקַל → Shakal → He weighed, considered / Pesou, considerou
 * 1-[O]-2-[E]-3 → שׁוֹקֵל → Shokel → Weighing / Pesando
@@ -2674,7 +2674,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 179. ר ע ד — R'D (Tremor, Terremoto)
+# 179. ר ע ד — R'D
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → רָעַד → Ra'ad → He trembled / Tremeu
 * 1-[O]-2-[E]-3 → רוֹעֵד → Ro'ed → Shivering / Tremendo
@@ -2689,7 +2689,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 180. ח ר ב — HRB (Espada, Ruína, Seca)
+# 180. ח ר ב — HRB
 Pattern → Word → Meaning
 * 1-[E]-2-[E]-3 → חֶרֶב → Herev → Sword / Espada
 * 1-[A]-2-[A]-3 → חָרַב → Harav → It lay in ruins / Ficou em ruínas
@@ -2704,7 +2704,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 181. ג ל ה — GLH (Revelação, Exílio)
+# 181. ג ל ה — GLH
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → גָּלָה → Gala → He was exiled / Foi exilado
 * 1-[I]-2-2-[E]-3 → גִּלָּה → Gila → He discovered, revealed / Descobriu
@@ -2719,7 +2719,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 182. ר ת ח — RTH (Fervura, Raiva)
+# 182. ר ת ח — RTH
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → רָתַח → Ratah → It boiled / Ferveu
 * 1-[O]-2-[E]-3 → רוֹתֵחַ → Roteah → Boiling hot, furious / Fervendo
@@ -2734,7 +2734,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 183. ט ה ר — THR (Pureza, Limpeza Ritual)
+# 183. ט ה ר — THR
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → טָהַר → Tahar → He became pure / Purificou-se
 * 1-[O]-2-[E]-3 → טֹהַר → Tohar / Purity / Pureza
@@ -2749,7 +2749,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 184. מ ד ד — MDD (Medição, Dimensão)
+# 184. מ ד ד — MDD
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → מָדַד → Madad → He measured / Mediu
 * 1-[O]-2-[E]-3 → מוֹדֵד → Moded → Surveyor / Agrimensor
@@ -2764,7 +2764,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 185. צ מ ד — TzMD (União, Par, Encaixe)
+# 185. צ מ ד — TzMD
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → צָמַד → Tzamad → He paired / Juntou
 * 1-[E]-2-[E]-3 → צֶמֶד → Tzemed → Couple, pair / Par, dupla
@@ -2779,7 +2779,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 186. ג ב ה — GBH (Altura, Cobrança)
+# 186. ג ב ה — GBH
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → גָּבַהּ → Gavah → He grew tall / Cresceu
 * 1-[A]-2-[O]-3 → גָּבֹהַּ → Gavoah → Tall, high / Alto
@@ -2794,7 +2794,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 187. נ ז ל — NZL (Gotejamento, Fluidez)
+# 187. נ ז ל — NZL
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → נָזַל → Nazal → It leaked / Pingou
 * 1-[O]-2-[E]-3 → נוֹזֵל → Nozel → Liquid / Líquido
@@ -2809,7 +2809,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 188. ס ח ר — SHR (Comércio, Giro, Tontura)
+# 188. ס ח ר — SHR
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → סָחַר → Sahar → He traded / Negociou
 * 1-[O]-2-[E]-3 → סוֹחֵר → Soher → Merchant / Comerciante
@@ -2824,7 +2824,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 189. א ה ב — 'HB (Amor, Paixão)
+# 189. א ה ב — 'HB
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → אָהַב → Ahav → He loved / Amou
 * 1-[O]-2-[E]-3 → אוֹהֵב → Ohev → Lover, loving / Amando
@@ -2839,7 +2839,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 190. פ ח ת — PHT (Redução, Queda de Valor)
+# 190. פ ח ת — PHT
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → פָּחַת → Pahat → It decreased / Diminuiu
 * 1-[O]-2-[E]-3 → פּוֹחֵת → Pohet → Decreasing / Decrescente
@@ -2858,7 +2858,7 @@ Aqui está a **Parte 2 com mais 50 Novas Raízes (Shorashim 191 a 240)**, comple
 
 ---
 
-# 191. שׁ פ ע — ShP' (Abundância, Influência, Fluxo)
+# 191. שׁ פ ע — ShP'
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → שָׁפַע → Shafa → It flowed abundantly / Fluiu em abundância
 * 1-[O]-2-[E]-3 → שׁוֹפֵעַ → Shofea → Abundant, overflowing / Transbordante
@@ -2873,7 +2873,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 192. שׁ ב ת — ShBT (Descanso, Cessação, Greve)
+# 192. שׁ ב ת — ShBT
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → שָׁבַת → Shavat → He rested, went on strike / Descansou, fez greve
 * 1-[O]-2-[E]-3 → שׁוֹבֵת → Shovet → Striker / Grevista
@@ -2888,7 +2888,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 193. שׁ ר ף — ShRP (Queima, Incêndio)
+# 193. שׁ ר ף — ShRP
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → שָׂרַף → Saraf → He burned / Queimou
 * 1-[O]-2-[E]-3 → שׂוֹרֵף → Soref → Burning, stinging / Queimando, ardendo
@@ -2903,7 +2903,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 194. ק ר ע — QR' (Ruptura, Rasgão)
+# 194. ק ר ע — QR'
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → קָרַע → Kara → He tore, ripped / Rasgou
 * 1-[O]-2-[E]-3 → קוֹרֵעַ → Korea → Tearing, hilarious (slang) / Rasgando, hilário
@@ -2918,7 +2918,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 195. פ ת ר — PTR (Solução, Interpretação)
+# 195. פ ת ר — PTR
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → פָּתַר → Patar → He solved / Resolveu
 * 1-[O]-2-[E]-3 → פּוֹתֵר → Poter → Solving / Resolvendo
@@ -2933,7 +2933,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 196. צ ע ר — Tz'R (Tristeza, Pesar, Lamento)
+# 196. צ ע ר — Tz'R
 Pattern → Word → Meaning
 * 1-[E]-2-[E]-3 → צַעַר → Tza'ar → Grief, sorrow / Tristeza, pesar
 * 1-[I]-2-2-[E]-3 → צִעֵר → Tzi'er → He grieved s'one / Entristeceu alguém
@@ -2948,7 +2948,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 197. שׁ כ ן — ShKN (Moradia, Vizinhança)
+# 197. שׁ כ ן — ShKN
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → שָׁכַן → Shakhan → He dwelled, resided / Habitou
 * 1-[A]-2-[E]-3 → שָׁכֵן → Shakhen → Neighbor / Vizinho
@@ -2963,7 +2963,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 198. ט ר ח — TRH (Esforço, Incômodo)
+# 198. ט ר ח — TRH
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → טָרַח → Tarah → He bothered, toiled / Esforçou-se, deu-se ao trabalho
 * 1-[O]-2-[E]-3 → טוֹרֵחַ → Toreah → Toiling / Esforçando-se
@@ -2978,7 +2978,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 199. ס ת ר — STR (Ocultamento, Contradição)
+# 199. ס ת ר — STR
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → סָתַר → Satar → He contradicted, disheveled / Contradisse, despenteou
 * 1-[O]-2-[E]-3 → סוֹתֵר → Soter → Contradicting / Contradizendo
@@ -2993,7 +2993,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 200. מ נ ע — MN' (Impedimento, Prevenção)
+# 200. מ נ ע — MN'
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → מָנַע → Mana → He prevented, withheld / Impediu, reteve
 * 1-[O]-2-[E]-3 → מוֹנֵעַ → Monea → Preventing / Impedindo
@@ -3008,7 +3008,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 201. ז ה ה — ZHH (Identidade, Reconhecimento)
+# 201. ז ה ה — ZHH
 Pattern → Word → Meaning
 * 1-[I]-2-2-[E]-3 → זִהָה → Ziha → He recognized, identified / Reconheceu, identificou
 * [ME]-1-2-2-[E]-3 → מְזַהֶה → Mezaheh → Identifying / Identificando
@@ -3023,7 +3023,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 202. ח נ ן — HNN (Graça, Perdão, Piedade)
+# 202. ח נ ן — HNN
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → חָנַן → Hanan → He pardoned, showed grace / Indultou, agraciou
 * 1-[O]-2-[E]-3 → חוֹנֵן → Honen → Pardoning / Que perdoa
@@ -3038,7 +3038,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 203. ר ד ף — RDF (Perseguição)
+# 203. ר ד ף — RDF
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → רָדַף → Radaf → He chased / Perseguiu
 * 1-[O]-2-[E]-3 → רוֹדֵף → Rodef → Pursuer / Perseguidor
@@ -3053,7 +3053,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 204. ת ל ה — TLH (Suspensão, Dependência)
+# 204. ת ל ה — TLH
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → תָּלָה → Tala → He hung / Pendurou
 * 1-[O]-2-[E]-3 → תּוֹלֶה → Toleh → Hanging / Pendurando
@@ -3068,7 +3068,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 205. כ שׁ ל — KShL (Fracasso, Tropeço)
+# 205. כ שׁ ל — KShL
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → כָּשַׁל → Kashal → He stumbled / Tropeçou, fracassou
 * 1-[O]-2-[E]-3 → כּוֹשֵׁל → Koshel → Failing, faltering / Fracassado
@@ -3083,7 +3083,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 206. שׁ ט ח — ShTH (Superfície, Área, Nivelamento)
+# 206. שׁ ט ח — ShTH
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → שָׁטַח → Shatah → He laid out flat / Estendeu, aplainou
 * 1-[E]-2-[E]-3 → שֶׁטַח → Shetah → Area, territory / Área, terreno
@@ -3098,7 +3098,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 207. ג ב ל — GBL (Fronteira, Limite)
+# 207. ג ב ל — GBL
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → גָּבַל → Gaval → It bordered on / Fez fronteira
 * 1-[E]-2-[U]-3 → גְּבוּל → Gvul → Border, limit / Fronteira, limite
@@ -3113,7 +3113,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 208. נ ט ע — NT' (Plantio, Muda)
+# 208. נ ט ע — NT'
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → נָטַע → Nata → He planted / Plantou
 * 1-[O]-2-[E]-3 → נוֹטֵעַ → Notea → Planter / Plantador
@@ -3128,7 +3128,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 209. י ר שׁ — YRSh (Herança, Sucessão)
+# 209. י ר שׁ — YRSh
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → יָרַשׁ → Yarash → He inherited / Herdou
 * 1-[O]-2-[E]-3 → יוֹרֵשׁ → Yoresh → Heir / Herdeiro
@@ -3143,7 +3143,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 210. ח ל שׁ — HLSh (Fraqueza)
+# 210. ח ל שׁ — HLSh
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → חָלַשׁ → Halash → He was weak, dominated / Enfraqueceu, dominou
 * 1-[A]-2-[A]-3 → חַלָּשׁ → Halash → Weak / Fraco
@@ -3158,7 +3158,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 211. צ י ן — TZYN (Marca, Destaque, Sinal)
+# 211. צ י ן — TZYN
 Pattern → Word → Meaning
 * 1-[I]-2-2-[E]-3 → צִיֵּן → Tziyen → He noted, marked / Mencionou, assinalou
 * [ME]-1-2-2-[E]-3 → מְצַיֵּן → Metzayen → Excellent / Excelente
@@ -3173,7 +3173,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 212. ב ד ל — BDL (Separação, Distinção)
+# 212. ב ד ל — BDL
 Pattern → Word → Meaning
 * [HI]-1-2-[I]-3 → הִבְדִּיל → Hivdil → He separated, distinguished / Separou, distinguiu
 * [HA]-1-2-[A]-3-[A] → הַבְדָּלָה → Havdala → Havdalah separation rite / Separação
@@ -3188,7 +3188,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 213. ל ח שׁ — LHSh (Sussurro, Encantamento)
+# 213. ל ח שׁ — LHSh
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → לָחַשׁ → Lahash → He whispered / Sussurrou
 * 1-[O]-2-[E]-3 → לוֹחֵשׁ → Lohesh → Whispering / Sussurrando
@@ -3203,7 +3203,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 214. פ ס ל — PSL (Escultura, Invalidação)
+# 214. פ ס ל — PSL
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → פָּסַל → Pasal → He disqualified, sculpted / Desclassificou, esculpiu
 * 1-[O]-2-[E]-3 → פּוֹסֵל → Posel → Disqualifying / Anulando
@@ -3218,7 +3218,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 215. ק ל ט — QLT (Recepção, Absorção, Gravação)
+# 215. ק ל ט — QLT
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → קָלַט → Kalat → He absorbed, caught on / Absorveu, captou
 * 1-[O]-2-[E]-3 → קוֹלֵט → Kolet → Absorbing, lightning rod / Para-raios, captando
@@ -3233,7 +3233,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 216. ג ב ר — GBR (Força, Superação, Homem)
+# 216. ג ב ר — GBR
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → גָּבַר → Gavar → He prevailed / Prevaleceu
 * 1-[E]-2-[E]-3 → גֶּבֶר → Gever → Man, rooster / Homem
@@ -3248,7 +3248,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 217. ר ת ם — RTM (Engate, Arneses, Mobilização)
+# 217. ר ת ם — RTM
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → רָתַם → Ratam → He harnessed / Atrelou aos arreios
 * 1-[O]-2-[E]-3 → רוֹתֵם → Rotem → Harnessing / Atrelando
@@ -3263,7 +3263,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 218. ר מ ז — RMZ (Dica, Semáforo, Indício)
+# 218. ר מ ז — RMZ
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → רָמַז → Ramaz → He hinted / Insinuou
 * 1-[O]-2-[E]-3 → רוֹמֵז → Romez → Hinting / Insinuando
@@ -3278,7 +3278,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 219. ס כ ם — SKM (Soma, Resumo, Acordo)
+# 219. ס כ ם — SKM
 Pattern → Word → Meaning
 * 1-[I]-2-2-[E]-3 → סִכֵּם → Sikem → He summarized, agreed / Resumiu, combinou
 * [ME]-1-2-2-[E]-3 → מְסַכֵּם → Mesakem → Summarizing / Resumindo
@@ -3293,7 +3293,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 220. נ ת ק — NTQ (Corte, Desconexão)
+# 220. נ ת ק — NTQ
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → נָתַק → Natak → He severed / Rompeu
 * 1-[I]-2-2-[E]-3 → נִתֵּק → Nitek → He disconnected, hung up phone / Desligou o telefone
@@ -3308,7 +3308,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 221. שׁ פ ל — ShPL (Baixeza, Humildade, Maré Baixa)
+# 221. שׁ פ ל — ShPL
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → שָׁפַל → Shafal → It sank low / Rebaixou-se
 * 1-[A]-2-[A]-3 → שָׁפָל → Shafal → Vile, base / Baixo, vil
@@ -3323,7 +3323,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 222. ח ל ץ — HLTz (Resgate, Extração)
+# 222. ח ל ץ — HLTz
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → חָלַץ → Halatz → He took off shoes, drew out / Tirou sapatos, sacou
 * 1-[I]-2-2-[E]-3 → חִלֵּץ → Hiletz → He rescued / Resgatou
@@ -3338,7 +3338,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 223. פ ג ע — PG' (Impacto, Dano, Ofensa)
+# 223. פ ג ע — PG'
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → פָּגַע → Paga → He hit, injured, insulted / Atingiu, ofendeu
 * 1-[O]-2-[E]-3 → פּוֹגֵעַ → Pogea → Offensive / Ofensivo
@@ -3353,7 +3353,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 224. א מ נ — 'MN (Treino, Fé, Arte)
+# 224. א מ נ — 'MN
 Pattern → Word → Meaning
 * 1-[I]-2-2-[E]-3 → אִמֵּן → Imen → He coached, trained / Treinou
 * [ME]-1-2-2-[E]-3 → מְאַמֵּן → Me'amen → Coach, trainer / Treinador
@@ -3368,7 +3368,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 225. נ צ ל — NTzL (Aproveitamento, Salvação)
+# 225. נ צ ל — NTzL
 Pattern → Word → Meaning
 * 1-[I]-2-2-[E]-3 → נִצֵּל → Nitzel → He utilized, exploited / Aproveitou, explorou
 * [ME]-1-2-2-[E]-3 → מְנַצֵּל → Menatzel → Exploiter / Explorador
@@ -3383,7 +3383,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 226. י צ ר — YTZR (Criação, Produção)
+# 226. י צ ר — YTZR
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → יָצַר → Yatzar → He created / Criou
 * 1-[O]-2-[E]-3 → יוֹצֵר → Yotzer → Creator, artist / Criador
@@ -3398,7 +3398,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 227. מ ח ה — MHH (Protesto, Apagamento)
+# 227. מ ח ה — MHH
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → מָחָה → Maha → He wiped off, protested / Apagou, protestou
 * 1-[O]-2-[E]-3 → מוֹחֶה → Moheh → Protester / Manifestante
@@ -3413,7 +3413,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 228. ג ר ם — GRM (Causa, Efeito)
+# 228. ג ר ם — GRM
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → גָּרַם → Garam → He caused / Causou
 * 1-[O]-2-[E]-3 → גּוֹרֵם → Gorem → Factor, cause / Fator
@@ -3428,7 +3428,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 229. כ פ ל — KPL (Dobro, Multiplicação)
+# 229. כ פ ל — KPL
 Pattern → Word → Meaning
 * 1-[I]-2-2-[E]-3 → כִּפֵּל → Kipel → He folded / Dobrou papel/roupa
 * 1-[I]-2-2-[U]-3 → כִּפּוּל → Kipul → Folding / Dobradura
@@ -3443,7 +3443,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 230. ח נ ק — HNQ (Sufocamento, Asfixia)
+# 230. ח נ ק — HNQ
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → חָנַק → Hanak → He choked / Sufocou
 * 1-[O]-2-[E]-3 → חוֹנֵק → Honek → Choking / Asfixiante
@@ -3458,7 +3458,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 231. ב ק ע — BQ' (Fissura, Rompimento)
+# 231. ב ק ע — BQ'
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → בָּקַע → Baka → He cracked, burst out / Rachou, irrompeu
 * 1-[O]-2-[E]-3 → בּוֹקֵעַ → Bokea → Piercing through / Rompendo
@@ -3473,7 +3473,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 232. ט ב ל — TBL (Imersão, Molho)
+# 232. ט ב ל — TBL
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → טָבַל → Taval → He dipped / Molhou, imergiu
 * 1-[O]-2-[E]-3 → טוֹבֵל → Tovel → Dipping / Molhando
@@ -3488,7 +3488,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 233. צ ו ם — TZWM (Jejum)
+# 233. צ ו ם — TZWM
 Pattern → Word → Meaning
 * 1-[A]-2-3 → צָם → Tzam → He fasted / Jejuou
 * 1-[O]-2-3 → צוֹם → Tzom → Fast (noun) / Jejum
@@ -3503,7 +3503,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 234. ר ק ד — RQD (Dança)
+# 234. ר ק ד — RQD
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → רָקַד → Rakad → He danced / Dançou
 * 1-[O]-2-[E]-3 → רוֹקֵד → Roked → Dancer / Dançarino
@@ -3518,7 +3518,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 235. שׁ א ל — Sh'L (Pergunta, Empréstimo)
+# 235. שׁ א ל — Sh'L
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → שָׁאַל → Sha'al → He asked, borrowed / Perguntou, pediu emprestado
 * 1-[O]-2-[E]-3 → שׁוֹאֵל → Sho'el → Asking, borrower / Perguntador
@@ -3533,7 +3533,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 236. ת ק נ — TQN (Conserto, Correção, Norma)
+# 236. ת ק נ — TQN
 Pattern → Word → Meaning
 * 1-[I]-2-2-[E]-3 → תִּקֵּן → Tiken → He fixed, repaired / Consertou, corrigiu
 * [ME]-1-2-2-[E]-3 → מְתַקֵּן → Metaken → Repairman / Reparador
@@ -3548,7 +3548,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 237. ע ו ד — EWD (Testemunho, Encorajamento)
+# 237. ע ו ד — EWD
 Pattern → Word → Meaning
 * [HI]-1-2-[I]-3 → הֵעִיד → He'id → He testified / Testemunhou
 * [HA]-1-2-[A]-3-[A] → הַעָדָה → Ha'ada → Testifying / Depoimento
@@ -3563,7 +3563,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 238. ס פ ק — SPQ (Fornecimento, Dúvida)
+# 238. ס פ ק — SPQ
 Pattern → Word → Meaning
 * 1-[I]-2-2-[E]-3 → סִפֵּק → Sipek → He supplied, satisfied / Forneceu, satisfez
 * [ME]-1-2-2-[E]-3 → מְסַפֵּק → Mesapek → Satisfactory / Satisfatório
@@ -3578,7 +3578,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 239. ע ר ב — ERB (Mistura, Garantia, Noite)
+# 239. ע ר ב — ERB
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → עָרַב → Arav → It guaranteed, evening fell / Garantiu, anoiteceu
 * 1-[E]-2-[E]-3 → עֶרֶב → Erev → Evening / Noite
@@ -3593,7 +3593,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 240. נ ה ל — NHL (Gerenciamento, Condução)
+# 240. נ ה ל — NHL
 Pattern → Word → Meaning
 * 1-[I]-2-2-[E]-3 → נִהֵל → Nihel → He managed, conducted / Gerenciou, dirigiu
 * [ME]-1-2-2-[E]-3 → מְנַהֵל → Menahel → Manager, principal / Gerente, diretor
@@ -3610,7 +3610,7 @@ Aqui está a continuação com mais **50 Novas Raízes (Shorashim 241 a 290)**, 
 
 ---
 
-# 241. שׁ ט ר — ShTR (Polícia, Ordem, Documento)
+# 241. שׁ ט ר — ShTR
 Pattern → Word → Meaning
 * 1-[O]-2-[E]-3 → שׁוֹטֵר → Shoter → Policeman / Policial
 * 1-[I]-2-2-[A] → מִשְׁטָרָה → Mishtara → Police force / Polícia (instituição)
@@ -3625,7 +3625,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 242. ז ר ע — ZR' (Semeadura, Descendência)
+# 242. ז ר ע — ZR'
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → זָרַע → Zara → He sowed, planted seed / Semeou
 * 1-[O]-2-[E]-3 → זוֹרֵעַ → Zorea → Sower / Semeador
@@ -3640,7 +3640,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 243. צ ו ד — TZWD (Caça, Captura)
+# 243. צ ו ד — TZWD
 Pattern → Word → Meaning
 * 1-[A]-2-3 → צָד → Tzad → He hunted / Caçou
 * 1-[O]-2-3 → צַיָּד → Tzayad → Hunter / Caçador
@@ -3655,7 +3655,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 244. ק ב ר — QBR (Sepultamento, Túmulo)
+# 244. ק ב ר — QBR
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → קָבַר → Kavar → He buried / Enterrou
 * 1-[O]-2-[E]-3 → קוֹבֵר → Kover → Gravedigger / Coveiro
@@ -3670,7 +3670,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 245. ר צ ח — RTzH (Homicídio, Assassinato)
+# 245. ר צ ח — RTzH
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → רָצַח → Ratzah → He murdered / Assassinou
 * 1-[O]-2-[E]-3 → רוֹצֵחַ → Rotzeah → Murderer / Assassino
@@ -3685,7 +3685,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 246. שׁ ב ע — ShB' (Juramento, Saciedade)
+# 246. שׁ ב ע — ShB'
 Pattern → Word → Meaning
 * [NI]-1-2-[A]-3 → נִשְׁבַּע → Nishba → He swore an oath / Jurou
 * 1-[A]-2-[E]-3 → שָׂבֵעַ → Savea → Full, sated / Satisfeito, saciado
@@ -3700,7 +3700,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 247. שׁ ד ד — ShDD (Saque, Assalto, Roubo)
+# 247. שׁ ד ד — ShDD
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → שָׁדַד → Shadad → He robbed, plundered / Saqueou, assaltou
 * 1-[O]-2-[E]-3 → שׁוֹדֵד → Shoded → Robber, pirate / Assaltante, pirata
@@ -3715,7 +3715,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 248. ת פ ר — TPR (Costura, Emenda)
+# 248. ת פ ר — TPR
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → תָּפַר → Tafar → He sewed / Costurou
 * 1-[O]-2-[E]-3 → תּוֹפֵר → Tofer → Stitching / Costurando
@@ -3730,7 +3730,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 249. ח ר ת — HRT (Gravação, Escultura, Relevo)
+# 249. ח ר ת — HRT
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → חָרַת → Harat → He engraved / Gravou em pedra/metal
 * 1-[O]-2-[E]-3 → חוֹרֵת → Horet → Engraving / Entalhando
@@ -3745,7 +3745,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 250. ד ל ג — DLG (Salto, Pulo, Omissão)
+# 250. ד ל ג — DLG
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → דִּלֵּג → Dileg → He skipped, hopped / Pulou, omitiu
 * [ME]-1-2-2-[E]-3 → מְדַלֵּג → Medaleg → Skipping / Saltando
@@ -3760,7 +3760,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 251. ב ל ם — BLM (Frenagem, Contenção)
+# 251. ב ל ם — BLM
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → בָּלַם → Balam → He braked, stopped / Freou, conteve
 * 1-[O]-2-[E]-3 → בּוֹלֵם → Bolem → Braking, shock absorber / Freando, amortecedor
@@ -3775,7 +3775,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 252. ס ל ל — SLL (Pavimentação, Abertura de Estrada)
+# 252. ס ל ל — SLL
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → סָלַל → Salal → He paved / Pavimentou
 * 1-[O]-2-[E]-3 → סוֹלֵל → Solel → Road builder / Pavimentador
@@ -3790,7 +3790,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 253. ר ת ע — RT' (Recuo, Hesitação, Pavor)
+# 253. ר ת ע — RT'
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → רָתַע → Rata → He recoiled, flinched / Recuou, hesitou
 * 1-[O]-2-[E]-3 → רוֹתֵעַ → Rotea → Hesitating / Recuando
@@ -3805,7 +3805,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 254. ק ט ף — QTF (Colheita de Frutas/Flores)
+# 254. ק ט ף — QTF
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → קָטַף → Kataf → He picked, harvested / Colheu
 * 1-[O]-2-[E]-3 → קוֹטֵף → Kotef → Picking / Colhendo
@@ -3820,7 +3820,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 255. צ ב ע — TZB' (Pintura, Cor, Hipocrisia)
+# 255. צ ב ע — TZB'
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → צָבַע → Tzava → He painted / Pintou
 * 1-[O]-2-[E]-3 → צוֹבֵעַ → Tzovea → Painter / Pintando
@@ -3835,7 +3835,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 256. ח ב ט — HBT (Pancada, Debate)
+# 256. ח ב ט — HBT
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → חָבַט → Havat → He struck, hit / Bateu com força
 * 1-[O]-2-[E]-3 → חוֹבֵט → Hovet → Batter (baseball) / Rebatedor
@@ -3850,7 +3850,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 257. ע ר ק — ERQ (Fuga, Deserção)
+# 257. ע ר ק — ERQ
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → עָרַק → Arak → He deserted military / Desertou
 * 1-[O]-2-[E]-3 → עוֹרֵק → Orek → Deserter / Desertor
@@ -3865,7 +3865,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 258. ט ס ס — TSS (Voo Rápido, Fermentação)
+# 258. ט ס ס — TSS
 Pattern → Word → Meaning
 * 1-[A]-2-3 → טָס → Tas → He flew by plane / Voou
 * 1-[O]-2-3 → טַיָּס → Tayas → Pilot / Piloto
@@ -3880,7 +3880,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 259. נ ב ח — NBH (Latido)
+# 259. נ ב ח — NBH
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → נָבַח → Navah → He barked / Latiu
 * 1-[O]-2-[E]-3 → נוֹבֵחַ → Noveah → Barking / Latindo
@@ -3895,7 +3895,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 260. כ ר ת — KRT (Corte, Aliança, Extermínio)
+# 260. כ ר ת — KRT
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → כָּרַת → Karat → He severed, made covenant / Cortou, firmou aliança
 * 1-[O]-2-[E]-3 → כּוֹרֵת → Koret → Logger, cutter / Lenhador
@@ -3910,7 +3910,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 261. א י ם — 'YM (Ameaça, Pavor)
+# 261. א י ם — 'YM
 Pattern → Word → Meaning
 * 1-[I]-2-2-[E]-3 → אִיֵּם → Iyem → He threatened / Ameaçou
 * [ME]-1-2-2-[E]-3 → מְאַיֵּם → Me'ayem → Threatening / Ameaçador
@@ -3925,7 +3925,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 262. ב ו ס — BWS (Derrota, Esmagamento)
+# 262. ב ו ס — BWS
 Pattern → Word → Meaning
 * 1-[A]-2-3 → בָּס → Bas → He trampled / Esmagou sob os pés
 * [HI]-1-2-[I]-3 → הֵבִיס → Hevis → He defeated soundly / Derrotou
@@ -3940,7 +3940,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 263. פ ל שׁ — PLSh (Invasão, Infiltração)
+# 263. פ ל שׁ — PLSh
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → פָּלַשׁ → Palash → He invaded, squatted / Invadiu
 * 1-[O]-2-[E]-3 → פּוֹלֵשׁ → Polesh → Invader, squatter / Invasor
@@ -3955,7 +3955,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 264. ק מ ט — QMT (Ruga, Vinco)
+# 264. ק מ ט — QMT
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → קָמַט → Kamat → He crumpled / Amassou
 * 1-[I]-2-2-[E]-3 → קִמֵּט → Kimet → He wrinkled / Enrugou
@@ -3970,7 +3970,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 265. ג ר ר — GRR (Arrasto, Reboque)
+# 265. ג ר ר — GRR
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → גָּרַר → Garar → He dragged, towed / Arrastou, rebocou
 * 1-[O]-2-[E]-3 → גּוֹרֵר → Gorer → Dragging, causing / Arrastando
@@ -3985,7 +3985,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 266. ד ר ך — DRK (Caminho, Pisar, Conduta)
+# 266. ד ר ך — DRK
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → דָּרַךְ → Darakh → He stepped on, cocked gun / Pisou, engatilhou
 * 1-[O]-2-[E]-3 → דּוֹרֵךְ → Dorekh → Treading / Pisando
@@ -4000,7 +4000,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 267. שׁ א ג — Sh'G (Rugido, Bramido)
+# 267. שׁ א ג — Sh'G
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → שָׁאַג → Sha'ag → He roared / Rugiu
 * 1-[O]-2-[E]-3 → שׁוֹאֵג → Sho'eg → Roaring / Rugindo
@@ -4015,7 +4015,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 268. ח שׂ ף — HShF (Exposição, Desnudamento)
+# 268. ח שׂ ף — HShF
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → חָשַׂף → Hasaf → He exposed, revealed / Expôs, desvendou
 * 1-[O]-2-[E]-3 → חוֹשֵׂף → Hosef → Revealing / Expondo
@@ -4030,7 +4030,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 269. נ ד ב — NDB (Generosidade, Voluntariado)
+# 269. נ ד ב — NDB
 Pattern → Word → Meaning
 * [HIT]-1-2-2-[E]-3 → הִתְנַדֵּב → Hitnadev → He volunteered / Candidatou-se
 * [ME]-1-2-2-[E]-3 → מִתְנַדֵּב → Mitnadev → Volunteer / Voluntário
@@ -4045,7 +4045,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 270. ל ה ט — LHT (Calor Ardente, Paixão)
+# 270. ל ה ט — LHT
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → לָהַט → Lahat → It burned red hot / Chamejou, ardeu
 * 1-[O]-2-[E]-3 → לוֹהֵט → Lohet → Scorching, smash hit / Escaldante, sucesso
@@ -4060,7 +4060,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 271. מ צ ה — MTH (Esgotamento, Extrato, Matzá)
+# 271. מ צ ה — MTH
 Pattern → Word → Meaning
 * 1-[I]-2-2-[E]-3 → מִצָּה → Mitza → He exhausted possibilities, drained / Esgotou recursos
 * 1-[I]-2-2-[U]-3 → מִצּוּי → Mitzuy → Utilization, exhaustion / Aproveitamento integral
@@ -4075,7 +4075,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 272. נ ט ל — NTL (Carga, Tomada, Fardo)
+# 272. נ ט ל — NTL
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → נָטַל → Natal → He took, washed hands / Pegou, fez ablução
 * 1-[O]-2-[E]-3 → נוֹטֵל → Notel → Taking pills / Tomando remédio
@@ -4090,7 +4090,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 273. ס ע ד — S'D (Refeição, Apoio, Cuidado)
+# 273. ס ע ד — S'D
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → סָעַד → Sa'ad → He dined, nursed / Refestelou-se, cuidou
 * 1-[O]-2-[E]-3 → סוֹעֵד → So'ed → Diner, nursing / Comensal
@@ -4105,7 +4105,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 274. פ צ ע — PTz' (Ferimento, Lesão)
+# 274. פ צ ע — PTz'
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → פָּצַע → Patza → He injured / Feriu
 * 1-[O]-2-[E]-3 → פּוֹצֵעַ → Potzea → Injuring / Ferindo
@@ -4120,7 +4120,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 275. צ ר ך — TZRK (Necessidade, Consumo)
+# 275. צ ר ך — TZRK
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → צָרַךְ → Tzarakh → He consumed / Consumiu
 * 1-[O]-2-[E]-3 → צוֹרֵךְ → Tzorekh → Consumer / Consumidor
@@ -4135,7 +4135,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 276. ק ל ל — QLL (Maldição, Leveza)
+# 276. ק ל ל — QLL
 Pattern → Word → Meaning
 * 1-[I]-2-2-[E]-3 → קִלֵּל → Kilel → He cursed / Amaldiçoou, xingou
 * 1-[I]-2-2-[U]-3 → קִלּוּל → Kilul → Swear word, curse / Xingamento
@@ -4150,7 +4150,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 277. ר ק ב — RQB (Podridão, Corrupção)
+# 277. ר ק ב — RQB
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → רָקַב → Rakav → It rotted / Apodreceu
 * 1-[O]-2-[E]-3 → רוֹקֵב → Rokev → Rotting / Apodrecendo
@@ -4165,7 +4165,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 278. שׁ ל ל — ShLL (Negação, Espólio)
+# 278. שׁ ל ל — ShLL
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → שָׁלַל → Shalal → He negated, revoked / Negou, cassou
 * 1-[O]-2-[E]-3 → שׁוֹלֵל → Sholel → Disapproving / Negando
@@ -4180,7 +4180,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 279. ת ר ם — TRM (Doação, Contribuição)
+# 279. ת ר ם — TRM
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → תָּרַם → Taram → He donated / Doou
 * 1-[O]-2-[E]-3 → תּוֹרֵם → Torem → Donor / Doador
@@ -4195,7 +4195,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 280. א ל ף — 'LF (Domesticação, Campeão, Milhar)
+# 280. א ל ף — 'LF
 Pattern → Word → Meaning
 * 1-[I]-2-2-[E]-3 → אִלֵּף → Ilef → He tamed, trained / Adestrou
 * [ME]-1-2-2-[E]-3 → מְאַלֵּף → Me'alef → Animal trainer / Adestrador
@@ -4210,7 +4210,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 281. ב ע ט — B'T (Chute, Pontapé)
+# 281. ב ע ט — B'T
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → בָּעַט → Ba'at → He kicked / Chutou
 * 1-[O]-2-[E]-3 → בּוֹעֵט → Bo'et → Kicking, rebellious / Chutando, rebelde
@@ -4225,7 +4225,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 282. ג מ ל — GML (Recompensa, Camelo, Desmame)
+# 282. ג מ ל — GML
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → גָּמַל → Gamal → He rewarded, weaned baby / Recompensou, desmamou
 * 1-[O]-2-[E]-3 → גּוֹמֵל → Gomel → Bestowing / Retribuindo
@@ -4240,7 +4240,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 283. ד פ ק — DPQ (Batida, Pulso, Batimento)
+# 283. ד פ ק — DPQ
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → דָּפַק → Dafak → He knocked, ruined (slang) / Bateu na porta, ferrou
 * 1-[O]-2-[E]-3 → דּוֹפֵק → Dofek → Pulse, knocking / Pulso cardíaco
@@ -4255,7 +4255,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 284. ח מ ק — HMQ (Esquiva, Evasão)
+# 284. ח מ ק — HMQ
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → חָמַק → Hamak → He slipped away / Esgueirou-se
 * 1-[O]-2-[E]-3 → חוֹמֵק → Homek → Elusive / Fugidio
@@ -4270,7 +4270,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 285. י ר ק — YRQ (Cuspe, Verdura, Verde)
+# 285. י ר ק — YRQ
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → יָרַק → Yarak → He spat / Cuspiu
 * 1-[O]-2-[E]-3 → יוֹרֵק → Yorek → Spitting / Cuspindo
@@ -4285,7 +4285,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 286. כ ס ה — KSH (Cobertura, Tampa)
+# 286. כ ס ה — KSH
 Pattern → Word → Meaning
 * 1-[I]-2-2-[E]-3 → כִּסָּה → Kisa → He covered / Cobriu
 * [ME]-1-2-2-[E]-3 → מְכַסֶּה → Mekhaseh → Covering / Cobrindo
@@ -4300,7 +4300,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 287. ל ב שׁ — LBSh (Vestimenta, Roupa)
+# 287. ל ב שׁ — LBSh
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → לָבַשׁ → Lavash → He wore / Vestiu
 * 1-[O]-2-[E]-3 → לוֹבֵשׁ → Lovesh → Wearing / Vestindo
@@ -4315,7 +4315,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 288. מ ר ח — MRH (Untar, Espalhar, Procrastinar)
+# 288. מ ר ח — MRH
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → מָרַח → Marah → He spread, smeared / Untou, espalhou
 * 1-[O]-2-[E]-3 → מוֹרֵחַ → Moreah → Spreading, stalling / Espalhando, enrolando
@@ -4330,7 +4330,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 289. נ ז ק — NZQ (Dano, Prejuízo)
+# 289. נ ז ק — NZQ
 Pattern → Word → Meaning
 * 1-[E]-2-[E]-3 → נֶזֶק → Nezek → Damage, injury / Dano, estrago
 * [HI]-1-2-[I]-3 → הִזִּיק → Hizik → He damaged, harmed / Prejudicou
@@ -4345,7 +4345,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 290. ס ח ט — SHT (Espremedura, Extorsão)
+# 290. ס ח ט — SHT
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → סָחַט → Sahat → He squeezed, extorted / Espremeu, extorquiu
 * 1-[O]-2-[E]-3 → סוֹחֵט → Sohet → Squeezing, blackmailer / Espremendo, chantagista
@@ -4360,7 +4360,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 291. א מ ר — AMR (Fala)
+# 291. א מ ר — AMR
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → אָמַר → Amar → To say / Dizer
 * 1-[O]-2-[E]-3 → אֹמֶר → Omer → Saying / Dito
@@ -4373,7 +4373,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 292. ה י ה — HYH (Ser, Existir)
+# 292. ה י ה — HYH
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → הָיָה → Haya → To be / Ser
 * 1-2-[E]-3 → יִהְיֶה → Yihye → He will be / Será
@@ -4384,7 +4384,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 293. א ר ץ — ARTZ (Terra)
+# 293. א ר ץ — ARTZ
 Pattern → Word → Meaning
 * 1-[E]-2-[E]-3 → אֶרֶץ → Eretz → Land, earth / Terra
 * 1-[A]-2-[I]-3 → אַרְצִי → Artzi → Terrestrial, local / Terrestre, local
@@ -4394,7 +4394,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 294. א ו ר — AVR (Luz)
+# 294. א ו ר — AVR
 Pattern → Word → Meaning
 * 1-[O]-3 → אוֹר → Or → Light / Luz
 * [HE]-1-[I]-3 → הֵאִיר → Heir → To shine / Iluminar
@@ -4404,7 +4404,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 295. מ ו ת — MVT (Morte)
+# 295. מ ו ת — MVT
 Pattern → Word → Meaning
 * 1-[A]-2 → מֵת → Met → To die / Morrer
 * 1-[A]-2-[E]-3 → מָוֶת → Mavet → Death / Morte
@@ -4413,7 +4413,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 296. ש ו ב — ShVB (Retorno)
+# 296. ש ו ב — ShVB
 Pattern → Word → Meaning
 * 1-[A]-3 → שָׁב → Shav → To return / Voltar
 * 1-[U]-3 → שׁוּב → Shuv → Again / De novo
@@ -4423,7 +4423,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 297. י ד ע — YDE (Saber)
+# 297. י ד ע — YDE
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → יָדַע → Yada → To know / Saber
 * 1-[A]-2-[A]-3 → דַּעַת → Daat → Knowledge / Conhecimento
@@ -4433,7 +4433,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 298. ב ן — BN (Filho)
+# 298. ב ן — BN
 Pattern → Word → Meaning
 * 1-[E]-3 → בֵּן → Ben → Son / Filho
 * 1-[A]-2-[I]-3 → בָּנִים → Banim → Sons / Filhos
@@ -4442,7 +4442,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 299. א ב — AB (Pai)
+# 299. א ב — AB
 Pattern → Word → Meaning
 * 1-[A]-3 → אָב → Av → Father / Pai
 * 1-[A]-3-[IV] → אָבִיו → Aviv → His father / Seu pai
@@ -4450,7 +4450,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 300. י ל ד — YLD (Nascer)
+# 300. י ל ד — YLD
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → יָלַד → Yalad → To bear / Dar à luz
 * 1-[E]-2-[E]-3 → יֶלֶד → Yeled → Boy, child / Menino
@@ -4461,7 +4461,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 301. ע י ר — EIR (Cidade)
+# 301. ע י ר — EIR
 Pattern → Word → Meaning
 * 1-[I]-3 → עִיר → Ir → City / Cidade
 * 1-[A]-3-[IM] → עָרִים → Arim → Cities / Cidades
@@ -4469,7 +4469,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 302. ר א ש — RASH (Cabeça)
+# 302. ר א ש — RASH
 Pattern → Word → Meaning
 * 1-[O]-3 → רֹאשׁ → Rosh → Head / Cabeça
 * 1-[A]-3-[IM] → רָאשִׁים → Rashim → Heads, chiefs / Cabeças, chefes
@@ -4478,7 +4478,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 303. ק ו ל — QVL (Voz)
+# 303. ק ו ל — QVL
 Pattern → Word → Meaning
 * 1-[O]-3 → קוֹל → Kol → Voice / Voz
 * 1-[O]-3-[O] → קוֹלוֹ → Kolo → His voice / Sua voz
@@ -4486,7 +4486,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 304. ע ש ה — ESH (Fazer)
+# 304. ע ש ה — ESH
 Pattern → Word → Meaning
 * 1-[A]-3-[A] → עָשָׂה → Asa → To do, make / Fazer
 * 1-[A]-3-[E] → מַעֲשֶׂה → Maase → Deed, work / Obra
@@ -4495,7 +4495,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 305. י ד — YD (Mão)
+# 305. י ד — YD
 Pattern → Word → Meaning
 * 1-[A]-3 → יָד → Yad → Hand / Mão
 * 1-[A]-3-[AIM] → יָדַיִם → Yadayim → Hands (dual) / Mãos
@@ -4503,7 +4503,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 306. פ נ ה — PNH (Virar-se)
+# 306. פ נ ה — PNH
 Pattern → Word → Meaning
 * 1-[A]-3-[A] → פָּנָה → Pana → To turn / Virar-se
 * 1-[A]-3-[IM] → פָּנִים → Panim → Face / Rosto
@@ -4512,7 +4512,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 307. ק ו ם — QVM (Levantar)
+# 307. ק ו ם — QVM
 Pattern → Word → Meaning
 * 1-[A]-3 → קָם → Kam → To rise / Levantar-se
 * 1-[A]-2-[U]-3 → יָקוּם → Yakum → He will rise / Levantar-se-á
@@ -4522,7 +4522,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 308. א ו ת — AVT (Sinal)
+# 308. א ו ת — AVT
 Pattern → Word → Meaning
 * 1-[O]-3 → אוֹת → Ot → Sign, letter / Sinal, letra
 * 1-[O]-3-[OT] → אוֹתוֹת → Otot → Signs / Sinais
@@ -4530,14 +4530,14 @@ Pattern → Word → Meaning
 
 ---
 
-# 309. פ ה — PH (Boca)
+# 309. פ ה — PH
 Pattern → Word → Meaning
 * 1-[E]-3 → פֶּה → Pe → Mouth / Boca
 * 1-[I]-3-[V] → פִּיו → Piv → His mouth / Sua boca
 
 ---
 
-# 310. ס ו ר — SVR (Desviar)
+# 310. ס ו ר — SVR
 Pattern → Word → Meaning
 * 1-[A]-3 → סָר → Sar → To turn aside / Desviar-se
 * 1-[A]-2-[U]-3 → יָסוּר → Yasur → He will turn / Desviar-se-á
@@ -4546,7 +4546,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 311. ח י ה — HYY (Vida)
+# 311. ח י ה — HYY
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → חָיָה → Haya → To live / Viver
 * 1-[A]-3 → חַי → Hai → Alive, living / Vivo
@@ -4555,7 +4555,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 312. י ר א — YRA (Temor)
+# 312. י ר א — YRA
 Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → יָרֵא → Yare → To fear / Temer
 * 1-[I]-2-[A]-3-[A] → יִרְאָה → Yira → Fear / Temor
@@ -4564,7 +4564,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 313. מ ש פ ט — ShPT (Juízo)
+# 313. מ ש פ ט — ShPT
 Pattern → Word → Meaning
 * [MI]-1-2-[A]-3 → מִשְׁפָּט → Mishpat → Justice / Juízo
 * 1-[A]-2-[A]-3 → שָׁפַט → Shafat → To judge / Julgar
@@ -4572,7 +4572,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 314. כ ה ן — KHN (Sacerdócio)
+# 314. כ ה ן — KHN
 Pattern → Word → Meaning
 * 1-[O]-2]-E]-3 → כֹּהֵן → Kohen → Priest / Sacerdote
 * 1-[E]-2-[E]-3-[A] → כְּהֻנָּה → Kehuna → Priesthood / Sacerdócio
@@ -4580,7 +4580,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 315. נ ב א — NBA (Profecia)
+# 315. נ ב א — NBA
 Pattern → Word → Meaning
 * 1-[A]-2-[II]-3 → נָבִיא → Navi → Prophet / Profeta
 * 1-[E]-2-[E]-3-[A] → נְבוּאָה → Nevua → Prophecy / Profecia
@@ -4589,7 +4589,7 @@ Pattern → Word → Meaning
 
 ---
 
-# 316. י ר ה — YRH (Ensinar, Atirar)
+# 316. י ר ה — YRH
 Pattern → Word → Meaning
 * 1-[A]-3-[A] → יָרָה → Yara → To shoot, teach / Atirar, ensinar
 * 1-[O]-3-[A] → תּוֹרָה → Tora → Law, teaching / Lei

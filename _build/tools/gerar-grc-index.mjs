@@ -24,9 +24,15 @@ import { join } from 'node:path';
 import { existsSync } from 'node:fs';
 import { RAIZ, DICT_DIR, livrosDo, lerJson, escreverJson } from './lib/io.mjs';
 
+/** Remove HTML e marcas editoriais que não fazem parte da forma grega. */
+const limparForma = (s) =>
+  String(s)
+    .replace(/<\/?h1>/giu, '')
+    .replace(/[\[\]⸃⸌¹²³.,;·]/gu, '');
+
 /** Grego sem acento e em minúsculas — a forma da chave do índice. */
 const semAcento = (s) =>
-  s
+  limparForma(s)
     .normalize('NFD')
     .replace(/\p{M}/gu, '')
     .toLowerCase();
@@ -41,11 +47,12 @@ export function construirIndice(raiz = DICT_DIR) {
   const dir = join(raiz, 'grc');
   for (const livro of livrosDo(dir)) {
     for (const surface of Object.keys(lerJson(join(dir, livro)))) {
-      const norm = semAcento(surface);
+      const forma = limparForma(surface);
+      const norm = semAcento(forma);
       if (!norm) continue;
       let variantes = porForma.get(norm);
       if (!variantes) porForma.set(norm, (variantes = new Map()));
-      variantes.set(surface, (variantes.get(surface) ?? 0) + 1);
+      variantes.set(forma, (variantes.get(forma) ?? 0) + 1);
     }
   }
   return { chaves: porForma.size, porForma };
