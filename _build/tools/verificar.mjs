@@ -85,6 +85,8 @@ export function verificar(raiz = DICT_DIR) {
     let chaves = 0;
     let semGlosa = 0;
     let semRoot = 0;
+    let marcasPtEmEsId = 0;
+    const exemplosMarcasPt = [];
     const abrev = new Set();
     const vistos = new Set();
 
@@ -104,6 +106,13 @@ export function verificar(raiz = DICT_DIR) {
         }
         if (ehAbreviacao(surface)) abrev.add(surface);
         if (!bruta.root) semRoot++;
+        if (lang === 'es' || lang === 'id') {
+          const texto = String(bruta[lang] ?? '');
+          if (/[ãõç]/i.test(texto)) {
+            marcasPtEmEsId++;
+            if (exemplosMarcasPt.length < 3) exemplosMarcasPt.push(`${surface}: ${texto}`);
+          }
+        }
         const e = entradaMobile(bruta, lang);
         if (!glosaUtil(e.def)) semGlosa++;
       }
@@ -113,6 +122,11 @@ export function verificar(raiz = DICT_DIR) {
     const pctSemRoot = chaves ? (semRoot / chaves) * 100 : 0;
 
     if (semRoot > 0) avisos.push(`${lang}: ${semRoot} entradas sem root`);
+    if (marcasPtEmEsId > 0) {
+      erros.push(
+        `${lang}: ${marcasPtEmEsId} glosas com ã/õ/ç em es/id; exemplos: ${exemplosMarcasPt.join(' | ')}`,
+      );
+    }
     if (abrev.size) {
       avisos.push(
         `${lang}: ${abrev.size} chaves que são sigla de referência, não palavra ` +
