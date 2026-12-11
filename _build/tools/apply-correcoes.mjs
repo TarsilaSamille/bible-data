@@ -860,29 +860,55 @@ function commitFetchRebasePush(cwd, message, { add, beforeCommit } = {}) {
   execSync(add, { cwd, stdio: 'inherit' });
   if (beforeCommit) beforeCommit();
 
-  const status = sh('git status --porcelain', cwd);
-  if (status) {
+  // Commita só o que o `add` preparou: trabalho alheio não commitado na
+  // árvore (outro agente/sessão no mesmo checkout) NÃO entra neste commit —
+  // mas também não pode travar o rebase abaixo. Ele é guardado em stash e
+  // restaurado ao fim, com o mesmo conteúdo.
+  const staged = sh('git diff --cached --name-only', cwd);
+  if (staged) {
     execSync(`git commit -m ${JSON.stringify(message)}`, { cwd, stdio: 'inherit' });
   } else {
-    console.log('  Sem alterações para commitar; verificando histórico local...');
+    console.log('  Sem alterações preparadas para commitar; verificando histórico local...');
   }
 
-  const head = sh('git rev-parse HEAD', cwd);
-  const upstream = sh('git rev-parse origin/main', cwd);
-  const base = sh('git merge-base HEAD origin/main', cwd);
-  if (head !== upstream && base === head) {
-    // HEAD já é ancestral de origin/main: avanço em fast-forward (sem reset).
-    console.log(`  HEAD já está em origin/main; avançando para ${upstream.slice(0, 10)}...`);
-    execSync('git merge --ff-only origin/main', { cwd, stdio: 'inherit' });
-  } else if (head !== upstream && base !== head) {
-    console.log(`  Rebase: ${head.slice(0, 10)} (base ${base.slice(0, 10)}) -> origin/main (${upstream.slice(0, 10)})`);
-    try {
-      execSync(`git rebase --onto origin/main ${base} HEAD`, { cwd, stdio: 'inherit' });
-    } catch (rebaseErr) {
-      // --abort desfaz só o rebase em andamento: não é reset --hard e não
-      // descarta commits nem alterações locais.
-      try { execSync('git rebase --abort', { cwd, stdio: 'ignore' }); } catch {}
-      throw new Error(`conflito no rebase; nada foi empurrado (${rebaseErr.message}). Resolva manualmente em ${cwd}`);
+  let stashFeito = false;
+  const resto = sh('git status --porcelain', cwd);
+  if (resto) {
+    console.log('  Alterações não commitadas na árvore serão guardadas (stash) durante a sincronização e restauradas em seguida:');
+    console.log(resto.split('\n').map((l) => `    ${l}`).join('\n'));
+    execSync('git stash push -m "apply-correcoes: trabalho local durante a publicacao"', { cwd, stdio: 'inherit' });
+    stashFeito = true;
+  }
+
+  try {
+    const head0 = sh('git rev-parse HEAD', cwd);
+    const upstream0 = sh('git rev-parse origin/main', cwd);
+    const base0 = sh('git merge-base HEAD origin/main', cwd);
+    if (head0 !== upstream0 && base0 === head0) {
+      // HEAD já é ancestral de origin/main: avanço em fast-forward (sem reset).
+      console.log(`  HEAD já está em origin/main; avançando para ${upstream0.slice(0, 10)}...`);
+      execSync('git merge --ff-only origin/main', { cwd, stdio: 'inherit' });
+    } else if (head0 !== upstream0 && base0 !== head0) {
+      console.log(`  Rebase: ${head0.slice(0, 10)} (base ${base0.slice(0, 10)}) -> origin/main (${upstream0.slice(0, 10)})`);
+      try {
+        execSync(`git rebase --onto origin/main ${base0} HEAD`, { cwd, stdio: 'inherit' });
+      } catch (rebaseErr) {
+        // --abort desfaz só o rebase em andamento: não é reset --hard e não
+        // descarta commits nem alterações locais.
+        try { execSync('git rebase --abort', { cwd, stdio: 'ignore' }); } catch {}
+        throw new Error(`conflito no rebase; nada foi empurrado (${rebaseErr.message}). Resolva manualmente em ${cwd}`);
+      }
+    }
+  } finally {
+    if (stashFeito) {
+      try {
+        execSync('git stash pop', { cwd, stdio: 'inherit' });
+        console.log('  Stash do trabalho local restaurado.');
+      } catch {
+        console.error('  ATENÇÃO: o stash pop conflitou. Seu trabalho está preservado no stash:');
+        console.error('    git stash list   # localize "apply-correcoes: trabalho local durante a publicacao"');
+        console.error(`    git stash pop    # em ${cwd}, resolva os conflitos`);
+      }
     }
   }
   const newSha = sh('git rev-parse HEAD', cwd);
