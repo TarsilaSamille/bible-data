@@ -850,12 +850,48 @@ function stage(name, fn) {
 }
 
 /**
+ * Antes do rebase, faz checkout em submódulos com conteúdo modificado (ex.:
+ * grammar-core com verb-lemmas reformatados pelo build). Isso evita o falso
+ * "cannot rebase: You have unstaged changes" quando o único trabalho não
+ * commitado é dentro de submódulos, que git stash do superprojeto não
+ * consegue guardar/restaurar.
+ */
+function cleanSubmodules(cwd) {
+  const submodules = sh('git ls-files -s', cwd)
+    .split('\n')
+    .filter((l) => l.startsWith('160000 '))
+    .map((l) => {
+      const [mode, type, sha, path] = l.split(/\t/);
+      return path;
+    })
+    .filter(Boolean);
+
+  for (const sp of submodules) {
+    const full = join(cwd, sp);
+    if (!existsSync(join(full, '.git'))) continue;
+    try {
+      const status = execSync('git status --porcelain', { cwd: full, encoding: 'utf8' }).trim();
+      if (status) {
+        console.log(`  Submódulo '${sp}' com trabalho não commitado — fazendo checkout (descarte de build)...`);
+        execSync('git checkout -- .', { cwd: full, stdio: 'inherit' });
+      }
+    } catch {
+      // ignora submódulos sem histórico ou problemas de permissão
+    }
+  }
+}
+
+/**
  * Commita (quando há alterações), rebaseia em cima de origin/main SEM perder
  * trabalho e empurra HEAD:main. Funciona tanto em HEAD destacado quanto em
  * branch main: o rebase usa o merge-base como ponto de corte, preservando os
  * commits locais que ainda não estão no remoto.
  */
 function commitFetchRebasePush(cwd, message, { add, beforeCommit } = {}) {
+  // Limpa conteúdo modificado dentro de submódulos antes de qualquer
+  // operação de git no superprojeto.
+  cleanSubmodules(cwd);
+
   execSync('git fetch origin', { cwd, stdio: 'inherit' });
   execSync(add, { cwd, stdio: 'inherit' });
   if (beforeCommit) beforeCommit();
