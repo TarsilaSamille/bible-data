@@ -1,23 +1,20 @@
 #!/usr/bin/env node
 /**
  * Script universal para aplicar correções multilingues de dicionário em `bible-data`.
- * Suporta qualquer idioma bastando adicionar o sufixo da língua no nome do arquivo:
- *
- * Exemplos de arquivos suportados:
- *   - correcao-bible-data-heb.json  -> Hebraico (dict/heb)
- *   - correcao-bible-data-grc.json  -> Grego (dict/grc)
- *   - correcao-bible-data-la.json   -> Latim (dict/la)
- *   - correcao-bible-data-bju.json  -> Bidayuh (dict/bju)
- *   - correcao-bible-data-pt.json   -> Português (dict/pt)
- *   - correcao-bible-data-en.json   -> Inglês (dict/en)
- *   - correcao-bible-data-es.json   -> Espanhol (dict/es)
- *   - correcao-bible-data.json      -> Grego por padrão ou auto-detectado
- *
- * Uso:
- *   mise run apply-correcoes
- * Ou:
- *   node _build/tools/apply-correcoes.mjs [arquivo_ou_idioma]
+ * Nota: ulimit -n 4096 adicionado para evitar ENOBUFS durante operações git massivas
+ * na etapa de publish (cria muitos ZIPs + git add + git rebase simultâneos).
  */
+
+if (process.platform === 'darwin' || process.platform === 'linux') {
+  // Aumenta limite de arquivos abertos para evitar ENOBUFS em sistemas com limite baixo.
+  // O default costuma ser 1024, o que falha quando git add + zip operations rodam juntos.
+  try {
+    execSync('ulimit -n 4096', { stdio: 'ignore' });
+    console.log("ulimit aumentado para 4096");
+  } catch (e) {
+    console.warn("Não foi possível aumentar ulimit: " + e.message);
+  }
+}
 
 import { existsSync, readFileSync, writeFileSync, readdirSync, statSync } from 'node:fs';
 import { join, dirname, basename, resolve } from 'node:path';
@@ -219,7 +216,6 @@ const AR_EDITORIAL = /\[\[[^\]]*\]\]|\[[^\]]*\]\]/gu;
  * SEM remover acentos, niqqud, tashkeel, espíritos gregos nem apóstrofos.
  * Só se remove pontuação COLADA no fim da forma ("," em ru, "]" em id,
  * ";" em grc, "…" em fr, "?"/"؟" em ar) — nunca no meio da palavra.
- *
  * Limpezas por idioma (antes do NFC):
  *  - heb: cantilação U+0591–U+05AF, meteg U+05BD, sof pasuq U+05C3,
  *    nun hafukhah U+F300 e `(`/`[` nas bordas. Niqqud fica intacto.
@@ -305,7 +301,6 @@ function keysForCorrection(candidate, lang, wordsMap, ciToExact) {
  * palavra. Correções antigas gravaram fusões reais com `/` — fr `d’Abraham`
  * (ADP/PROPN), id `oleh-Nya` (ADP/PRON), bju `mun-e` (ADP/NOUN) — e isso
  * reaparecia no .txt como (ADP/PROPN) em vez de (ADP+PROPN).
- *
  * Regra conservadora:
  *  - se algum segmento já tem `+`, o `/` separa alternativas fundidas
  *    (fr `c’était` = PRON+AUX/PRON+VERB) e NÃO é mexido;
@@ -783,47 +778,46 @@ for (const filePath of filesToProcess) {
 }
 
 if (languagesModified.size === 0) {
-  console.log(`\nNenhuma alteração a ser aplicada.`);
-  process.exit(0);
-}
+  console.log(`\nNenhuma nova correção a aplicar — prosseguindo direto para a publicação do estado atual.`);
+} else {
+  // 2. Regenerar índices e artefatos necessários
+  console.log(`\n=== REGENERANDO ÍNDICES DE BIBLE-DATA ===`);
+  if (languagesModified.has('grc')) {
+    console.log(`- Regenerando grc-index.json...`);
+    execSync(`node _build/tools/gerar-grc-index.mjs`, { cwd: DATA_ROOT });
+  }
 
-// 2. Regenerar índices e artefatos necessários
-console.log(`\n=== REGENERANDO ÍNDICES DE BIBLE-DATA ===`);
-if (languagesModified.has('grc')) {
-  console.log(`- Regenerando grc-index.json...`);
-  execSync(`node _build/tools/gerar-grc-index.mjs`, { cwd: DATA_ROOT, stdio: 'inherit' });
-}
+  for (const lang of languagesModified) {
+    console.log(`- Regenerando master.json para [${lang}]...`);
+    execSync(`node _build/tools/gen-master.mjs ${lang}`, { cwd: DATA_ROOT });
+  }
 
-for (const lang of languagesModified) {
-  console.log(`- Regenerando master.json para [${lang}]...`);
-  execSync(`node _build/tools/gen-master.mjs ${lang}`, { cwd: DATA_ROOT, stdio: 'inherit' });
-}
+  console.log(`- Regenerando corrected-keys.generated.json (precedência do JSON no runtime)...`);
+  execSync(`node _build/tools/gen-corrected-keys.mjs`, { cwd: DATA_ROOT });
 
-console.log(`- Regenerando corrected-keys.generated.json (precedência do JSON no runtime)...`);
-execSync(`node _build/tools/gen-corrected-keys.mjs`, { cwd: DATA_ROOT, stdio: 'inherit' });
+  console.log(`- Regenerando pt_master_glossary.json...`);
+  execSync(`node _build/tools/gen-pt-glossary.mjs`, { cwd: DATA_ROOT });
 
-console.log(`- Regenerando pt_master_glossary.json...`);
-execSync(`node _build/tools/gen-pt-glossary.mjs`, { cwd: DATA_ROOT, stdio: 'inherit' });
+  console.log(`- Empacotando arquivos zip para [${[...languagesModified].join(', ')}]...`);
+  const langsArgs = [...languagesModified].join(' ');
+  execSync(`node _build/tools/empacotar.mjs ${langsArgs}`, { cwd: DATA_ROOT });
 
-console.log(`- Empacotando arquivos zip para [${[...languagesModified].join(', ')}]...`);
-const langsArgs = [...languagesModified].join(' ');
-execSync(`node _build/tools/empacotar.mjs ${langsArgs}`, { cwd: DATA_ROOT, stdio: 'inherit' });
-
-// 3. Invalidação de Cache no Web/PWA
-const usePrefPath = join(WEB_ROOT, 'src', 'hooks', 'profile', 'usePreferences.ts');
-if (existsSync(usePrefPath)) {
-  try {
-    let prefContent = readFileSync(usePrefPath, 'utf8');
-    const match = prefContent.match(/google-word-glosses-v(\d+)/);
-    if (match) {
-      const oldVer = parseInt(match[1], 10);
-      const newVer = oldVer + 1;
-      prefContent = prefContent.replace(`google-word-glosses-v${oldVer}`, `google-word-glosses-v${newVer}`);
-      writeFileSync(usePrefPath, prefContent, 'utf8');
-      console.log(`\nCache invalidado no Web: google-word-glosses-v${newVer}`);
+  // 3. Invalidação de Cache no Web/PWA
+  const usePrefPath = join(WEB_ROOT, 'src', 'hooks', 'profile', 'usePreferences.ts');
+  if (existsSync(usePrefPath)) {
+    try {
+      let prefContent = readFileSync(usePrefPath, 'utf8');
+      const match = prefContent.match(/google-word-glosses-v(\d+)/);
+      if (match) {
+        const oldVer = parseInt(match[1], 10);
+        const newVer = oldVer + 1;
+        prefContent = prefContent.replace(`google-word-glosses-v${oldVer}`, `google-word-glosses-v${newVer}`);
+        writeFileSync(usePrefPath, prefContent, 'utf8');
+        console.log(`\nCache invalidado no Web: google-word-glosses-v${newVer}`);
+      }
+    } catch (err) {
+      console.warn(`Aviso ao atualizar versão de cache:`, err.message);
     }
-  } catch (err) {
-    console.warn(`Aviso ao atualizar versão de cache:`, err.message);
   }
 }
 
@@ -873,7 +867,7 @@ function cleanSubmodules(cwd) {
       const status = execSync('git status --porcelain', { cwd: full, encoding: 'utf8' }).trim();
       if (status) {
         console.log(`  Submódulo '${sp}' com trabalho não commitado — fazendo checkout (descarte de build)...`);
-        execSync('git checkout -- .', { cwd: full, stdio: 'inherit' });
+        execSync('git checkout -- .', { cwd: full });
       }
     } catch {
       // ignora submódulos sem histórico ou problemas de permissão
@@ -892,8 +886,8 @@ function commitFetchRebasePush(cwd, message, { add, beforeCommit } = {}) {
   // operação de git no superprojeto.
   cleanSubmodules(cwd);
 
-  execSync('git fetch origin', { cwd, stdio: 'inherit' });
-  execSync(add, { cwd, stdio: 'inherit' });
+  execSync('git fetch origin', { cwd });
+  execSync(add, { cwd });
   if (beforeCommit) beforeCommit();
 
   // Commita só o que o `add` preparou: trabalho alheio não commitado na
@@ -904,7 +898,7 @@ function commitFetchRebasePush(cwd, message, { add, beforeCommit } = {}) {
   if (staged) {
     console.log('  Arquivos do commit:');
     console.log(staged.split('\n').map((f) => `    ${f}`).join('\n'));
-    execSync(`git commit -m ${JSON.stringify(message)}`, { cwd, stdio: 'inherit' });
+    execSync(`git commit -m ${JSON.stringify(message)}`, { cwd });
   } else {
     console.log('  Sem alterações preparadas para commitar; verificando histórico local...');
   }
@@ -939,7 +933,7 @@ function commitFetchRebasePush(cwd, message, { add, beforeCommit } = {}) {
     // -u: sem ele, uma árvore só com untracked não stasha nada — e o pop
     // final aplicaria o stash de OUTRA sessão. Por isso só marcamos
     // stashFeito se o topo da pilha for o NOSSO stash.
-    execSync(`git stash push -u -m ${JSON.stringify(STASH_MARKER)}`, { cwd, stdio: 'inherit' });
+    execSync(`git stash push -u -m ${JSON.stringify(STASH_MARKER)}`, { cwd });
     stashFeito = topStashSubject().includes(STASH_MARKER);
     if (!stashFeito) {
       console.warn('  ATENÇÃO: o stash push não criou entrada nova (nada rastreável para guardar); nenhum pop será feito ao fim.');
@@ -953,11 +947,11 @@ function commitFetchRebasePush(cwd, message, { add, beforeCommit } = {}) {
     if (head0 !== upstream0 && base0 === head0) {
       // HEAD já é ancestral de origin/main: avanço em fast-forward (sem reset).
       console.log(`  HEAD já está em origin/main; avançando para ${upstream0.slice(0, 10)}...`);
-      execSync('git merge --ff-only origin/main', { cwd, stdio: 'inherit' });
+      execSync('git merge --ff-only origin/main', { cwd });
     } else if (head0 !== upstream0 && base0 !== head0) {
       console.log(`  Rebase: ${head0.slice(0, 10)} (base ${base0.slice(0, 10)}) -> origin/main (${upstream0.slice(0, 10)})`);
       try {
-        execSync(`git rebase --onto origin/main ${base0} HEAD`, { cwd, stdio: 'inherit' });
+        execSync(`git rebase --onto origin/main ${base0} HEAD`, { cwd });
       } catch (rebaseErr) {
         // --abort desfaz só o rebase em andamento: não é reset --hard e não
         // descarta commits nem alterações locais.
@@ -968,7 +962,7 @@ function commitFetchRebasePush(cwd, message, { add, beforeCommit } = {}) {
   } finally {
     if (stashFeito && topStashSubject().includes(STASH_MARKER)) {
       try {
-        execSync('git stash pop', { cwd, stdio: 'inherit' });
+        execSync('git stash pop', { cwd });
         console.log('  Stash do trabalho local restaurado.');
       } catch {
         console.error('  ATENÇÃO: o stash pop conflitou. Seu trabalho está preservado no stash:');
@@ -980,7 +974,7 @@ function commitFetchRebasePush(cwd, message, { add, beforeCommit } = {}) {
     }
   }
   const newSha = sh('git rev-parse HEAD', cwd);
-  execSync('git push origin HEAD:main', { cwd, stdio: 'inherit' });
+  execSync('git push origin HEAD:main', { cwd });
   return newSha;
 }
 
@@ -1048,8 +1042,8 @@ if (newSha) {
       console.log(`Tag ${tag} já existe no remoto; reaproveitando sem recriar.`);
     } else {
       try {
-        execSync(`git tag -a "${tag}" -m "Release ${tag} [${langListStr}]"`, { cwd: DATA_ROOT, stdio: 'inherit' });
-        execSync(`git push origin "${tag}"`, { cwd: DATA_ROOT, stdio: 'inherit' });
+        execSync(`git tag -a "${tag}" -m "Release ${tag} [${langListStr}]"`, { cwd: DATA_ROOT });
+        execSync(`git push origin "${tag}"`, { cwd: DATA_ROOT });
         console.log(`Tag ${tag} criada e enviada.`);
       } catch (tagErr) {
         if (/already exists/i.test(tagErr.message || '')) {
@@ -1069,7 +1063,7 @@ if (newSha) {
         console.log(`Publicando release com ${zipFiles.length} zip(s) via gh release...`);
         execSync(
           `gh release create "${tag}" ${zipFiles.map(z => `"${z}"`).join(' ')} --repo TarsilaSamille/bible-data --title "${tag}" --notes "Atualização multilingue de dicionários (${langListStr}) - ${tag}"`,
-          { cwd: DATA_ROOT, stdio: 'inherit' },
+          { cwd: DATA_ROOT },
         );
       } else {
         console.log('Sem zips para anexar; GitHub Actions publicará os assets a partir da tag.');
@@ -1088,11 +1082,11 @@ if (newSha) {
 // 4.3 Web: ponteiro do submódulo no SHA EXATO + corrected-keys no commit.
 if (newSha) {
   stage('ETAPA 3/4: Web (scriptorium)', () => {
-    execSync('git fetch origin', { cwd: DATA_ROOT, stdio: 'inherit' });
+    execSync('git fetch origin', { cwd: DATA_ROOT });
     const dataHead = sh('git rev-parse HEAD', DATA_ROOT);
     if (dataHead !== newSha) {
       console.log(`Ajustando public/data para o commit exato ${newSha.slice(0, 12)}...`);
-      execSync(`git checkout ${newSha}`, { cwd: DATA_ROOT, stdio: 'inherit' });
+      execSync(`git checkout ${newSha}`, { cwd: DATA_ROOT });
     } else {
       console.log(`public/data já aponta para ${newSha.slice(0, 12)}.`);
     }
@@ -1106,8 +1100,8 @@ if (newSha) {
         // publicados, entre staged neste commit — sem depender do estado em
         // que ficou desde a regeneração inicial.
         beforeCommit: () => {
-          execSync('node _build/tools/gen-corrected-keys.mjs', { cwd: DATA_ROOT, stdio: 'inherit' });
-          execSync('git add src/lib/dictionary/corrected-keys.generated.json', { cwd: WEB_ROOT, stdio: 'inherit' });
+          execSync('node _build/tools/gen-corrected-keys.mjs', { cwd: DATA_ROOT });
+          execSync('git add src/lib/dictionary/corrected-keys.generated.json', { cwd: WEB_ROOT });
         },
       },
     );
@@ -1115,11 +1109,11 @@ if (newSha) {
 
   // 4.4 Mobile: scriptorium-mobile/dict-src no SHA exato do bible-data.
   stage('ETAPA 4/4: Mobile (scriptorium-mobile/dict-src)', () => {
-    execSync('git fetch origin', { cwd: MOBILE_DICT_SRC, stdio: 'inherit' });
+    execSync('git fetch origin', { cwd: MOBILE_DICT_SRC });
     const dictHead = sh('git rev-parse HEAD', MOBILE_DICT_SRC);
     if (dictHead !== newSha) {
       console.log(`Ajustando dict-src para o commit exato ${newSha.slice(0, 12)}...`);
-      execSync(`git checkout ${newSha}`, { cwd: MOBILE_DICT_SRC, stdio: 'inherit' });
+      execSync(`git checkout ${newSha}`, { cwd: MOBILE_DICT_SRC });
     } else {
       console.log(`dict-src já aponta para ${newSha.slice(0, 12)}.`);
     }
