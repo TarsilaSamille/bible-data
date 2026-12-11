@@ -41,8 +41,12 @@ function sh(command, cwdOrOpts, maybeOpts) {
     opts = maybeOpts ?? {};
   } else if (cwdOrOpts && typeof cwdOrOpts === 'object') {
     opts = cwdOrOpts;
+    cwd = opts.cwd ?? process.cwd();
   }
-  return shFile(command, cwd, { inherit: opts.inherit ?? false });
+  return shFile(command, cwd, {
+    inherit: opts.inherit ?? false,
+    retries: opts.retries ?? 2,
+  });
 }
 
 const __filename = fileURLToPath(import.meta.url);
@@ -1007,7 +1011,9 @@ function commitFetchRebasePush(cwd, message, { add, beforeCommit } = {}) {
     }
   }
   const newSha = sh('git rev-parse HEAD', cwd);
-  sh('git push origin HEAD:main', { cwd });
+  // push com inherit=true: não cria descritores de arquivo para stdout/stderr
+  // do filho, reduzindo risco de ENOBUFS quando muitos arquivos estão abertos.
+  sh('git push origin HEAD:main', { cwd, inherit: true });
   return newSha;
 }
 
@@ -1076,7 +1082,7 @@ if (newSha) {
     } else {
       try {
         sh(`git tag -a "${tag}" -m "Release ${tag} [${langListStr}]"`, { cwd: DATA_ROOT });
-        sh(`git push origin "${tag}"`, { cwd: DATA_ROOT });
+        sh(`git push origin "${tag}"`, { cwd: DATA_ROOT, inherit: true });
         console.log(`Tag ${tag} criada e enviada.`);
       } catch (tagErr) {
         if (/already exists/i.test(tagErr.message || '')) {
