@@ -866,18 +866,48 @@ function commitFetchRebasePush(cwd, message, { add, beforeCommit } = {}) {
   // restaurado ao fim, com o mesmo conteúdo.
   const staged = sh('git diff --cached --name-only', cwd);
   if (staged) {
+    console.log('  Arquivos do commit:');
+    console.log(staged.split('\n').map((f) => `    ${f}`).join('\n'));
     execSync(`git commit -m ${JSON.stringify(message)}`, { cwd, stdio: 'inherit' });
   } else {
     console.log('  Sem alterações preparadas para commitar; verificando histórico local...');
   }
 
+  // Sujeira INTERNA de submódulo (ex.: public/data) não é stashável pelo
+  // superprojeto e não bloqueia o rebase do ponteiro — só o trabalho direto
+  // neste repo precisa sair da árvore. Removê-la da conta evita o falso
+  // "cannot rebase: unstaged changes" mesmo com o stash funcionando.
+  const submodulePaths = sh('git ls-files -s', cwd)
+    .split('\n')
+    .filter((l) => l.startsWith('160000 '))
+    .map((l) => l.split('\t')[1])
+    .filter(Boolean);
+  const restoDe = (status) =>
+    status
+      .split('\n')
+      .filter((l) => l.trim())
+      .filter((l) => {
+        const p = l.slice(3).split(' -> ').pop();
+        return !submodulePaths.some((sp) => p === sp || p.startsWith(`${sp}/`));
+      });
+
+  const STASH_MARKER = 'apply-correcoes: trabalho local durante a publicacao';
+  const topStashSubject = () => {
+    try { return sh('git stash list -1 --format=%s', cwd); } catch { return ''; }
+  };
   let stashFeito = false;
-  const resto = sh('git status --porcelain', cwd);
-  if (resto) {
-    console.log('  Alterações não commitadas na árvore serão guardadas (stash) durante a sincronização e restauradas em seguida:');
-    console.log(resto.split('\n').map((l) => `    ${l}`).join('\n'));
-    execSync('git stash push -m "apply-correcoes: trabalho local durante a publicacao"', { cwd, stdio: 'inherit' });
-    stashFeito = true;
+  const resto = restoDe(sh('git status --porcelain', cwd));
+  if (resto.length) {
+    console.log('  Alterações não commitadas na árvore serão guardadas (stash, com untracked) durante a sincronização e restauradas em seguida:');
+    console.log(resto.map((l) => `    ${l}`).join('\n'));
+    // -u: sem ele, uma árvore só com untracked não stasha nada — e o pop
+    // final aplicaria o stash de OUTRA sessão. Por isso só marcamos
+    // stashFeito se o topo da pilha for o NOSSO stash.
+    execSync(`git stash push -u -m ${JSON.stringify(STASH_MARKER)}`, { cwd, stdio: 'inherit' });
+    stashFeito = topStashSubject().includes(STASH_MARKER);
+    if (!stashFeito) {
+      console.warn('  ATENÇÃO: o stash push não criou entrada nova (nada rastreável para guardar); nenhum pop será feito ao fim.');
+    }
   }
 
   try {
@@ -900,15 +930,17 @@ function commitFetchRebasePush(cwd, message, { add, beforeCommit } = {}) {
       }
     }
   } finally {
-    if (stashFeito) {
+    if (stashFeito && topStashSubject().includes(STASH_MARKER)) {
       try {
         execSync('git stash pop', { cwd, stdio: 'inherit' });
         console.log('  Stash do trabalho local restaurado.');
       } catch {
         console.error('  ATENÇÃO: o stash pop conflitou. Seu trabalho está preservado no stash:');
-        console.error('    git stash list   # localize "apply-correcoes: trabalho local durante a publicacao"');
+        console.error(`    git stash list   # localize "${STASH_MARKER}"`);
         console.error(`    git stash pop    # em ${cwd}, resolva os conflitos`);
       }
+    } else if (stashFeito) {
+      console.error(`  ATENÇÃO: o topo da pilha de stash não é "${STASH_MARKER}" — nada foi aplicado. Seu trabalho continua em: git stash list  (em ${cwd})`);
     }
   }
   const newSha = sh('git rev-parse HEAD', cwd);
@@ -1033,6 +1065,14 @@ if (newSha) {
       `chore(dict): atualiza submódulo bible-data para ${newTag || newSha.slice(0, 12)} e invalida cache`,
       {
         add: 'git add public/data src/hooks/profile/usePreferences.ts src/lib/dictionary/corrected-keys.generated.json',
+        // Regera o corrected-keys já na ETAPA 3 (e não só na fase de índices):
+        // é ele que garante que o arquivo, recém-gerado a partir dos dados
+        // publicados, entre staged neste commit — sem depender do estado em
+        // que ficou desde a regeneração inicial.
+        beforeCommit: () => {
+          execSync('node _build/tools/gen-corrected-keys.mjs', { cwd: DATA_ROOT, stdio: 'inherit' });
+          execSync('git add src/lib/dictionary/corrected-keys.generated.json', { cwd: WEB_ROOT, stdio: 'inherit' });
+        },
       },
     );
   });
