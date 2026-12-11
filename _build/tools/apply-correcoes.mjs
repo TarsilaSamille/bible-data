@@ -1011,6 +1011,12 @@ function commitFetchRebasePush(cwd, message, { add, beforeCommit } = {}) {
     }
   }
   const newSha = sh('git rev-parse HEAD', cwd);
+  const upstreamNow = sh('git rev-parse origin/main', cwd);
+  // Se HEAD já está no origin/main, não há nada para push.
+  if (newSha === upstreamNow) {
+    console.log(`  HEAD já está em origin/main (${newSha.slice(0, 10)}); pulando push.`);
+    return newSha;
+  }
   // push com inherit=true: não cria descritores de arquivo para stdout/stderr
   // do filho, reduzindo risco de ENOBUFS quando muitos arquivos estão abertos.
   sh('git push origin HEAD:main', { cwd, inherit: true });
