@@ -1,26 +1,49 @@
 #!/usr/bin/env node
 /**
  * Script universal para aplicar correções multilingues de dicionário em `bible-data`.
- * Nota: ulimit -n 4096 adicionado para evitar ENOBUFS durante operações git massivas
- * na etapa de publish (cria muitos ZIPs + git add + git rebase simultâneos).
+ *
+ * Por que não `execSync` com pipe: o buffer do pipe é do kernel e o pai precisa
+ * drená-lo concorrentemente. Com centenas de JSONs abertos, 110 ZIPs e
+ * git add/commit/push/rebase encadeados, a alocação do pipe pode falhar e o
+ * erro chega ao chamador como `spawnSync /bin/sh ENOBUFS`, sem dizer QUAL
+ * comando falhou nem mostrar a saída. A lib `lib/shell.mjs` redireciona
+ * stdout/stderr para arquivo (sem pipe), repete em falhas transitórias de
+ * recurso (ENOBUFS/EMFILE/ENFILE/EAGAIN/EINTR) e inclui o comando + as últimas
+ * linhas da saída no erro.
+ *
+ * O limite de arquivos abertos é por processo e não se aplica a partir de um
+ * filho (`ulimit -n` num `sh` temporário só muda o limite daquele sh). O chamado
+ * correto é subir o limite no shell que inicia o Node — a task `apply-correcoes`
+ * do mise faz `ulimit -n 65536`. Aqui só se detecta e avisa se o limite herdado
+ * é baixo.
+ *
+ * Modos: --dry-run / --check-paths (só leitura), --self-test (regras de chave),
+ * ou um caminho/código de idioma explícito. Sem argumento, processa
+ * correcao-bible-data*.json e publica (bible-data -> tag/release -> Web -> Mobile).
  */
-
-if (process.platform === 'darwin' || process.platform === 'linux') {
-  // Aumenta limite de arquivos abertos para evitar ENOBUFS em sistemas com limite baixo.
-  // O default costuma ser 1024, o que falha quando git add + zip operations rodam juntos.
-  try {
-    execSync('ulimit -n 4096', { stdio: 'ignore' });
-    console.log("ulimit aumentado para 4096");
-  } catch (e) {
-    console.warn("Não foi possível aumentar ulimit: " + e.message);
-  }
-}
 
 import { existsSync, readFileSync, writeFileSync, readdirSync, statSync } from 'node:fs';
 import { join, dirname, basename, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { execSync } from 'node:child_process';
 import assert from 'node:assert/strict';
+import { fdLimit, sh as shFile } from './lib/shell.mjs';
+
+/**
+ * Wrapper com a assinatura antiga (`sh(cmd, { cwd, encoding })`), para
+ * não mexer em todas as chamadas: aceita (cmd, cwd) ou (cmd, opts).
+ * Sempre devolve stdout trimado em utf8 (o lib preserva NULs, usado por -z).
+ */
+function sh(command, cwdOrOpts, maybeOpts) {
+  let cwd = process.cwd();
+  let opts = {};
+  if (typeof cwdOrOpts === 'string') {
+    cwd = cwdOrOpts;
+    opts = maybeOpts ?? {};
+  } else if (cwdOrOpts && typeof cwdOrOpts === 'object') {
+    opts = cwdOrOpts;
+  }
+  return shFile(command, cwd, { inherit: opts.inherit ?? false });
+}
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -59,6 +82,14 @@ const DATA_ROOT = join(WEB_ROOT, 'public', 'data');
 const MOBILE_DICT_SRC = join(MOBILE_ROOT, 'dict-src');
 const DICT_REVIEW_DIR = join(MESTRADO_ROOT, 'dict-review');
 
+const FD_LIMIT = fdLimit();
+if (FD_LIMIT > 0 && FD_LIMIT < 1024) {
+  console.warn(
+    `Aviso: ulimit -n = ${FD_LIMIT} (baixo). Rode via a task do mise ` +
+      `("mise run apply-correcoes"), que sobe para 65536, ou "ulimit -n 65536" antes.`,
+  );
+}
+
 function missingPaths() {
   const required = [
     [MESTRADO_ROOT, 'raiz do monorepo'],
@@ -96,7 +127,7 @@ function printPaths() {
 /** Apenas leitura: usado pelos modos --dry-run/--check-paths. */
 function readHead(cwd) {
   try {
-    return execSync('git rev-parse --short HEAD', { cwd, encoding: 'utf8' }).trim();
+    return sh('git rev-parse --short HEAD', { cwd, encoding: 'utf8' }).trim();
   } catch {
     return '(indisponível)';
   }
@@ -462,11 +493,17 @@ if (process.argv.includes('--self-test')) {
   assert.equal(normalizePosForFusion('heb', 'אֱלֹהִים', 'NOUN+PROPN'), 'NOUN+PROPN');
 
   // Resolução de caminhos a partir de QUALQUER uma das três cópias do script.
+  // As duas cópias canônicas (submódulo do Web e dict-src do Mobile) são
+  // obrigatórias: é nelas que o script roda de fato. A cópia em
+  // mestrado/bible-data é um checkout legado/incompleto (só dict/ foi
+  // mantido) e não é usada por nada — se existir, valida; se não, avisa.
   const copias = [
-    join(MESTRADO_ROOT, 'bible-data', '_build', 'tools', 'apply-correcoes.mjs'),
     join(DATA_ROOT, '_build', 'tools', 'apply-correcoes.mjs'),
     join(MOBILE_DICT_SRC, '_build', 'tools', 'apply-correcoes.mjs'),
   ];
+  const copiaLegada = join(MESTRADO_ROOT, 'bible-data', '_build', 'tools', 'apply-correcoes.mjs');
+  if (existsSync(copiaLegada)) copias.push(copiaLegada);
+  else console.warn(`AVISO: cópia legada ausente (${copiaLegada}); ignorada — não é usada pelo script.`);
   for (const copia of copias) {
     assert.ok(existsSync(copia), `cópia do script existe: ${copia}`);
     assert.equal(findMonorepoRoot(dirname(copia)), MESTRADO_ROOT, `raiz detectada a partir de ${copia}`);
@@ -784,23 +821,23 @@ if (languagesModified.size === 0) {
   console.log(`\n=== REGENERANDO ÍNDICES DE BIBLE-DATA ===`);
   if (languagesModified.has('grc')) {
     console.log(`- Regenerando grc-index.json...`);
-    execSync(`node _build/tools/gerar-grc-index.mjs`, { cwd: DATA_ROOT });
+    sh(`node _build/tools/gerar-grc-index.mjs`, { cwd: DATA_ROOT });
   }
 
   for (const lang of languagesModified) {
     console.log(`- Regenerando master.json para [${lang}]...`);
-    execSync(`node _build/tools/gen-master.mjs ${lang}`, { cwd: DATA_ROOT });
+    sh(`node _build/tools/gen-master.mjs ${lang}`, { cwd: DATA_ROOT });
   }
 
   console.log(`- Regenerando corrected-keys.generated.json (precedência do JSON no runtime)...`);
-  execSync(`node _build/tools/gen-corrected-keys.mjs`, { cwd: DATA_ROOT });
+  sh(`node _build/tools/gen-corrected-keys.mjs`, { cwd: DATA_ROOT });
 
   console.log(`- Regenerando pt_master_glossary.json...`);
-  execSync(`node _build/tools/gen-pt-glossary.mjs`, { cwd: DATA_ROOT });
+  sh(`node _build/tools/gen-pt-glossary.mjs`, { cwd: DATA_ROOT });
 
   console.log(`- Empacotando arquivos zip para [${[...languagesModified].join(', ')}]...`);
   const langsArgs = [...languagesModified].join(' ');
-  execSync(`node _build/tools/empacotar.mjs ${langsArgs}`, { cwd: DATA_ROOT });
+  sh(`node _build/tools/empacotar.mjs ${langsArgs}`, { cwd: DATA_ROOT });
 
   // 3. Invalidação de Cache no Web/PWA
   const usePrefPath = join(WEB_ROOT, 'src', 'hooks', 'profile', 'usePreferences.ts');
@@ -826,10 +863,6 @@ console.log(`\n=== PUBLICANDO ALTERAÇÕES ===`);
 const errors = [];
 const warnings = [];
 const langListStr = [...languagesModified].join(', ');
-
-function sh(command, cwd) {
-  return execSync(command, { cwd, encoding: 'utf8' }).trim();
-}
 
 function stage(name, fn) {
   console.log(`\n--- ${name} ---`);
@@ -864,10 +897,10 @@ function cleanSubmodules(cwd) {
     const full = join(cwd, sp);
     if (!existsSync(join(full, '.git'))) continue;
     try {
-      const status = execSync('git status --porcelain', { cwd: full, encoding: 'utf8' }).trim();
+      const status = sh('git status --porcelain', { cwd: full, encoding: 'utf8' }).trim();
       if (status) {
         console.log(`  Submódulo '${sp}' com trabalho não commitado — fazendo checkout (descarte de build)...`);
-        execSync('git checkout -- .', { cwd: full });
+        sh('git checkout -- .', { cwd: full });
       }
     } catch {
       // ignora submódulos sem histórico ou problemas de permissão
@@ -886,8 +919,8 @@ function commitFetchRebasePush(cwd, message, { add, beforeCommit } = {}) {
   // operação de git no superprojeto.
   cleanSubmodules(cwd);
 
-  execSync('git fetch origin', { cwd });
-  execSync(add, { cwd });
+  sh('git fetch origin', { cwd });
+  sh(add, { cwd });
   if (beforeCommit) beforeCommit();
 
   // Commita só o que o `add` preparou: trabalho alheio não commitado na
@@ -898,7 +931,7 @@ function commitFetchRebasePush(cwd, message, { add, beforeCommit } = {}) {
   if (staged) {
     console.log('  Arquivos do commit:');
     console.log(staged.split('\n').map((f) => `    ${f}`).join('\n'));
-    execSync(`git commit -m ${JSON.stringify(message)}`, { cwd });
+    sh(`git commit -m ${JSON.stringify(message)}`, { cwd });
   } else {
     console.log('  Sem alterações preparadas para commitar; verificando histórico local...');
   }
@@ -933,7 +966,7 @@ function commitFetchRebasePush(cwd, message, { add, beforeCommit } = {}) {
     // -u: sem ele, uma árvore só com untracked não stasha nada — e o pop
     // final aplicaria o stash de OUTRA sessão. Por isso só marcamos
     // stashFeito se o topo da pilha for o NOSSO stash.
-    execSync(`git stash push -u -m ${JSON.stringify(STASH_MARKER)}`, { cwd });
+    sh(`git stash push -u -m ${JSON.stringify(STASH_MARKER)}`, { cwd });
     stashFeito = topStashSubject().includes(STASH_MARKER);
     if (!stashFeito) {
       console.warn('  ATENÇÃO: o stash push não criou entrada nova (nada rastreável para guardar); nenhum pop será feito ao fim.');
@@ -947,22 +980,22 @@ function commitFetchRebasePush(cwd, message, { add, beforeCommit } = {}) {
     if (head0 !== upstream0 && base0 === head0) {
       // HEAD já é ancestral de origin/main: avanço em fast-forward (sem reset).
       console.log(`  HEAD já está em origin/main; avançando para ${upstream0.slice(0, 10)}...`);
-      execSync('git merge --ff-only origin/main', { cwd });
+      sh('git merge --ff-only origin/main', { cwd });
     } else if (head0 !== upstream0 && base0 !== head0) {
       console.log(`  Rebase: ${head0.slice(0, 10)} (base ${base0.slice(0, 10)}) -> origin/main (${upstream0.slice(0, 10)})`);
       try {
-        execSync(`git rebase --onto origin/main ${base0} HEAD`, { cwd });
+        sh(`git rebase --onto origin/main ${base0} HEAD`, { cwd });
       } catch (rebaseErr) {
         // --abort desfaz só o rebase em andamento: não é reset --hard e não
         // descarta commits nem alterações locais.
-        try { execSync('git rebase --abort', { cwd, stdio: 'ignore' }); } catch {}
+        try { sh('git rebase --abort', { cwd, stdio: 'ignore' }); } catch {}
         throw new Error(`conflito no rebase; nada foi empurrado (${rebaseErr.message}). Resolva manualmente em ${cwd}`);
       }
     }
   } finally {
     if (stashFeito && topStashSubject().includes(STASH_MARKER)) {
       try {
-        execSync('git stash pop', { cwd });
+        sh('git stash pop', { cwd });
         console.log('  Stash do trabalho local restaurado.');
       } catch {
         console.error('  ATENÇÃO: o stash pop conflitou. Seu trabalho está preservado no stash:');
@@ -974,7 +1007,7 @@ function commitFetchRebasePush(cwd, message, { add, beforeCommit } = {}) {
     }
   }
   const newSha = sh('git rev-parse HEAD', cwd);
-  execSync('git push origin HEAD:main', { cwd });
+  sh('git push origin HEAD:main', { cwd });
   return newSha;
 }
 
@@ -982,7 +1015,7 @@ function guardLargeFiles(cwd) {
   // GitHub recusa arquivos > 100 MB (GH001) e o pre-receive hook rejeita o
   // push inteiro. Falha ANTES do commit, quando basta ajustar o .gitignore.
   const LIMITE_MB = 100;
-  const staged = execSync('git diff --cached --name-only -z', { cwd, encoding: 'buffer' })
+  const staged = sh('git diff --cached --name-only -z', { cwd, encoding: 'buffer' })
     .toString('utf8').split('\0').filter(Boolean);
   const gigantes = [];
   for (const f of staged) {
@@ -1042,8 +1075,8 @@ if (newSha) {
       console.log(`Tag ${tag} já existe no remoto; reaproveitando sem recriar.`);
     } else {
       try {
-        execSync(`git tag -a "${tag}" -m "Release ${tag} [${langListStr}]"`, { cwd: DATA_ROOT });
-        execSync(`git push origin "${tag}"`, { cwd: DATA_ROOT });
+        sh(`git tag -a "${tag}" -m "Release ${tag} [${langListStr}]"`, { cwd: DATA_ROOT });
+        sh(`git push origin "${tag}"`, { cwd: DATA_ROOT });
         console.log(`Tag ${tag} criada e enviada.`);
       } catch (tagErr) {
         if (/already exists/i.test(tagErr.message || '')) {
@@ -1061,7 +1094,7 @@ if (newSha) {
         : [];
       if (zipFiles.length) {
         console.log(`Publicando release com ${zipFiles.length} zip(s) via gh release...`);
-        execSync(
+        sh(
           `gh release create "${tag}" ${zipFiles.map(z => `"${z}"`).join(' ')} --repo TarsilaSamille/bible-data --title "${tag}" --notes "Atualização multilingue de dicionários (${langListStr}) - ${tag}"`,
           { cwd: DATA_ROOT },
         );
@@ -1082,11 +1115,11 @@ if (newSha) {
 // 4.3 Web: ponteiro do submódulo no SHA EXATO + corrected-keys no commit.
 if (newSha) {
   stage('ETAPA 3/4: Web (scriptorium)', () => {
-    execSync('git fetch origin', { cwd: DATA_ROOT });
+    sh('git fetch origin', { cwd: DATA_ROOT });
     const dataHead = sh('git rev-parse HEAD', DATA_ROOT);
     if (dataHead !== newSha) {
       console.log(`Ajustando public/data para o commit exato ${newSha.slice(0, 12)}...`);
-      execSync(`git checkout ${newSha}`, { cwd: DATA_ROOT });
+      sh(`git checkout ${newSha}`, { cwd: DATA_ROOT });
     } else {
       console.log(`public/data já aponta para ${newSha.slice(0, 12)}.`);
     }
@@ -1100,8 +1133,8 @@ if (newSha) {
         // publicados, entre staged neste commit — sem depender do estado em
         // que ficou desde a regeneração inicial.
         beforeCommit: () => {
-          execSync('node _build/tools/gen-corrected-keys.mjs', { cwd: DATA_ROOT });
-          execSync('git add src/lib/dictionary/corrected-keys.generated.json', { cwd: WEB_ROOT });
+          sh('node _build/tools/gen-corrected-keys.mjs', { cwd: DATA_ROOT });
+          sh('git add src/lib/dictionary/corrected-keys.generated.json', { cwd: WEB_ROOT });
         },
       },
     );
@@ -1109,11 +1142,11 @@ if (newSha) {
 
   // 4.4 Mobile: scriptorium-mobile/dict-src no SHA exato do bible-data.
   stage('ETAPA 4/4: Mobile (scriptorium-mobile/dict-src)', () => {
-    execSync('git fetch origin', { cwd: MOBILE_DICT_SRC });
+    sh('git fetch origin', { cwd: MOBILE_DICT_SRC });
     const dictHead = sh('git rev-parse HEAD', MOBILE_DICT_SRC);
     if (dictHead !== newSha) {
       console.log(`Ajustando dict-src para o commit exato ${newSha.slice(0, 12)}...`);
-      execSync(`git checkout ${newSha}`, { cwd: MOBILE_DICT_SRC });
+      sh(`git checkout ${newSha}`, { cwd: MOBILE_DICT_SRC });
     } else {
       console.log(`dict-src já aponta para ${newSha.slice(0, 12)}.`);
     }
