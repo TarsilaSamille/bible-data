@@ -333,7 +333,7 @@ Aqui está a continuação, cobrindo as próximas **10 cartas principais** do ma
 
 ***
 
-# ح ق ق — H(Q)(Q)
+# ح ق ق — HQQ
 
 ## Pattern → Word → Meaning
 
@@ -1373,7 +1373,7 @@ Aqui estão os **últimos 10 cartões principais** do documento, formatados exat
 
 ***
 
-# ف ر ق — FR(Q)
+# ف ر ق — FRQ
 
 ## Pattern → Word → Meaning
 
