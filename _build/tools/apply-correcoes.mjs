@@ -794,6 +794,9 @@ for (const filePath of filesToProcess) {
     for (const { palavra, dados, normKey } of entriesWithNorm) {
       const bSet = wordToBooks.get(normKey);
       if (!bSet || !bSet.has(b)) continue;
+      // "livros": [43] limita a correção a esses livros (homógrafos, ex.:
+      // ar بِمُوسَى é "com navalha" em Is 7:20 e "por meio de Moisés" em Jo 1:17).
+      if (Array.isArray(dados.livros) && !dados.livros.map(Number).includes(b)) continue;
 
       const keysToTouch = new Set();
       const exactHits = exactIndex.get(normKey);
@@ -829,7 +832,7 @@ for (const filePath of filesToProcess) {
         }
         // Campos extras (pos, verses, proper, color, ...) não podem sumir.
         for (const [campo, valor] of Object.entries(dados)) {
-          if (['root', 'translit', 'en', 'pt', 'es', 'id'].includes(campo)) continue;
+          if (['root', 'translit', 'en', 'pt', 'es', 'id', 'livros'].includes(campo)) continue;
           if (valor === undefined || valor === '') continue;
           // `+` é fusão real; `/` é classe dupla. Normaliza antes de gravar.
           mesclado[campo] = campo === 'pos' ? normalizePosForFusion(lang, k, valor) : valor;
