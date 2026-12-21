@@ -20,6 +20,12 @@
  * Modos: --dry-run / --check-paths (só leitura), --self-test (regras de chave),
  * ou um caminho/código de idioma explícito. Sem argumento, processa
  * correcao-bible-data*.json e publica (bible-data -> tag/release -> Web -> Mobile).
+ *
+ * --no-publish: aplica as correções e regenera índices/zips NO CHECKOUT LOCAL,
+ * mas não faz commit, push, tag, release nem esvazia os JSONs de correção.
+ * Serve para testar um lote (ou rodar numa automação) e revisar o diff antes
+ * de publicar. Com --report <arquivo.json> grava um resumo por idioma
+ * (entradas, chaves criadas x atualizadas, livros tocados).
  */
 
 import { existsSync, readFileSync, writeFileSync, readdirSync, statSync } from 'node:fs';
@@ -553,7 +559,15 @@ function detectLanguage(filePath, contentObj) {
 // 1. Descobrir arquivos a processar
 console.log(`\n=== APLICAR CORREÇÕES MULTILINGUES EM BIBLE-DATA ===`);
 
-const arg = process.argv[2];
+// Flags (--no-publish, --report <f>) não são o argumento posicional.
+const NO_PUBLISH = process.argv.includes('--no-publish');
+const REPORT_IDX = process.argv.indexOf('--report');
+const REPORT_PATH = REPORT_IDX > -1 ? process.argv[REPORT_IDX + 1] : null;
+const positional = process.argv
+  .slice(2)
+  .filter((a, i, all) => !a.startsWith('--') && all[i - 1] !== '--report');
+const arg = positional[0];
+const report = { generatedAt: new Date().toISOString(), noPublish: NO_PUBLISH, files: [] };
 const filesToProcess = [];
 
 const searchDirs = [
@@ -731,6 +745,7 @@ for (const filePath of filesToProcess) {
   }));
 
   console.log(`  Aplicando correções em ${targetBooks.size} livros do idioma [${lang}]...`);
+  const fileStats = { file: basename(filePath), lang, entries: entriesCount, books: targetBooks.size, created: 0, updated: 0 };
   let fileModCount = 0;
 
   for (const b of [...targetBooks].sort((a, b) => a - b)) {
@@ -779,6 +794,7 @@ for (const filePath of filesToProcess) {
       }
 
       for (const k of keysToTouch) {
+        if (bookData[k]) fileStats.updated++; else fileStats.created++;
         const prev = bookData[k] || {};
         const mesclado = { ...prev };
         // Campos canônicos: a correção vence; se faltar, mantém o que já havia.
@@ -814,6 +830,9 @@ for (const filePath of filesToProcess) {
   }
 
   console.log(`  Sucesso: ${fileModCount} livros atualizados em dict/${lang}.`);
+  fileStats.booksWritten = fileModCount;
+  report.files.push(fileStats);
+  console.log(`  Chaves: ${fileStats.updated} atualizadas, ${fileStats.created} criadas (somando os livros).`);
   languagesModified.add(lang);
   processedFiles.push(filePath);
 }
@@ -860,6 +879,19 @@ if (languagesModified.size === 0) {
       console.warn(`Aviso ao atualizar versão de cache:`, err.message);
     }
   }
+}
+
+if (REPORT_PATH) {
+  writeFileSync(REPORT_PATH, JSON.stringify(report, null, 2) + '\n', 'utf8');
+  console.log(`\nResumo gravado em ${REPORT_PATH}`);
+}
+
+if (NO_PUBLISH) {
+  console.log('\n=== --no-publish: correções aplicadas só no checkout local ===');
+  console.log('Nada foi commitado, enviado, etiquetado ou publicado, e os JSONs de correção');
+  console.log('NÃO foram esvaziados. Revise com `git status` / `git diff --stat` em');
+  console.log(`${DATA_ROOT} e rode \`node _build/tools/verificar.mjs\` antes de publicar.`);
+  process.exit(0);
 }
 
 // 4. Git, Tag e Release — etapas independentes: uma falha NÃO aborta as demais.
