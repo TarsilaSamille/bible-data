@@ -21,6 +21,8 @@
  * ou um caminho/código de idioma explícito. Sem argumento, processa
  * correcao-bible-data*.json e publica (bible-data -> tag/release -> Web -> Mobile).
  *
+ * Aceita vários caminhos (arquivos ou pastas com correcao-bible-data-*.json).
+ *
  * --no-publish: aplica as correções e regenera índices/zips NO CHECKOUT LOCAL,
  * mas não faz commit, push, tag, release nem esvazia os JSONs de correção.
  * Serve para testar um lote (ou rodar numa automação) e revisar o diff antes
@@ -580,7 +582,22 @@ const searchDirs = [
 ];
 const seenFiles = new Set();
 
-if (arg) {
+if (arg && positional.every((p) => existsSync(p))) {
+  // Um ou mais caminhos explícitos (ex.: a pasta "aprovadas" do validar-correcoes).
+  for (const p of positional) {
+    if (statSync(p).isDirectory()) {
+      for (const f of readdirSync(p)) {
+        if (/^correcao-bible-data.*\.json$/i.test(f) && !seenFiles.has(join(p, f))) {
+          filesToProcess.push(join(p, f));
+          seenFiles.add(join(p, f));
+        }
+      }
+    } else if (!seenFiles.has(p)) {
+      filesToProcess.push(p);
+      seenFiles.add(p);
+    }
+  }
+} else if (arg) {
   // Argumento explícito: pode ser caminho ou código de idioma (ex: heb -> correcao-bible-data-heb.json)
   if (existsSync(arg)) {
     filesToProcess.push(arg);
