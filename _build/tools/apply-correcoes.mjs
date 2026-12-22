@@ -304,15 +304,6 @@ function lookupKey(word, lang) {
   return res;
 }
 
-// Lookup case-insensitive para todos exceto alemão (que é case-sensitive)
-function lookupDict(dictData, normKey, lang) {
-  if (dictData[normKey]) return dictData[normKey];
-  if (lang === 'de') return undefined;
-  const lower = normKey.toLowerCase();
-  if (lower !== normKey && dictData[lower]) return dictData[lower];
-  return undefined;
-}
-
 /** 2º nível de fallback: diferencia maiúsculas/minúsculas mas PRESERVA
  *  diacríticos e apóstrofos. Nunca existe fallback "removendo marcas".
  *  Alemão NÃO tem fallback por caixa: Beten/Wohnen/Gut são verbetes próprios. */
@@ -333,9 +324,6 @@ function keysForCorrection(candidate, lang, wordsMap, ciToExact) {
   const ek = lookupKey(candidate, lang);
   if (wordsMap.has(ek)) return [ek];
   if (lang === 'de') return [];
-  // Tenta lookup case-insensitive direto no índice de chaves exatas
-  const byCi = lookupDict(wordsMap, ek, lang);
-  if (byCi) return byCi;
   return ciToExact.get(foldKey(ek, lang)) ?? [];
 }
 
@@ -707,7 +695,9 @@ for (const filePath of filesToProcess) {
             wordToBooks.get(nk).add(bNum);
           }
         }
-      } catch {}
+      } catch (err) {
+        console.warn(`  Aviso: ${lang}/${bf} não foi lido até o fim (${err.message}).`);
+      }
     }
   } catch {}
 
