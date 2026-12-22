@@ -4,7 +4,7 @@
 // o gazetteiro de nomes próprios (etimologia) e sobre o POS legado.
 
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
-import { join, dirname } from 'node:path';
+import { basename, dirname, join } from 'node:path';
 
 const RAIZ = process.cwd();
 
@@ -18,21 +18,28 @@ function findDictReview(start) {
   return null;
 }
 
+// Arquivos passados como argumento (lote aplicado de outra pasta) vencem a dict-review.
+const explicitos = process.argv.slice(2);
 const dir = findDictReview(RAIZ);
-if (!dir) {
+if (!dir && !explicitos.length) {
   console.error('gen-corrected-keys: pasta "dict-review" não encontrada');
   process.exit(1);
 }
+const arquivos = explicitos.length
+  ? explicitos
+  : readdirSync(dir)
+      .sort()
+      .map((f) => join(dir, f));
 
 const dest = join(RAIZ, '..', '..', 'src', 'lib', 'dictionary', 'corrected-keys.generated.json');
 
 // Parte da lista atual: os JSONs de dict-review são esvaziados depois de cada
 // publicação, e recomeçar do zero apagaria as chaves dos lotes anteriores.
 const out = existsSync(dest) ? JSON.parse(readFileSync(dest, 'utf8')) : {};
-for (const f of readdirSync(dir).sort()) {
-  const m = f.match(/^correcao-bible-data-([a-z]{2,3})\.json$/i);
+for (const f of arquivos) {
+  const m = basename(f).match(/^correcao-bible-data-([a-z]{2,3})\.json$/i);
   if (!m) continue;
-  const raw = readFileSync(join(dir, f), 'utf8').trim();
+  const raw = readFileSync(f, 'utf8').trim();
   if (!raw || raw === '{}') continue;
   const data = JSON.parse(raw);
   const lang = m[1].toLowerCase();

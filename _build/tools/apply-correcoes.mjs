@@ -33,6 +33,7 @@
  * (entradas, chaves criadas x atualizadas, livros tocados).
  */
 
+import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync, readdirSync, statSync } from 'node:fs';
 import { join, dirname, basename, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -776,6 +777,20 @@ for (const filePath of filesToProcess) {
   const fileStats = { file: basename(filePath), lang, entries: entriesCount, books: targetBooks.size, created: 0, updated: 0, iguais: 0 };
   let fileModCount = 0;
 
+  // Verbete completo da mesma forma em qualquer livro; o índice só é montado se fizer falta.
+  let modelos;
+  const modeloDe = (k) => {
+    if (!modelos) {
+      modelos = new Map();
+      for (const f of readdirSync(dictLangDir).filter((n) => /^\d+\.json$/.test(n))) {
+        for (const [chave, v] of Object.entries(JSON.parse(readFileSync(join(dictLangDir, f), 'utf8')))) {
+          if (!modelos.has(chave) && v?.pt && v.en && v.es && v.id && v.pos) modelos.set(chave, v);
+        }
+      }
+    }
+    return modelos.get(k);
+  };
+
   for (const b of [...targetBooks].sort((a, b) => a - b)) {
     const bookPath = join(dictLangDir, `${b}.json`);
     let bookData = {};
@@ -825,7 +840,10 @@ for (const filePath of filesToProcess) {
       }
 
       for (const k of keysToTouch) {
-        const prev = bookData[k] || {};
+        // Correção parcial (só a raiz, só o pt) em livro que ainda não tem a palavra:
+        // o resto vem do verbete completo de outro livro, para não nascer sem tradução.
+        const parcial = !bookData[k] && !['pt', 'en', 'es', 'id'].every((c) => dados[c]);
+        const prev = bookData[k] || (parcial && modeloDe(k)) || {};
         const mesclado = { ...prev };
         // Campos canônicos: a correção vence; se faltar, mantém o que já havia.
         for (const campo of ['root', 'translit', 'en', 'pt', 'es', 'id']) {
@@ -894,7 +912,7 @@ if (languagesModified.size === 0) {
   }
 
   console.log(`- Regenerando corrected-keys.generated.json (precedência do JSON no runtime)...`);
-  sh(`node _build/tools/gen-corrected-keys.mjs`, { cwd: DATA_ROOT });
+  execFileSync('node', ['_build/tools/gen-corrected-keys.mjs', ...filesToProcess.map((f) => resolve(f))], { cwd: DATA_ROOT });
 
   console.log(`- Regenerando pt_master_glossary.json...`);
   sh(`node _build/tools/gen-pt-glossary.mjs`, { cwd: DATA_ROOT });
