@@ -36,6 +36,7 @@ import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
 import { fdLimit, sh as shFile } from './lib/shell.mjs';
 import { atualizarContagemIdiomas } from './lib/contagem-idiomas.mjs';
+import { higienizar } from './higienizar.mjs';
 
 /**
  * Wrapper com a assinatura antiga (`sh(cmd, { cwd, encoding })`), para
@@ -683,8 +684,12 @@ for (const filePath of filesToProcess) {
   console.log(`  Identificando livros bíblicos para [${lang}]...`);
   const wordToBooks = new Map();
 
+  // Correção que já diz os livros não precisa de varredura: com o lote inteiro
+  // assim, o comando deixa de ler os 66 livros e todos os textos da língua.
+  const precisaVarrer = Object.values(data).some((d) => !Array.isArray(d.livros) || d.livros.length === 0);
+
   // 1) Escanear livros existentes em dict/<lang>/*.json
-  try {
+  if (precisaVarrer) try {
     const bookFiles = readdirSync(dictLangDir).filter(f => /^\d+\.json$/.test(f));
     for (const bf of bookFiles) {
       const bNum = parseInt(bf.replace('.json', ''), 10);
@@ -703,7 +708,7 @@ for (const filePath of filesToProcess) {
   } catch {}
 
   // 2) Escanear textos bíblicos correspondentes em bolls/
-  const textNames = CANONICAL_TEXTS[lang] || [];
+  const textNames = precisaVarrer ? CANONICAL_TEXTS[lang] || [] : [];
   for (const tName of textNames) {
     const tDir = join(DATA_ROOT, 'bolls', tName);
     if (!existsSync(tDir)) continue;
@@ -764,7 +769,7 @@ for (const filePath of filesToProcess) {
   }));
 
   console.log(`  Aplicando correções em ${targetBooks.size} livros do idioma [${lang}]...`);
-  const fileStats = { file: basename(filePath), lang, entries: entriesCount, books: targetBooks.size, created: 0, updated: 0 };
+  const fileStats = { file: basename(filePath), lang, entries: entriesCount, books: targetBooks.size, created: 0, updated: 0, iguais: 0 };
   let fileModCount = 0;
 
   for (const b of [...targetBooks].sort((a, b) => a - b)) {
@@ -816,7 +821,6 @@ for (const filePath of filesToProcess) {
       }
 
       for (const k of keysToTouch) {
-        if (bookData[k]) fileStats.updated++; else fileStats.created++;
         const prev = bookData[k] || {};
         const mesclado = { ...prev };
         // Campos canônicos: a correção vence; se faltar, mantém o que já havia.
@@ -839,6 +843,12 @@ for (const filePath of filesToProcess) {
           // `+` é fusão real; `/` é classe dupla. Normaliza antes de gravar.
           mesclado[campo] = campo === 'pos' ? normalizePosForFusion(lang, k, valor) : valor;
         }
+        // O que já estava aplicado não conta nem reescreve o livro.
+        if (bookData[k] && JSON.stringify(bookData[k]) === JSON.stringify(mesclado)) {
+          fileStats.iguais++;
+          continue;
+        }
+        if (bookData[k]) fileStats.updated++; else fileStats.created++;
         bookData[k] = mesclado;
         modified = true;
         totalEntriesApplied++;
@@ -854,7 +864,7 @@ for (const filePath of filesToProcess) {
   console.log(`  Sucesso: ${fileModCount} livros atualizados em dict/${lang}.`);
   fileStats.booksWritten = fileModCount;
   report.files.push(fileStats);
-  console.log(`  Chaves: ${fileStats.updated} atualizadas, ${fileStats.created} criadas (somando os livros).`);
+  console.log(`  Chaves: ${fileStats.updated} atualizadas, ${fileStats.created} criadas, ${fileStats.iguais} já estavam certas (somando os livros).`);
   languagesModified.add(lang);
   processedFiles.push(filePath);
 }
@@ -862,6 +872,11 @@ for (const filePath of filesToProcess) {
 if (languagesModified.size === 0) {
   console.log(`\nNenhuma nova correção a aplicar — prosseguindo direto para a publicação do estado atual.`);
 } else {
+  // Os defeitos que se repetem em massa saem aqui, sem depender de relatório.
+  console.log(`\n=== LIMPEZA AUTOMÁTICA ===`);
+  report.limpeza = higienizar([...languagesModified]);
+  for (const [lang, n] of Object.entries(report.limpeza)) console.log(`- [${lang}] ${JSON.stringify(n)}`);
+
   // 2. Regenerar índices e artefatos necessários
   console.log(`\n=== REGENERANDO ÍNDICES DE BIBLE-DATA ===`);
   if (languagesModified.has('grc')) {
