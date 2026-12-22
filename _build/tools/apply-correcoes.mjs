@@ -994,7 +994,7 @@ function cleanSubmodules(cwd) {
  * branch main: o rebase usa o merge-base como ponto de corte, preservando os
  * commits locais que ainda não estão no remoto.
  */
-function commitFetchRebasePush(cwd, message, { add, beforeCommit } = {}) {
+function commitFetchRebasePush(cwd, message, { add, beforeCommit, submoduloGramatica } = {}) {
   // Limpa conteúdo modificado dentro de submódulos antes de qualquer
   // operação de git no superprojeto.
   cleanSubmodules(cwd);
@@ -1086,6 +1086,10 @@ function commitFetchRebasePush(cwd, message, { add, beforeCommit } = {}) {
       console.error(`  ATENÇÃO: o topo da pilha de stash não é "${STASH_MARKER}" — nada foi aplicado. Seu trabalho continua em: git stash list  (em ${cwd})`);
     }
   }
+  // Depois do rebase, para o ponteiro nunca virar conflito.
+  if (submoduloGramatica && sh('git rev-parse HEAD', cwd) !== sh('git rev-parse origin/main', cwd)) {
+    juntarGramatica(cwd, submoduloGramatica);
+  }
   const newSha = sh('git rev-parse HEAD', cwd);
   const upstreamNow = sh('git rev-parse origin/main', cwd);
   // Se HEAD já está no origin/main, não há nada para push.
@@ -1099,6 +1103,23 @@ function commitFetchRebasePush(cwd, message, { add, beforeCommit } = {}) {
   // e trava a publicação quando não há mudanças nos arquivos testados.
   sh('git push --no-verify origin HEAD:main', { cwd, inherit: true });
   return newSha;
+}
+
+/**
+ * Leva junto a gramática já publicada (main com tag), para web e mobile
+ * receberem um commit só e testarem uma vez, e não um por ponteiro.
+ */
+function juntarGramatica(cwd, submodulo) {
+  const refs = sh('git ls-remote https://github.com/TarsilaSamille/scriptorium-grammar.git refs/heads/main "refs/tags/v*"', cwd)
+    .split('\n')
+    .map((l) => l.split('\t'));
+  const sha = refs.find(([, r]) => r === 'refs/heads/main')?.[0];
+  const tag = refs.find(([s, r]) => s === sha && r.startsWith('refs/tags/'))?.[1].replace(/^refs\/tags\/|\^\{\}$/g, '');
+  if (!sha || !tag) return console.log('  gramática: a main não tem versão publicada; ponteiro mantido.');
+  if (sh(`git ls-tree origin/main ${submodulo}`, cwd).split(/\s+/)[2] === sha) return;
+  sh(`git update-index --cacheinfo 160000,${sha},${submodulo}`, { cwd });
+  sh('git commit --amend --no-edit --no-verify', { cwd });
+  console.log(`  ${submodulo} vai junto, em ${tag}`);
 }
 
 function guardLargeFiles(cwd) {
@@ -1148,6 +1169,12 @@ const newSha = missing.length
 let newTag = null;
 if (newSha) {
   newTag = stage('ETAPA 2/4: tag/release', () => {
+    // Nada mudou desde a última versão: outra tag faria o celular baixar tudo de novo.
+    const jaTem = sh('git tag --points-at HEAD --list "v*" --sort=-v:refname', DATA_ROOT).split('\n')[0];
+    if (jaTem && tagExistsRemote(jaTem)) {
+      console.log(`  ${jaTem} já é este conteúdo; nenhuma versão nova.`);
+      return jaTem;
+    }
     const now = new Date();
     const prefix = `v${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, '0')}.${String(now.getDate()).padStart(2, '0')}.`;
     const existingTagsRaw = sh(`git tag -l "${prefix}*"`, DATA_ROOT);
@@ -1228,6 +1255,7 @@ if (newSha) {
           atualizarContagemIdiomas(join(DATA_ROOT, 'dict'), join(WEB_ROOT, 'src/data/dictLangs.json'));
           sh('git add src/lib/dictionary/corrected-keys.generated.json src/data/dictLangs.json', { cwd: WEB_ROOT });
         },
+        submoduloGramatica: 'grammar-core',
       },
     );
   });
@@ -1245,7 +1273,7 @@ if (newSha) {
     return commitFetchRebasePush(
       MOBILE_ROOT,
       `chore(dict): atualiza submódulo dict-src para ${newTag || newSha.slice(0, 12)}`,
-      { add: 'git add dict-src' },
+      { add: 'git add dict-src', submoduloGramatica: 'grammar-src' },
     );
   });
 }
