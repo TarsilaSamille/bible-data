@@ -730,6 +730,17 @@ for (const filePath of filesToProcess) {
     } catch {}
   }
 
+  // "livros" explícito vale mesmo quando a varredura não achou a forma nesses
+  // livros (ex.: o WLC traz cantilação e o token não casa): sem isto a palavra
+  // nova cairia no livro de fallback e seria descartada em silêncio.
+  for (const [palavra, dados] of Object.entries(data)) {
+    if (!Array.isArray(dados.livros) || dados.livros.length === 0) continue;
+    const nk = lookupKey(palavra, lang);
+    const pedidos = dados.livros.map(Number).filter((b) => b >= 1 && b <= 66);
+    const achados = wordToBooks.get(nk) ?? new Set();
+    if (!pedidos.some((b) => achados.has(b))) wordToBooks.set(nk, new Set([...achados, ...pedidos]));
+  }
+
   // Livro de fallback para palavras não localizadas diretamente no scan
   const fallbackBook = lang === 'heb' ? 19 : (lang === 'grc' ? 59 : 1);
   for (const normKey of wordsMap.keys()) {
