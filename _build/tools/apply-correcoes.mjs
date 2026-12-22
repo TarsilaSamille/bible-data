@@ -23,7 +23,10 @@
  *
  * Aceita vários caminhos (arquivos ou pastas com correcao-bible-data-*.json).
  *
- * --no-publish: aplica as correções e regenera índices/zips NO CHECKOUT LOCAL,
+ * --zips: monta também os pacotes aqui e os anexa à release (sem ela, quem faz
+ * isso é o GitHub Actions, a partir da tag).
+ *
+ * --no-publish: aplica as correções e regenera índices NO CHECKOUT LOCAL,
  * mas não faz commit, push, tag, release nem esvazia os JSONs de correção.
  * Serve para testar um lote (ou rodar numa automação) e revisar o diff antes
  * de publicar. Com --report <arquivo.json> grava um resumo por idioma
@@ -553,6 +556,7 @@ console.log(`\n=== APLICAR CORREÇÕES MULTILINGUES EM BIBLE-DATA ===`);
 
 // Flags (--no-publish, --report <f>) não são o argumento posicional.
 const NO_PUBLISH = process.argv.includes('--no-publish');
+const ZIPS = process.argv.includes('--zips');
 const REPORT_IDX = process.argv.indexOf('--report');
 const REPORT_PATH = REPORT_IDX > -1 ? process.argv[REPORT_IDX + 1] : null;
 const positional = process.argv
@@ -895,9 +899,12 @@ if (languagesModified.size === 0) {
   console.log(`- Regenerando pt_master_glossary.json...`);
   sh(`node _build/tools/gen-pt-glossary.mjs`, { cwd: DATA_ROOT });
 
-  console.log(`- Empacotando arquivos zip para [${[...languagesModified].join(', ')}]...`);
-  const langsArgs = [...languagesModified].join(' ');
-  sh(`node _build/tools/empacotar.mjs ${langsArgs}`, { cwd: DATA_ROOT });
+  // Quem monta os pacotes da release é o workflow publicar.yml, a partir da
+  // tag. Refazer aqui os zips de todas as traduções custava minutos à toa.
+  if (ZIPS) {
+    console.log(`- Empacotando arquivos zip para [${[...languagesModified].join(', ')}]...`);
+    sh(`node _build/tools/empacotar.mjs ${[...languagesModified].join(' ')}`, { cwd: DATA_ROOT });
+  }
 
   // 3. Invalidação de Cache no Web/PWA
   const usePrefPath = join(WEB_ROOT, 'src', 'hooks', 'profile', 'usePreferences.ts');
@@ -1172,7 +1179,7 @@ if (newSha) {
 
     try {
       const assetsDist = join(DATA_ROOT, '_build', 'dist');
-      const zipFiles = existsSync(assetsDist)
+      const zipFiles = ZIPS && existsSync(assetsDist)
         ? readdirSync(assetsDist).filter(f => f.endsWith('.zip')).map(f => join(assetsDist, f))
         : [];
       if (zipFiles.length) {

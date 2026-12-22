@@ -34,6 +34,9 @@ jobs:
       - name: Testes das ferramentas (formato dos pacotes)
         run: node --test _build/tools/lib/*.test.mjs
 
+      - name: Limpeza do dicionário (pontuação grudada, etiquetas, chaves sem letra)
+        run: node _build/tools/higienizar.mjs --check
+
       - name: Padrão-ouro de lematização
         run: npm run lemma
 
