@@ -24,18 +24,22 @@ if (!dir) {
   process.exit(1);
 }
 
-const out = {};
+const dest = join(RAIZ, '..', '..', 'src', 'lib', 'dictionary', 'corrected-keys.generated.json');
+
+// Parte da lista atual: os JSONs de dict-review são esvaziados depois de cada
+// publicação, e recomeçar do zero apagaria as chaves dos lotes anteriores.
+const out = existsSync(dest) ? JSON.parse(readFileSync(dest, 'utf8')) : {};
 for (const f of readdirSync(dir).sort()) {
   const m = f.match(/^correcao-bible-data-([a-z]{2,3})\.json$/i);
   if (!m) continue;
   const raw = readFileSync(join(dir, f), 'utf8').trim();
   if (!raw || raw === '{}') continue;
   const data = JSON.parse(raw);
-  const keys = [...new Set(Object.keys(data).map((k) => k.normalize('NFC')))];
-  if (keys.length) out[m[1].toLowerCase()] = keys.sort();
+  const lang = m[1].toLowerCase();
+  const keys = [...new Set([...(out[lang] ?? []), ...Object.keys(data).map((k) => k.normalize('NFC'))])];
+  if (keys.length) out[lang] = keys.sort();
 }
 
-const dest = join(RAIZ, '..', '..', 'src', 'lib', 'dictionary', 'corrected-keys.generated.json');
 writeFileSync(dest, JSON.stringify(out));
 console.log(
   `corrected-keys: ${Object.entries(out).map(([l, ks]) => `${l}=${ks.length}`).join(', ')} → ${dest}`,
