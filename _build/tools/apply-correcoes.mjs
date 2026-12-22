@@ -35,6 +35,7 @@ import { join, dirname, basename, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
 import { fdLimit, sh as shFile } from './lib/shell.mjs';
+import { atualizarContagemIdiomas } from './lib/contagem-idiomas.mjs';
 
 /**
  * Wrapper com a assinatura antiga (`sh(cmd, { cwd, encoding })`), para
@@ -1201,7 +1202,9 @@ if (newSha) {
         // que ficou desde a regeneração inicial.
         beforeCommit: () => {
           sh('node _build/tools/gen-corrected-keys.mjs', { cwd: DATA_ROOT });
-          sh('git add src/lib/dictionary/corrected-keys.generated.json', { cwd: WEB_ROOT });
+          // Palavra nova muda a contagem por idioma, e o CI do web confere.
+          atualizarContagemIdiomas(join(DATA_ROOT, 'dict'), join(WEB_ROOT, 'src/data/dictLangs.json'));
+          sh('git add src/lib/dictionary/corrected-keys.generated.json src/data/dictLangs.json', { cwd: WEB_ROOT });
         },
       },
     );

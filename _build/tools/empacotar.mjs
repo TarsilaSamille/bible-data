@@ -20,13 +20,13 @@
  */
 
 import { existsSync, mkdirSync, rmSync, readdirSync, readFileSync, writeFileSync, statSync, copyFileSync } from 'node:fs';
-import { gzipSync } from 'node:zlib';
 import { join } from 'node:path';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { availableParallelism } from 'node:os';
 import { RAIZ, DICT_DIR, pacotes, livrosDo, lerJson, escreverJson } from './lib/io.mjs';
 import { entradaMobile, glosaUtil } from './lib/schema.mjs';
+import { indiceDeBusca } from './lib/indice-busca.mjs';
 
 const execFileAsync = promisify(execFile);
 
@@ -54,76 +54,6 @@ export const PACOTES_MOBILE = ['ar', 'de', 'en', 'es', 'fr', 'gn', 'id', 'it', '
 /** Diretório das traduções bíblicas (capítulos por livro). */
 export const BOLLS_DIR = join(RAIZ, 'bolls');
 
-/** Nomes dos 66 livros na ordem dos IDs bolls (1..66). */
-const NOMES_LIVROS = [
-  'Genesis',
-  'Exodus',
-  'Leviticus',
-  'Numbers',
-  'Deuteronomy',
-  'Joshua',
-  'Judges',
-  'Ruth',
-  '1 Samuel',
-  '2 Samuel',
-  '1 Kings',
-  '2 Kings',
-  '1 Chronicles',
-  '2 Chronicles',
-  'Ezra',
-  'Nehemiah',
-  'Esther',
-  'Job',
-  'Psalms',
-  'Proverbs',
-  'Ecclesiastes',
-  'Song of Solomon',
-  'Isaiah',
-  'Jeremiah',
-  'Lamentations',
-  'Ezekiel',
-  'Daniel',
-  'Hosea',
-  'Joel',
-  'Amos',
-  'Obadiah',
-  'Jonah',
-  'Micah',
-  'Nahum',
-  'Habakkuk',
-  'Zephaniah',
-  'Haggai',
-  'Zechariah',
-  'Malachi',
-  'Matthew',
-  'Mark',
-  'Luke',
-  'John',
-  'Acts',
-  'Romans',
-  '1 Corinthians',
-  '2 Corinthians',
-  'Galatians',
-  'Ephesians',
-  'Philippians',
-  'Colossians',
-  '1 Thessalonians',
-  '2 Thessalonians',
-  '1 Timothy',
-  '2 Timothy',
-  'Titus',
-  'Philemon',
-  'Hebrews',
-  'James',
-  '1 Peter',
-  '2 Peter',
-  '1 John',
-  '2 John',
-  '3 John',
-  'Jude',
-  'Revelation',
-];
-
 /** Traduções que têm capítulos em `bolls/`. */
 export function traducoesBolls() {
   if (!existsSync(BOLLS_DIR)) return [];
@@ -133,13 +63,22 @@ export function traducoesBolls() {
   }).sort();
 }
 
+/** Índices que o web já serve, um por tradução com texto bíblico principal. */
+const INDICES_WEB = join(RAIZ, 'search-index');
+
+/** Corpus lematizado das "dominadas" (gerado no mobile; aqui só viaja). */
+const CORPUS = join(RAIZ, '_build', 'corpus');
+
 /**
- * Pacote de texto de uma tradução no formato do bible-reader-web.
+ * Pacote de texto de uma tradução, lido pelos dois apps:
  *
- * O web usa `fflate.unzipSync` e abre `<nome do livro>/<cap>.json.gz` para cada
- * livro que a tradução cobre. Os releases antigos publicavam o formato do
- * Android (`<id do livro>/<cap>.json`, sem gzip), que o web não consegue ler:
- * por isso o download falhava em produção mesmo com o CSP correto.
+ *   <id do livro>/<cap>.json   o texto
+ *   search-index.bin           o índice de busca (fora chinês e japonês)
+ *   corpus.txt.gz              o corpus das "dominadas", quando existe
+ *
+ * O Android só aceita `<id>/<cap>.json`: em 10/12/2026 os pacotes passaram a
+ * sair como `<nome do livro>/<cap>.json.gz`, e todo download no celular virou
+ * "Pacote inválido". O web lê os dois formatos.
  */
 export function pacoteBollsMobile(trad, saidaDir) {
   const origem = join(BOLLS_DIR, trad);
@@ -148,24 +87,22 @@ export function pacoteBollsMobile(trad, saidaDir) {
 
   let livros = 0;
   let capitulos = 0;
-  for (let b = 1; b <= NOMES_LIVROS.length; b++) {
+  for (let b = 1; b <= 66; b++) {
     const dirLivro = join(origem, String(b));
     if (!existsSync(dirLivro)) continue;
-    const nome = NOMES_LIVROS[b - 1];
-    mkdirSync(join(saidaDir, nome), { recursive: true });
-    let n = 0;
-    for (const f of readdirSync(dirLivro)) {
-      if (!/^\d+\.json$/.test(f)) continue;
-      const cap = Number(f.replace('.json', ''));
-      if (!Number.isInteger(cap) || cap < 1) continue;
-      const dados = readFileSync(join(dirLivro, f));
-      writeFileSync(join(saidaDir, nome, `${cap}.json.gz`), gzipSync(dados, { mtime: 0 }));
-      capitulos++;
-      n++;
-    }
-    if (n > 0) livros++;
+    const caps = readdirSync(dirLivro).filter((f) => /^[1-9]\d*\.json$/.test(f));
+    if (!caps.length) continue;
+    mkdirSync(join(saidaDir, String(b)));
+    for (const f of caps) copyFileSync(join(dirLivro, f), join(saidaDir, String(b), f));
+    capitulos += caps.length;
+    livros++;
   }
-  return { livros, capitulos };
+
+  const indice = indiceDeBusca(origem, join(INDICES_WEB, `${trad}.json`));
+  if (indice) writeFileSync(join(saidaDir, 'search-index.bin'), indice);
+  const corpus = join(CORPUS, `${trad}.txt.gz`);
+  if (existsSync(corpus)) copyFileSync(corpus, join(saidaDir, 'corpus.txt.gz'));
+  return { livros, capitulos, indice: Boolean(indice) };
 }
 
 /**
@@ -300,8 +237,8 @@ export async function empacotar(opcoes = {}) {
     }
   }
 
-  // 3. Pacotes de texto (bolls-mobile-<TRAD>.zip) — consumidos pelo web.
-  //    Formato: <nome do livro>/<cap>.json.gz (ver pacoteBollsMobile).
+  // 3. Pacotes de texto (bolls-mobile-<TRAD>.zip) — consumidos pelo web e pelo
+  //    Android (formato em pacoteBollsMobile).
   if (mobile) {
     for (const trad of traducoesBolls()) {
       tarefas.push(async () => {

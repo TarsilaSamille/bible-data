@@ -31,6 +31,9 @@ jobs:
       - name: Tabelas do lemmatizer (chaves duplicadas)
         run: npm run tabelas
 
+      - name: Testes das ferramentas (formato dos pacotes)
+        run: node --test _build/tools/lib/*.test.mjs
+
       - name: Padrão-ouro de lematização
         run: npm run lemma
 
