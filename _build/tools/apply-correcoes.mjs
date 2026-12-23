@@ -851,6 +851,32 @@ for (const filePath of filesToProcess) {
       }
 
       for (const k of keysToTouch) {
+        if (dados._delete === true) {
+          if (Object.prototype.hasOwnProperty.call(bookData, k)) {
+            delete bookData[k];
+            fileStats.updated++;
+            modified = true;
+            totalEntriesApplied++;
+          } else {
+            fileStats.iguais++;
+          }
+          continue;
+        }
+        if (typeof dados._renameTo === 'string' && dados._renameTo.trim()) {
+          const novo = dados._renameTo.normalize('NFC').trim();
+          if (Object.prototype.hasOwnProperty.call(bookData, k)) {
+            if (!Object.prototype.hasOwnProperty.call(bookData, novo)) {
+              bookData[novo] = bookData[k];
+            }
+            delete bookData[k];
+            fileStats.updated++;
+            modified = true;
+            totalEntriesApplied++;
+          } else {
+            fileStats.iguais++;
+          }
+          continue;
+        }
         // Correção parcial (só a raiz, só o pt) em livro que ainda não tem a palavra:
         // o resto vem do verbete completo de outro livro, para não nascer sem tradução.
         const parcial = !bookData[k] && !['pt', 'en', 'es', 'id'].every((c) => dados[c]);
@@ -871,7 +897,7 @@ for (const filePath of filesToProcess) {
         }
         // Campos extras (pos, verses, proper, color, ...) não podem sumir.
         for (const [campo, valor] of Object.entries(dados)) {
-          if (['root', 'translit', 'en', 'pt', 'es', 'id', 'livros'].includes(campo)) continue;
+          if (['root', 'translit', 'en', 'pt', 'es', 'id', 'livros', '_delete', '_renameTo'].includes(campo)) continue;
           if (valor === undefined || valor === '') continue;
           // `+` é fusão real; `/` é classe dupla. Normaliza antes de gravar.
           mesclado[campo] = campo === 'pos' ? normalizePosForFusion(lang, k, valor) : valor;
