@@ -361,6 +361,17 @@ function normalizePosForFusion(lang, key, pos) {
 }
 
 // Varredura completa dos dicionários: node apply-correcoes.mjs --normalize-pos
+// Opção desconhecida (ou --help) nunca pode cair no modo que publica.
+const OPCOES = ['--normalize-pos', '--dry-run', '--check-paths', '--self-test', '--no-publish', '--zips', '--report'];
+const estranhas = process.argv.slice(2).filter((a) => a.startsWith('-') && !OPCOES.includes(a));
+if (estranhas.length) {
+  const ajuda = estranhas.every((a) => a === '--help' || a === '-h');
+  console[ajuda ? 'log' : 'error'](
+    `${ajuda ? '' : `Opção desconhecida: ${estranhas.join(' ')}\n`}Uso: node _build/tools/apply-correcoes.mjs [arquivo|pasta|idioma ...] [${OPCOES.join('] [')}]\nSem --no-publish, aplica E publica (commit, tag, web e mobile).`,
+  );
+  process.exit(ajuda ? 0 : 1);
+}
+
 if (process.argv.includes('--normalize-pos')) {
   let arquivos = 0, chaves = 0;
   const langs = [...new Set(Object.values(SUFFIX_TO_LANG))];
