@@ -81,9 +81,16 @@ jobs:
           # workflow que a materializa em release.
           EXTRA_ASSETS=(_build/dist/SHA256SUMS.txt)
           [ -f "bolls-index.json" ] && EXTRA_ASSETS+=("bolls-index.json")
+          # --target: a tag criada pelo dispatch aponta para o commit que foi
+          # empacotado, não para o HEAD da main no fim do build. Sem isso, um
+          # push durante a publicação dava a tag ao commit novo com os pacotes
+          # do antigo, e o deploy do site baixava dados velhos (25/12/2026).
           gh release create "$TAG" _build/dist/*.zip "${EXTRA_ASSETS[@]}" \
+            --target "$GITHUB_SHA" \
             --title "Dict packs $TAG" \
-            --notes "Pacotes de dicionário e dados. Consumido pelo Scriptorium Android em runtime e pelo web via submódulo." \
+            --notes "Pacotes de dicionário e dados. Consumido pelo Scriptorium Android em runtime e pelo web via submódulo.
+
+          commit: $GITHUB_SHA" \
           || gh release upload "$TAG" _build/dist/*.zip "${EXTRA_ASSETS[@]}" --clobber
 
       - name: Resumo
