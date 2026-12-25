@@ -273,6 +273,7 @@
 * A D M / ' - a - D - o - M / אָדוֹם / Adom / Red / Vermelho
 * C H V / Tz - a - H - o - V / צָהֹב / Tsahov / Yellow / Amarelo
 * S H R / Sh - a - H - o - R / שָׁחֹר / Shahor / Black / Preto
+* Q D S / Q - a - D - o - Sh / קָדוֹשׁ / Kadosh / Holy / Santo
 * E G L / ' - a - G - o - L / עָגֹל / Agol / Round / Redondo
 * Q T N / Q - a - T - o - N / קָטֹן / Katon / Small / Pequeno
 * K B D / K - a - V - o - D / כָּבוֹד / Kavod / Honour, respect / Honra, respeito
@@ -333,7 +334,7 @@
 * T P L / T - i - P - p - e - L / טִפֵּל / Tipel / He treated, cared for / Cuidou, tratou
 * S D R / S - i - D - d - e - R / סִדֵּר / Sider / He arranged / Organizou
 * H D S / H - i - D - d - e - Sh / חִדֵּשׁ / Hidesh / He renewed / Renovou
-* B R K / B - e - R - a - Kh / בֵּרַךְ / Berakh / He blessed / Abençoou
+* B R K / B - e - R - a - Kh / בֵּרֵךְ / Berekh / He blessed / Abençoou
 * K B D / K - i - B - b - e - D / כִּבֵּד / Kibed / He respected / Respeitou
 * H L P / H - i - L - l - e - F / חִלֵּף / Hilef / He exchanged / Trocou
 
@@ -351,6 +352,7 @@
 
 ### 30. O Padrão `1 [E] 2 [U] 3 [A]` (Substantivos de Grupo e Coletivo Feminino)
 * P L G / P - l - u - G - g - a / פְּלֻגָּה / Pluga / Military company / Companhia militar
+* Q D S / Q - e - D - u - Sh - sh - a / קְדֻשָּׁה / Kedushah / Holiness; sanctity / Santidade; santificação
 * Q B C / Q - v - u - Tz - a / קְבוּצָה / Kvutza / Group, team / Grupo, time
 * P Q D / P - q - u - D - d - a / פְּקֻדָּה / Pkuda / Command, order / Ordem, mandado
 * B D H / B - d - u - H - a / בְּדִיחָה / Bdiha / Joke / Piada
@@ -540,7 +542,6 @@
 * E R M / ' - a - r - m - a / עָרְמָה / Orma / Cunning / Esperteza
 * T R D / T - o - r - d - a / טָרְדָּה / Torda / Nuisance / Aborrecimento
 * E B T / ' - e - v - t - a / עֶבְתָּה / Evta / Thickness / Espessura
-* Q D S / Q - o - d - sh - a / קָדְשָׁה / Kodsha / Sacred state / Sagrado
 * E Z Z / ' - u - zּ - a / עֻזָּה / Uza / Strength / Pujança
 * H P S / H - u - f - sh - a / חֻפְשָׁה / Hufsha / Vacation / Férias
 * E G L / ' - u - g - a / עוּגָה / Uga / Cake / Bolo
@@ -1205,7 +1206,6 @@ Aqui estão mais **30 Novos Padrões (Mishkalim 66 a 95)**, cada um com **10 exe
 * N E M / N - o - ' - a - M / נֹעַם / No'am / Pleasantness / Agradabilidade
 * T E R / Tּ - o - ' - a - R / תֹּאַר / To'ar / Title, degree / Grau acadêmico, beleza
 * E M Q / ' - o - M - e - Q / עֹמֶק / Omek / Depth / Profundidade
-* Q D S / Q - o - D - e - Sh / קֹדֶשׁ / Kodesh / Holiness / Santidade
 
 ---
 

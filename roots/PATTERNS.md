@@ -308,7 +308,7 @@ H Z N / H - a - Z - ii - N / حَزِين / Haziin / Sad / Triste
 F R D / F - a - R - ii - D / فَرِيد / Fariid / Unique / Único
 R H M / R - a - H - ii - M / رَحِيم / Rahiim / Merciful / Misericordioso
 N B H / N - a - B - ii - H / نَبِيه / Nabiih / Intelligent / Inteligente, esperto
-H M D / H - a - M - ii - D / حَمِيد / Hamiid / Benign / Benigno
+H M D / H - a - M - ii - D / حَمِيد / Hamiid / Praiseworthy / Louvável; digno de louvor
 H B S / H - a - B - ii - S / خَبِيث / Habiis / Malignant, mean / Maligno, perverso
 K ' B / K - a - ' - ii - B / كَئِيب / Ka'iib / Depressing, gloomy / Deprimente, desanimado
 W S M / W - a - S - ii - M / وَسِيم / Wasiim / Handsome / Bonito, charmoso

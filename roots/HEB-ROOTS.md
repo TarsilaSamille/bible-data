@@ -258,7 +258,7 @@ Pattern → Word → Meaning
 * 1-[A]-2-[A]-3 → שָׁפַט → Shafat → He judged / Ele julgou
 * 1-[O]-2-[E]-3 → שׁוֹפֵט → Shofet → Judge / Juiz
 * 1-[E]-2-[E]-3 → שֶׁפֶט → Shefet → Judgment, sentence / Julgamento
-* [MI]-1-2-[A]-3 → מִשְׁפָּט → Mishpat → Trial, sentence / Julgamento, frase
+* [MI]-1-2-[A]-3 → מִשְׁפָּט → Mishpat → Trial, sentence / Julgamento, sentença; justiça
 * 1-[E]-2-[I]-3-[A] → שְׁפִיטָה → Shfita → Adjudication / Sentenciamento
 * [NI]-1-2-[A]-3 → נִשְׁפַּט → Nishpat → He was judged / Foi julgado
 * [HIT]-1-2-2-[E]-3 → הִשְׁתַּפֵּט → Hishtafet → To judge oneself / Julgar-se
@@ -4561,14 +4561,6 @@ Pattern → Word → Meaning
 * 1-[I]-2-[A]-3-[A] → יִרְאָה → Yira → Fear / Temor
 * [NO]-3-[A] → נוֹרָא → Nora → Awesome / Terrível
 * 1-[O]-3-[A] → מוֹרָא → Mora → Fear, terror / Terror
-
----
-
-# 313. מ ש פ ט — ShPT (Juízo)
-Pattern → Word → Meaning
-* [MI]-1-2-[A]-3 → מִשְׁפָּט → Mishpat → Justice / Juízo
-* 1-[A]-2-[A]-3 → שָׁפַט → Shafat → To judge / Julgar
-* 1-[O]-2-[E]-3 → שֹׁפֵט → Shofet → Judge / Juiz
 
 ---
 
