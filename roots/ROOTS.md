@@ -143,7 +143,7 @@ Pattern → Word → Meaning
 
 [MU]-1-[A]-2-3-[A] → مُحَاكْمَة → muhaakma → trial
 
-[TA]-1-[A]-2-2-[U]-3 → تَحَكُّم → tahakkum → controlling
+[TA]-1-[A]-2-2-[U]-3 → تَحَكُّم → tahakkum → control
 
 [TA]-1-2-[II]-3 → تَحْكِيم → tahkiim → judge panel, arbitration
 
