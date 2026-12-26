@@ -678,6 +678,11 @@ for (const filePath of filesToProcess) {
     continue;
   }
 
+  // Formato com envelope { idioma, livros, correcoes: { palavra: {...} } }:
+  // sem desembrulhar, "idioma", "livros" e "correcoes" viravam verbetes no
+  // topo de en/1, es/1, la/1 e grc/59 (ERR-478/480, 26/12/2026).
+  data = desembrulharEnvelope(data, basename(filePath));
+
   const entriesCount = Object.keys(data).length;
   if (entriesCount === 0) {
     console.log(`- ${basename(filePath)}: 0 entradas. Ignorando.`);
@@ -1368,3 +1373,28 @@ for (const p of processedFiles) {
 }
 
 console.log(`\n=== CONCLUÍDO COM SUCESSO! Total de entradas aplicadas: ${totalEntriesApplied} ===\n`);
+
+/**
+ * Desembrulha `{ idioma, livros, correcoes }` em `{ palavra: { ..., livros } }`.
+ * Os livros do envelope valem para quem não traz os seus. Qualquer outra chave
+ * de topo cujo valor não seja um objeto de verbete é descartada com aviso.
+ */
+function desembrulharEnvelope(data, nome) {
+  if (!data || typeof data !== 'object' || Array.isArray(data)) return {};
+  let entradas = data;
+  if (data.correcoes && typeof data.correcoes === 'object' && !Array.isArray(data.correcoes)) {
+    const livros = Array.isArray(data.livros) ? data.livros : null;
+    entradas = {};
+    for (const [palavra, dados] of Object.entries(data.correcoes)) {
+      if (!dados || typeof dados !== 'object' || Array.isArray(dados)) continue;
+      entradas[palavra] = livros && !Array.isArray(dados.livros) ? { ...dados, livros } : dados;
+    }
+    console.log(`- ${nome}: envelope { idioma, livros, correcoes } desembrulhado (${Object.keys(entradas).length} palavras).`);
+  }
+  const limpas = {};
+  for (const [palavra, dados] of Object.entries(entradas)) {
+    if (dados && typeof dados === 'object' && !Array.isArray(dados)) limpas[palavra] = dados;
+    else console.warn(`- ${nome}: chave "${palavra}" não é verbete (valor ${JSON.stringify(dados)?.slice(0, 40)}). Ignorando.`);
+  }
+  return limpas;
+}
