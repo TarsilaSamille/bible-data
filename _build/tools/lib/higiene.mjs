@@ -50,7 +50,7 @@ export function transliterarGrego(palavra) {
 }
 
 function limparGlosa(lang, texto) {
-  let s = texto.replace(METATEXTO, ' ').replace(/\s+/g, ' ').trim();
+  let s = texto.replace(METATEXTO, ' ').replace(/\s+\/\s+/g, '; ').replace(/\s+/g, ' ').trim();
   // "kuatku (kuat): strong": a palavra e a raiz não fazem parte da tradução.
   if (lang === 'id') s = s.replace(/^[\p{L}-]+ \([\p{L}-]+\): (?=\S)/u, '');
   const partes = s.split(';').map((p) => p.trim());

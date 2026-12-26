@@ -638,9 +638,20 @@ if (arg && positional.every((p) => existsSync(p))) {
   }
 }
 
-if (filesToProcess.length === 0) {
+const hasPendingRootsChanges = (() => {
+  try {
+    return !!sh('git status --porcelain -- roots/', DATA_ROOT);
+  } catch {
+    return false;
+  }
+})();
+
+if (filesToProcess.length === 0 && !hasPendingRootsChanges) {
   console.log(`Nenhum arquivo 'correcao-bible-data*.json' encontrado. Nada a fazer.`);
   process.exit(0);
+}
+if (filesToProcess.length === 0 && hasPendingRootsChanges) {
+  console.log(`Nenhum arquivo 'correcao-bible-data*.json' encontrado, mas há alterações pendentes em roots/ — seguindo para publicação.`);
 }
 
 // Correções específicas por idioma são a última palavra: o genérico é
@@ -997,7 +1008,11 @@ if (NO_PUBLISH) {
 console.log(`\n=== PUBLICANDO ALTERAÇÕES ===`);
 const errors = [];
 const warnings = [];
-const langListStr = [...languagesModified].join(', ');
+const langListStr = languagesModified.size > 0
+  ? [...languagesModified].join(', ')
+  : hasPendingRootsChanges
+    ? 'roots'
+    : 'all';
 
 function stage(name, fn) {
   console.log(`\n--- ${name} ---`);
