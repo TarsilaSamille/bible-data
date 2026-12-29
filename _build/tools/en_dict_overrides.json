@@ -1,0 +1,384 @@
+{
+  "_meta": {
+    "description": "Explicit EN dictionary overrides covering ERR-839..ERR-901 (OT 1..13, NT 40..66)",
+    "books": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66]
+  },
+  "global_root_fixes": {
+    "leav": "leave",
+    "desir": "desire",
+    "perceiv": "perceive",
+    "continu": "continue",
+    "believ": "believe",
+    "receiv": "receive",
+    "abid": "abide",
+    "suppos": "suppose",
+    "speeche": "speech",
+    "sicknesse": "sickness",
+    "prais": "praise",
+    "distresse": "distress"
+  },
+  "global_multi_root_collapse": {
+    "Lord; lord": "lord",
+    "hen; Hen": "hen",
+    "lot; Lot": "lot",
+    "abide; abode": "abide",
+    "bare; bear": "bear",
+    "bear; born": "bear",
+    "bore; bear": "bear",
+    "can; could": "can",
+    "cleft; cleave": "cleave",
+    "leave; left": "leave",
+    "may; might": "may",
+    "rend; rent": "rend",
+    "rise; rose": "rise",
+    "shall; should": "shall",
+    "shoot; shot": "shoot",
+    "subtle; subtil": "subtil"
+  },
+  "global_not_proper": [
+    "lord",
+    "spirit",
+    "ghost",
+    "gentiles",
+    "passover",
+    "gr",
+    "heb",
+    "son",
+    "pharisees",
+    "jews",
+    "samaritans",
+    "israelite",
+    "christian",
+    "levite",
+    "sadducees",
+    "python",
+    "septuagint",
+    "potentate"
+  ],
+  "global_gloss_patches": [
+    {
+      "key": "overcame",
+      "if_field": "es",
+      "equals": "dominándolos",
+      "set": {"es": "venció", "id": "mengalahkan"}
+    },
+    {
+      "key": "miserable",
+      "if_field": "es",
+      "equals": "molestos",
+      "set": {"es": "miserable; desdichado", "id": "malang; sengsara"}
+    },
+    {
+      "key": "rooted",
+      "if_field": "pt",
+      "contains": "desarraigou",
+      "set": {
+        "pt": "enraizado; arraigado",
+        "es": "arraigado; enraizado",
+        "id": "berakar",
+        "en": "rooted; deeply established"
+      }
+    },
+    {
+      "key": "letteth",
+      "if_field": "pt",
+      "equals": "solta; deixa sair",
+      "set": {
+        "pt": "detém; retém; impede",
+        "es": "detiene; retiene; impide",
+        "id": "menahan; menghalangi",
+        "en": "restrains; hinders; holds back"
+      }
+    },
+    {
+      "key": "boasters",
+      "if_field": "pt",
+      "contains": "glorificadores",
+      "set": {
+        "pt": "jactanciosos; presunçosos; soberbos",
+        "es": "jactanciosos; fanfarrones",
+        "id": "pembual; sombong",
+        "en": "boasters; braggarts"
+      }
+    },
+    {
+      "key": "bought",
+      "if_field": "pt",
+      "contains": "cavidade da funda",
+      "set": {
+        "pt": "comprou; comprado; redimido",
+        "es": "compró; comprado; redimido",
+        "id": "membeli; dibeli; ditebus",
+        "en": "bought; purchased; redeemed",
+        "pos": "VERB"
+      }
+    }
+  ],
+  "book_overrides": {
+    "1": {
+      "law": {
+        "pt": "lei; (em composto: nora, sogro/a)",
+        "es": "ley; (en compuesto: nuera, suegro/a)",
+        "id": "hukum; (dalam gabungan: menantu perempuan, mertua)",
+        "en": "law; (in compounds: daughter-in-law, parent-in-law)"
+      }
+    },
+    "2": {
+      "pins": {
+        "pt": "estacas; cavilhas; alfinetes",
+        "es": "estacas; clavijas; alfileres",
+        "id": "patok; paku kemah",
+        "en": "tent pegs; stakes; pins"
+      }
+    },
+    "3": {
+      "riddance": {
+        "pt": "colheita total; limpeza completa; acabar de todo",
+        "es": "siega total; limpia completa; exterminio",
+        "id": "menuai sampai habis; membersihkan sama sekali",
+        "en": "clean clearance; total harvest; utter removal"
+      }
+    },
+    "4": {
+      "Noah": {
+        "pt": "Noá (filha de Zelofeade); Noé",
+        "es": "Noá; Noé",
+        "id": "Noa; Nuh",
+        "en": "Noah (daughter of Zelophehad); Noah (patriarch)"
+      },
+      "noah": {
+        "pt": "Noá (filha de Zelofeade); Noé",
+        "es": "Noá; Noé",
+        "id": "Noa; Nuh",
+        "en": "Noah (daughter of Zelophehad); Noah (patriarch)"
+      }
+    },
+    "5": {
+      "Sion": {
+        "pt": "Siom (Hermom); Sião",
+        "es": "Sión (Hermón); Sion",
+        "id": "Sion (Hermon); Sion",
+        "en": "Sion (Mount Hermon); Zion"
+      },
+      "sion": {
+        "pt": "Siom (Hermom); Sião",
+        "es": "Sión (Hermón); Sion",
+        "id": "Sion (Hermon); Sion",
+        "en": "Sion (Mount Hermon); Zion"
+      }
+    },
+    "6": {
+      "Iron": {
+        "pt": "Irom (cidade em Naftali); ferro",
+        "es": "Irón (ciudad); hierro",
+        "id": "Yiron (kota); besi",
+        "en": "Iron (city in Naphtali); iron",
+        "pos": "PROPN/NOUN"
+      },
+      "iron": {
+        "pt": "ferro; Irom (cidade em Naftali)",
+        "es": "hierro; Irón",
+        "id": "besi; Yiron",
+        "en": "iron; Iron (city in Naphtali)"
+      }
+    },
+    "8": {
+      "Ram": {
+        "pt": "Rão (Arão, filho de Esrom); carneiro",
+        "es": "Ram (hijo de Hezrón); carnero",
+        "id": "Ram (anak Hezron); domba jantan",
+        "en": "Ram (son of Hezron); ram",
+        "pos": "PROPN/NOUN"
+      }
+    },
+    "9": {
+      "kick": {
+        "pt": "dar coices; escoicear; desprezar",
+        "es": "dar coces; patear; despreciar",
+        "id": "menendang; menginjak-injak; memandang hina",
+        "en": "kick at; spurn; despise"
+      }
+    },
+    "10": {
+      "Sheba": {
+        "pt": "Seba (filho de Bicri); Sabá",
+        "es": "Seba (hijo de Bicri); Sabá",
+        "id": "Syeba",
+        "en": "Sheba (son of Bichri); Sheba"
+      },
+      "sheba": {
+        "pt": "Seba (filho de Bicri); Sabá",
+        "es": "Seba; Sabá",
+        "id": "Syeba",
+        "en": "Sheba (son of Bichri); Sheba"
+      }
+    },
+    "11": {
+      "lover": {
+        "pt": "amigo; aliado; amante",
+        "es": "amigo; aliado; amante",
+        "id": "sahabat; kekasih",
+        "en": "friend; ally; lover"
+      }
+    },
+    "12": {
+      "changes": {
+        "pt": "mudas (de roupa); trocas; mudanças",
+        "es": "mudas (de ropa); cambios",
+        "id": "persalinan (pakaian); perubahan",
+        "en": "changes (of garments); alterations"
+      }
+    },
+    "13": {
+      "Malcham": {
+        "pt": "Malcã (filho de Saaraim); Milcom",
+        "es": "Malcam (hijo de Saharaim); Milcom",
+        "id": "Malkam; Milkom",
+        "en": "Malcham (son of Shaharaim); Milcom"
+      },
+      "malcham": {
+        "pt": "Malcã (filho de Saaraim); Milcom",
+        "es": "Malcam; Milcom",
+        "id": "Malkam; Milkom",
+        "en": "Malcham (son of Shaharaim); Milcom"
+      }
+    },
+    "43": {
+      "drunk": {
+        "pt": "bebido; tomado; embriagado",
+        "es": "bebido; embriagado",
+        "id": "minum; diminum; mabuk",
+        "en": "drunk (past participle of drink); intoxicated",
+        "pos": "VERB/ADJ"
+      }
+    },
+    "44": {
+      "hinder": {
+        "pt": "impedir; estorvar; deter",
+        "es": "impedir; estorbar; detener",
+        "id": "menghalangi; menahan",
+        "en": "hinder; prevent; impede",
+        "pos": "VERB"
+      }
+    },
+    "45": {
+      "boasters": {
+        "pt": "jactanciosos; presunçosos; soberbos",
+        "es": "jactanciosos; fanfarrones",
+        "id": "pembual; sombong",
+        "en": "boasters; braggarts"
+      }
+    },
+    "46": {
+      "bought": {
+        "pt": "comprou; comprado; redimido",
+        "es": "compró; comprado; redimido",
+        "id": "membeli; dibeli; ditebus",
+        "en": "bought; purchased; redeemed",
+        "pos": "VERB"
+      }
+    },
+    "47": {
+      "subtilty": {
+        "pt": "astúcia; ardil; engano",
+        "es": "astucia; engaño; sutileza",
+        "id": "kelicikan; tipu daya",
+        "en": "craftiness; deceit; cunning; subtlety"
+      }
+    },
+    "49": {
+      "rooted": {
+        "pt": "enraizado; arraigado",
+        "es": "arraigado; enraizado",
+        "id": "berakar",
+        "en": "rooted; deeply established",
+        "pos": "ADJ/VERB"
+      }
+    },
+    "51": {
+      "translated": {
+        "pt": "transportou; trasladou; transferiu",
+        "es": "trasladó; transfirió",
+        "id": "memindahkan",
+        "en": "transferred; conveyed; translated"
+      }
+    },
+    "53": {
+      "letteth": {
+        "pt": "detém; retém; impede",
+        "es": "detiene; retiene; impide",
+        "id": "menahan; menghalangi",
+        "en": "restrains; hinders; holds back",
+        "translit": "letteth"
+      }
+    },
+    "54": {
+      "array": {
+        "pt": "veste; adorno; trajes; ordem",
+        "es": "atavío; vestimenta; adorno",
+        "id": "pakaian; perhiasan",
+        "en": "attire; apparel; adornment; array"
+      }
+    },
+    "58": {
+      "fearful": {
+        "pt": "terrível; espantoso; temível; medroso",
+        "es": "terrible; espantoso; temible; temeroso",
+        "id": "mengerikan; dahsyat; takut",
+        "en": "dreadful; terrifying; fearful"
+      },
+      "hang": {
+        "pt": "pendurar; pender; cair; desfalecer",
+        "es": "colgar; pender; caer",
+        "id": "terkulai; menggantung",
+        "en": "hang down; droop; suspend",
+        "translit": "hang"
+      }
+    },
+    "60": {
+      "oversight": {
+        "pt": "supervisão; superintendência; cuidado pastoral",
+        "es": "supervisión; cuidado pastoral",
+        "id": "pengawasan; pemeliharaan rohani",
+        "en": "oversight; superintendence; pastoral care"
+      }
+    },
+    "61": {
+      "sow": {
+        "pt": "porca; semear",
+        "es": "cerda; puerca; sembrar",
+        "id": "babi betina; menabur",
+        "en": "female pig; sow; to sow seed",
+        "pos": "NOUN/VERB"
+      }
+    },
+    "63": {
+      "speed": {
+        "pt": "saudar; desejar êxito; bom êxito; rapidez",
+        "es": "saludar; desear buen éxito; prosperidad; prisa",
+        "id": "memberi salam; keberhasilan; kecepatan",
+        "en": "good speed; Godspeed; success; haste"
+      }
+    },
+    "66": {
+      "hurt": {
+        "pt": "fazer mal; prejudicar; ferir; dano",
+        "es": "hacer daño; perjudicar; herir; daño",
+        "id": "merusak; melukai; celaka",
+        "en": "harm; hurt; injure; injury"
+      },
+      "overcame": {
+        "pt": "venceu",
+        "es": "venció",
+        "id": "mengalahkan",
+        "en": "overcame"
+      },
+      "miserable": {
+        "pt": "miserável; desgraçado",
+        "es": "miserable; desdichado",
+        "id": "malang; sengsara",
+        "en": "miserable; wretched"
+      }
+    }
+  }
+}
