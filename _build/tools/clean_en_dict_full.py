@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Clean and normalize bible-data/dict/en/*.json for OT 1..13 and NT 40..66.
+"""Clean and normalize bible-data/dict/en/*.json for OT 1..17 and NT 40..66.
 
 Idempotent, reusable script supporting --dry-run (default) and --apply.
 Loads explicit overrides from _build/tools/en_dict_overrides.json.
-Does NOT modify bolls/KJV/.
+Does NOT modify bolls/KJV/ or dict/en/35.json.
 """
 from __future__ import annotations
 
@@ -20,7 +20,7 @@ DICT_DIR = os.path.join(ROOT_DIR, "dict", "en")
 KJV_DIR = os.path.join(ROOT_DIR, "bolls", "KJV")
 OVERRIDES_PATH = os.path.join(SCRIPT_DIR, "en_dict_overrides.json")
 
-TARGET_BOOKS = list(range(1, 14)) + list(range(40, 67))
+TARGET_BOOKS = list(range(1, 18)) + list(range(40, 67))
 
 HTML_TAG_RE = re.compile(r"<[^>]+>")
 WORD_RE = re.compile(r"[A-Za-z][A-Za-z'’\-]*")
@@ -32,12 +32,13 @@ FORCE_TRANSLIT_MATCH_KEY = {
     "desired", "goats", "watching", "respected", "increased", "letteth",
     "hang", "she", "not", "verily", "whence", "pay", "whereupon",
     "wheresoever", "casting", "even", "set", "art", "so", "nothing",
-    "ought", "hinder", "he",
+    "ought", "hinder", "he", "offering", "overthrown", "flowed",
 }
 
 # Capitalized duplicate keys that are clearly non-proper junk when lowercase exists.
 DUP_CAP_ALWAYS_DROP = {
-    "Gr", "Heb", "HE", "Ghost",
+    "Gr", "Heb", "HE", "Ghost", "LORD", "LORD'S",
+    "Sorrowful", "Seeing", "Fear", "Taken", "Rule", "Labour", "Desire",
 }
 
 
@@ -59,9 +60,14 @@ def load_kjv_tokens(book: int) -> tuple[set[str], set[str], set[str]]:
 
     pattern = os.path.join(KJV_DIR, str(book), "*.json")
     for path in glob.glob(pattern):
+        ch_num = os.path.splitext(os.path.basename(path))[0]
+        is_esther_ch10 = (book == 17 and ch_num.isdigit() and int(ch_num) == 10)
         with open(path, encoding="utf-8") as f:
             verses = json.load(f)
         for v in verses:
+            # Exclude apocryphal additions in Esther 10:4-13
+            if is_esther_ch10 and int(v.get("verse", 0)) >= 4:
+                continue
             text = HTML_TAG_RE.sub(" ", str(v.get("text", "")))
             text = text.replace("’", "'")
             toks = [m.strip("-'") for m in WORD_RE.findall(text)]
@@ -130,6 +136,8 @@ def process_book(book: int, overrides: dict, apply: bool) -> dict:
     global_patches: list[dict] = overrides.get("global_gloss_patches", [])
     book_ov: dict[str, dict] = overrides.get("book_overrides", {}).get(str(book), {})
     protected_lower = {k.lower() for k in book_ov.keys()}
+    if book == 1:
+        protected_lower.add("birth")
 
     removed_non_kjv = 0
     removed_dup_cap = 0

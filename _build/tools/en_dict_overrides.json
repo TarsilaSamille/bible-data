@@ -1,7 +1,52 @@
 {
   "_meta": {
-    "description": "Explicit EN dictionary overrides covering ERR-839..ERR-901 (OT 1..13, NT 40..66)",
-    "books": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66]
+    "description": "Explicit EN dictionary overrides covering ERR-839..ERR-908 (OT 1..17, NT 40..66; excluding 35)",
+    "books": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66
+    ]
   },
   "global_root_fixes": {
     "leav": "leave",
@@ -15,7 +60,12 @@
     "speeche": "speech",
     "sicknesse": "sickness",
     "prais": "praise",
-    "distresse": "distress"
+    "distresse": "distress",
+    "fled": "flee",
+    "shook": "shake",
+    "despised": "despise",
+    "beaten": "beat",
+    "counselled": "counsel"
   },
   "global_multi_root_collapse": {
     "Lord; lord": "lord",
@@ -60,13 +110,19 @@
       "key": "overcame",
       "if_field": "es",
       "equals": "dominándolos",
-      "set": {"es": "venció", "id": "mengalahkan"}
+      "set": {
+        "es": "venció",
+        "id": "mengalahkan"
+      }
     },
     {
       "key": "miserable",
       "if_field": "es",
       "equals": "molestos",
-      "set": {"es": "miserable; desdichado", "id": "malang; sengsara"}
+      "set": {
+        "es": "miserable; desdichado",
+        "id": "malang; sengsara"
+      }
     },
     {
       "key": "rooted",
@@ -111,6 +167,98 @@
         "id": "membeli; dibeli; ditebus",
         "en": "bought; purchased; redeemed",
         "pos": "VERB"
+      }
+    },
+    {
+      "key": "leaders",
+      "if_field": "id",
+      "equals": "tangga",
+      "set": {
+        "id": "pemimpin"
+      }
+    },
+    {
+      "key": "state",
+      "if_field": "id",
+      "equals": "musim panas",
+      "set": {
+        "id": "keadaan"
+      }
+    },
+    {
+      "key": "kinds",
+      "if_field": "id",
+      "equals": "menantu",
+      "set": {
+        "id": "macam; jenis"
+      }
+    },
+    {
+      "key": "affinity",
+      "if_field": "id",
+      "equals": "menantu",
+      "set": {
+        "id": "perbesanan"
+      }
+    },
+    {
+      "key": "eighteenth",
+      "if_field": "id",
+      "equals": "kesepuluh kedelapan",
+      "set": {
+        "id": "kedelapan belas"
+      }
+    },
+    {
+      "key": "talked",
+      "if_field": "id",
+      "equals": "berfirman",
+      "set": {
+        "id": "berbicara"
+      }
+    },
+    {
+      "key": "debt",
+      "if_field": "id",
+      "equals": "permohonan",
+      "set": {
+        "id": "utang"
+      }
+    },
+    {
+      "key": "cliff",
+      "if_field": "es",
+      "equals": "cuesta de Sis",
+      "set": {
+        "es": "cuesta; precipicio",
+        "id": "pendakian; tebing"
+      }
+    },
+    {
+      "key": "tree",
+      "if_field": "id",
+      "equals": "pohon; kayu salib",
+      "set": {
+        "id": "pohon; kayu"
+      }
+    },
+    {
+      "key": "blue",
+      "if_field": "id",
+      "equals": "biru; kain ungu tua",
+      "set": {
+        "id": "biru; kain biru; benang biru"
+      }
+    },
+    {
+      "key": "whole",
+      "if_field": "pt",
+      "equals": "são; curado; todo; inteiro",
+      "set": {
+        "pt": "todo; inteiro; são; curado",
+        "es": "todo; entero; sano; curado",
+        "id": "seluruh; utuh; sehat; sembuh",
+        "en": "whole; entire; healthy; sound"
       }
     }
   ],
@@ -378,6 +526,419 @@
         "es": "miserable; desdichado",
         "id": "malang; sengsara",
         "en": "miserable; wretched"
+      }
+    },
+    "14": {
+      "grave": {
+        "pt": "gravar; entalhar; sepultura",
+        "es": "grabar; esculpir; sepulcro",
+        "id": "mengukir; memahat; kubur",
+        "en": "engrave; carve; grave",
+        "pos": "VERB/NOUN"
+      },
+      "beaten": {
+        "root": "beat",
+        "pt": "trilhado; batido; espancado",
+        "es": "trillado; batido; golpeado",
+        "id": "ditumbuk; dipukul",
+        "en": "beaten; threshed; struck"
+      },
+      "nails": {
+        "root": "nail",
+        "pt": "pregos; unhas; garras",
+        "es": "clavos; uñas; garras",
+        "id": "paku; kuku",
+        "en": "nails; pegs; claws"
+      },
+      "risen": {
+        "pt": "levantado; erguido; ressuscitado",
+        "es": "levantado; surgido; resucitado",
+        "id": "bangkit; berdiri",
+        "en": "risen; stood up; raised"
+      },
+      "cast": {
+        "pt": "fundir; lançar; atirou; lançado",
+        "es": "fundir; echar; echó; echado",
+        "id": "menuang; melemparkan",
+        "en": "cast (metal); throw"
+      },
+      "handle": {
+        "pt": "manejar; empunhar; tocar",
+        "es": "manejar; empuñar; tocar",
+        "id": "memegang; menggunakan; memainkan",
+        "en": "handle; wield; play"
+      },
+      "praises": {
+        "pt": "louvores; virtudes",
+        "es": "alabanzas; virtudes",
+        "id": "pujian; keunggulan",
+        "en": "praises; excellencies"
+      },
+      "algum": {
+        "pt": "sândalo; madeira de algum",
+        "es": "sándalo; madera de algum",
+        "id": "kayu cendana",
+        "en": "algum wood; sandalwood"
+      },
+      "college": {
+        "pt": "cidade baixa; segundo bairro; colégio",
+        "es": "segundo barrio; ciudad baja",
+        "id": "kota bawah; perkampungan baru",
+        "en": "second quarter; lower city"
+      },
+      "michaiah": {
+        "pt": "Micaía; Micaías",
+        "es": "Micaía; Micaías",
+        "id": "Mikhaya",
+        "en": "Michaiah",
+        "proper": true
+      },
+      "ephrain": {
+        "root": "Ephrain",
+        "translit": "ephrain",
+        "pt": "Efrom; Efraim",
+        "es": "Efrón; Efraín",
+        "id": "Efron",
+        "en": "Ephrain",
+        "proper": true
+      },
+      "shamariah": {
+        "pt": "Semarias",
+        "es": "Semarías",
+        "id": "Semarya",
+        "en": "Shamariah",
+        "proper": true
+      },
+      "chenaanah": {
+        "root": "Chenaanah",
+        "translit": "chenaanah",
+        "pt": "Quenaaná",
+        "es": "Quenaana",
+        "id": "Kenaana",
+        "en": "Chenaanah",
+        "proper": true
+      },
+      "males": {
+        "pt": "varões; homens; machos",
+        "es": "varones; hombres",
+        "id": "laki-laki",
+        "en": "males"
+      },
+      "fastened": {
+        "pt": "preso; fixado; firmou",
+        "es": "sujeto; fijado; fijó",
+        "id": "diikat; dipasang; terpaku",
+        "en": "fastened; fixed; secured"
+      },
+      "attendance": {
+        "pt": "serviço; assistência",
+        "es": "servicio; asistencia",
+        "id": "pelayanan; kehadiran",
+        "en": "service; attendance; waiting"
+      },
+      "cover": {
+        "pt": "cobrir; ocultar",
+        "es": "cubrir; ocultar",
+        "id": "menutupi; menyembunyikan",
+        "en": "cover; hide"
+      },
+      "leaders": {
+        "id": "pemimpin"
+      },
+      "state": {
+        "id": "keadaan"
+      },
+      "kinds": {
+        "id": "macam; jenis"
+      },
+      "affinity": {
+        "id": "perbesanan"
+      },
+      "eighteenth": {
+        "id": "kedelapan belas"
+      },
+      "negligent": {
+        "es": "negligentes; descuidado"
+      },
+      "cliff": {
+        "es": "cuesta; precipicio",
+        "id": "pendakian; tebing"
+      },
+      "talked": {
+        "id": "berbicara"
+      },
+      "oracle": {
+        "id": "ruang maha kudus"
+      },
+      "enjoyed": {
+        "id": "menikmati"
+      },
+      "slings": {
+        "id": "umban"
+      },
+      "counselled": {
+        "root": "counsel",
+        "es": "aconsejó",
+        "id": "menasihati"
+      },
+      "jeuel": {
+        "root": "Jeuel",
+        "en": "Jeuel",
+        "proper": true
+      },
+      "korahites": {
+        "root": "Korahite",
+        "en": "Korahites",
+        "proper": true
+      },
+      "cannot": {
+        "pos": "VERB"
+      },
+      "bethhoron": {
+        "root": "Bethhoron",
+        "translit": "bethhoron",
+        "en": "Beth-horon",
+        "proper": true
+      },
+      "Bethhoron": {
+        "root": "Beth-horon",
+        "translit": "Beth-horon",
+        "en": "Beth-horon",
+        "proper": true
+      }
+    },
+    "15": {
+      "cherub": {
+        "root": "Cherub",
+        "pos": "PROPN",
+        "proper": true,
+        "pt": "Querube (lugar); querubim",
+        "es": "Querub (lugar); querubín",
+        "id": "Kerub (tempat); kerub",
+        "en": "Cherub (place); cherub"
+      },
+      "whole": {
+        "pt": "todo; inteiro; são; curado",
+        "es": "todo; entero; sano; curado",
+        "id": "seluruh; utuh; sehat; sembuh",
+        "en": "whole; entire; healthy; sound"
+      },
+      "charged": {
+        "pt": "encarregou; ordenou; acusou",
+        "es": "encargó; ordenó; acusó",
+        "id": "memerintahkan; menugaskan; menuduh",
+        "en": "charged; commanded; commissioned"
+      },
+      "syrian": {
+        "pt": "sírio; aramaico (língua)",
+        "es": "sirio; arameo (lengua)",
+        "id": "orang Aram; bahasa Aram",
+        "en": "Syrian; Aramaic"
+      },
+      "governor": {
+        "pt": "governador; príncipe; dirigente",
+        "es": "gobernador; príncipe; dirigente",
+        "id": "gubernur; penguasa",
+        "en": "governor; ruler"
+      },
+      "addan": {
+        "es": "Addán",
+        "proper": true
+      },
+      "copper": {
+        "es": "cobre"
+      },
+      "guiltiness": {
+        "es": "culpa"
+      },
+      "praising": {
+        "root": "praise"
+      },
+      "shamlai": {
+        "proper": true
+      },
+      "gershom": {
+        "proper": true
+      },
+      "ebed": {
+        "proper": true
+      },
+      "elamites": {
+        "proper": true
+      }
+    },
+    "16": {
+      "locks": {
+        "pt": "fechaduras; ferrolhos; trancas",
+        "es": "cerraduras; cerrojos; trancas",
+        "id": "grendel; kancing pintu; kunci",
+        "en": "locks of a door; bolts; bars"
+      },
+      "hinder": {
+        "pt": "impedir; deter; atrasar; traseiro",
+        "es": "impedir; estorbar; trasero",
+        "id": "menghalangi; menahan; belakang",
+        "en": "hinder; impede; rear"
+      },
+      "protract": {
+        "pt": "prolongar; adiar",
+        "es": "prolongar; diferir",
+        "id": "memperpanjang; melanjutkan",
+        "en": "protract; prolong",
+        "pos": "VERB"
+      },
+      "sealings": {
+        "pt": "selagem; selamentos",
+        "es": "sellamiento; documentos sellados",
+        "id": "pemeteraian; dokumen bermeterai",
+        "en": "sealings; sealed documents"
+      },
+      "netophathi": {
+        "root": "Netophathi",
+        "translit": "netophathi",
+        "pt": "netofatitas",
+        "es": "netofatitas",
+        "id": "orang Netofa",
+        "en": "Netophathi; Netophathites",
+        "proper": true
+      },
+      "zatthu": {
+        "root": "Zatthu",
+        "translit": "zatthu",
+        "pt": "Zatu",
+        "es": "Zatu",
+        "id": "Zatu",
+        "en": "Zatthu",
+        "proper": true
+      },
+      "chephirah": {
+        "pt": "Quefira",
+        "es": "Quefira",
+        "id": "Kefira",
+        "en": "Chephirah",
+        "proper": true
+      },
+      "keilah": {
+        "pt": "Queila",
+        "es": "Queila",
+        "id": "Kehila",
+        "en": "Keilah",
+        "proper": true
+      },
+      "palace": {
+        "pt": "palácio; fortaleza",
+        "es": "palacio; fortaleza",
+        "id": "istana; benteng",
+        "en": "palace; fortress; citadel"
+      },
+      "ahasai": {
+        "root": "Ahasai",
+        "translit": "ahasai",
+        "pt": "Aazai",
+        "es": "Aazai",
+        "id": "Ahzai",
+        "en": "Ahasai",
+        "proper": true
+      },
+      "debt": {
+        "id": "utang"
+      },
+      "moadiah": {
+        "root": "Moadiah",
+        "translit": "moadiah",
+        "pt": "Moadias",
+        "es": "Moadías",
+        "id": "Moadya",
+        "en": "Moadiah",
+        "proper": true
+      },
+      "melicu": {
+        "root": "Melicu",
+        "translit": "melicu",
+        "pt": "Meliqu",
+        "es": "Melicu",
+        "id": "Meliku",
+        "en": "Melicu",
+        "proper": true
+      },
+      "tree": {
+        "id": "pohon; kayu"
+      },
+      "whole": {
+        "pt": "todo; inteiro; são; curado",
+        "es": "todo; entero; sano; curado",
+        "id": "seluruh; utuh; sehat; sembuh",
+        "en": "whole; entire; healthy; sound"
+      },
+      "clothes": {
+        "root": "clothes"
+      },
+      "armoury": {
+        "root": "armoury"
+      },
+      "hashbadana": {
+        "en": "Hashbadana",
+        "proper": true
+      }
+    },
+    "17": {
+      "posts": {
+        "root": "post",
+        "pt": "correios; mensageiros; umbrais; postes",
+        "es": "correos; mensajeros; postes; jambas",
+        "id": "pesuruh; kurir; tiang-tiang pintu",
+        "en": "couriers; mounted messengers; doorposts"
+      },
+      "deputies": {
+        "pt": "governadores; administradores; procônsules",
+        "es": "gobernadores; administradores",
+        "id": "gubernur; penguasa",
+        "en": "governors; deputies; officials"
+      },
+      "tarshish": {
+        "pt": "Tarsis (príncipe persa)",
+        "es": "Tarsis (príncipe persa)",
+        "id": "Tarsis (pangeran Persia)",
+        "en": "Tarshish (Persian prince)",
+        "proper": true
+      },
+      "chamberlain": {
+        "pt": "camareiro; eunuco; oficial do rei",
+        "es": "camarero; eunuco; oficial del rey",
+        "id": "sida-sida; pegawai istana",
+        "en": "chamberlain; eunuch; royal officer"
+      },
+      "blue": {
+        "id": "biru; kain biru; benang biru"
+      },
+      "tree": {
+        "id": "pohon; kayu"
+      },
+      "whole": {
+        "pt": "todo; inteiro; são; curado",
+        "es": "todo; entero; sano; curado",
+        "id": "seluruh; utuh; sehat; sembuh",
+        "en": "whole; entire; healthy; sound"
+      },
+      "benjamite": {
+        "root": "Benjamite",
+        "translit": "benjamite",
+        "en": "Benjamite",
+        "proper": true
+      },
+      "tebeth": {
+        "root": "Tebeth",
+        "translit": "tebeth",
+        "en": "Tebeth",
+        "proper": true
+      }
+    },
+    "42": {
+      "ninevites": {
+        "root": "Nineveh",
+        "translit": "ninevites",
+        "en": "Ninevites",
+        "proper": true
       }
     }
   }
