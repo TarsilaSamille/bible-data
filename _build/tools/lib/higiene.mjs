@@ -22,6 +22,9 @@ function semPontuacao(lang, chave) {
   return s.replace(/ \([^)]*\)$/, '').replace(BORDA, '');
 }
 const GREGO = /\p{Script=Greek}/u;
+// O russo e o grego vinham com chaves transliteradas ("krovʹ"), em espanhol
+// ("confiesan") ou com número de versículo ("12a"): o texto nunca as procura.
+const FORA_DO_ALFABETO = { grc: /^[^\p{Script=Greek}]+$/u, ru: /\p{Script=Latin}/u };
 const PROPRIO = /PROPN/;
 const METATEXTO = /\s*\((?:proper noun|nome próprio|nombre propio)\)\s*/giu;
 
@@ -69,7 +72,7 @@ export function higienizarLivro(lang, dados) {
       n.semLetra++;
       continue;
     }
-    if (lang !== 'grc' && GREGO.test(chave)) {
+    if ((lang !== 'grc' && GREGO.test(chave)) || FORA_DO_ALFABETO[lang]?.test(chave)) {
       delete dados[chave];
       n.outroAlfabeto++;
       continue;

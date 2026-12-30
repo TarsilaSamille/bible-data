@@ -4,7 +4,7 @@ import { higienizarLivro, transliterarGrego } from './higiene.mjs';
 
 test('tira chave sem letra, pontuação colada e outro alfabeto', () => {
   const d = { 12: { pt: 'x' }, '-': { pt: 'x' }, 'disse-': { pt: 'velha' }, disse: { pt: 'disse' }, 'раз:': { pt: 'vez' }, ὡς: { pt: 'como' } };
-  higienizarLivro('ru', d);
+  higienizarLivro('it', d);
   assert.deepEqual(Object.keys(d).sort(), ['disse', 'раз']);
   assert.equal(d.disse.pt, 'disse');
   assert.equal(d['раз'].pt, 'vez');
@@ -45,4 +45,13 @@ test('duas passadas dão o mesmo resultado', () => {
 test('transliteração do grego', () => {
   for (const [g, t] of [['ἐποίησεν', 'epoiēsen'], ['στερεώματος', 'stereōmatos'], ['ὁδός', 'hodos'], ['ῥῆμα', 'rhēma'], ['ἄγγελος', 'angelos'], ['οὐρανός', 'ouranos'], ['εὑρίσκω', 'heuriskō']])
     assert.equal(transliterarGrego(g), t);
+});
+
+test('russo sem chave em letra latina; grego sem palavra de outra língua nem número de versículo', () => {
+  const ru = { 'krovʹ': { pt: 'sangue' }, кровь: { pt: 'sangue' } };
+  higienizarLivro('ru', ru);
+  assert.deepEqual(Object.keys(ru), ['кровь']);
+  const grc = { confiesan: { pt: 'confessam' }, '12a': { pt: 'versículo' }, '⸀καὶ': { pt: 'e' } };
+  higienizarLivro('grc', grc);
+  assert.deepEqual(Object.keys(grc), ['⸀καὶ']);
 });
