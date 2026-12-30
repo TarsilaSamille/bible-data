@@ -134,6 +134,9 @@ def process_book(book: int, overrides: dict, apply: bool) -> dict:
     global_multi_root: dict[str, str] = overrides.get("global_multi_root_collapse", {})
     not_proper: set[str] = {w.lower() for w in overrides.get("global_not_proper", [])}
     global_patches: list[dict] = overrides.get("global_gloss_patches", [])
+    global_remove: set[str] = set(overrides.get("global_remove_keys", []))
+    book_remove: set[str] = set(overrides.get("book_remove_keys", {}).get(str(book), []))
+    explicit_remove = global_remove | book_remove
     book_ov: dict[str, dict] = overrides.get("book_overrides", {}).get(str(book), {})
     protected_lower = {k.lower() for k in book_ov.keys()}
     if book == 1:
@@ -146,10 +149,12 @@ def process_book(book: int, overrides: dict, apply: bool) -> dict:
     fixed_proper = 0
     applied_overrides = 0
 
-    # Step 1: prune non-KJV junk entries
+    # Step 1: prune non-KJV junk entries and explicitly removed keys
     kept: dict[str, dict] = {}
     for k, entry in data.items():
-        if k.lower() in protected_lower or is_kjv_token(k, orig_toks, low_toks, extra_toks):
+        if k in explicit_remove:
+            removed_non_kjv += 1
+        elif k.lower() in protected_lower or is_kjv_token(k, orig_toks, low_toks, extra_toks):
             kept[k] = entry
         else:
             removed_non_kjv += 1
@@ -183,7 +188,7 @@ def process_book(book: int, overrides: dict, apply: bool) -> dict:
         kl = k.lower()
 
         # 3a. proper flag cleanup for explicitly reported common words
-        if kl in not_proper:
+        if kl in not_proper and not (k in book_ov and book_ov[k].get("proper") is True):
             dirty_p = False
             if entry.get("proper") is True:
                 del entry["proper"]
@@ -242,7 +247,11 @@ def process_book(book: int, overrides: dict, apply: bool) -> dict:
         if matched:
             dirty = False
             for f_name, f_val in patch.get("set", {}).items():
-                if entry.get(f_name) != f_val:
+                if f_val is None:
+                    if f_name in entry:
+                        del entry[f_name]
+                        dirty = True
+                elif entry.get(f_name) != f_val:
                     entry[f_name] = f_val
                     dirty = True
             if dirty:
@@ -255,7 +264,11 @@ def process_book(book: int, overrides: dict, apply: bool) -> dict:
         entry = final_data[ok]
         dirty = False
         for f_name, f_val in fields.items():
-            if entry.get(f_name) != f_val:
+            if f_val is None:
+                if f_name in entry:
+                    del entry[f_name]
+                    dirty = True
+            elif entry.get(f_name) != f_val:
                 entry[f_name] = f_val
                 dirty = True
         if dirty:

@@ -65,7 +65,32 @@
     "shook": "shake",
     "despised": "despise",
     "beaten": "beat",
-    "counselled": "counsel"
+    "counselled": "counsel",
+    "grew": "grow",
+    "menservants": "manservant",
+    "menservant": "manservant",
+    "sheaves": "sheaf",
+    "sheave": "sheaf",
+    "kinsmen": "kinsman",
+    "cakes": "cake",
+    "slingers": "slinger",
+    "threw": "throw",
+    "vomiteth": "vomit",
+    "executedst": "execute",
+    "forgot": "forget",
+    "feasts": "feast",
+    "coupleth": "couple",
+    "abusers": "abuser",
+    "imputing": "impute",
+    "approving": "approve",
+    "providing": "provide",
+    "descendeth": "descend",
+    "converteth": "convert",
+    "exerciseth": "exercise",
+    "overcame": "overcome",
+    "angels": "angel",
+    "nails": "nail",
+    "withs": "with"
   },
   "global_multi_root_collapse": {
     "Lord; lord": "lord",
@@ -260,6 +285,125 @@
         "id": "seluruh; utuh; sehat; sembuh",
         "en": "whole; entire; healthy; sound"
       }
+    },
+    {
+      "key": "there",
+      "if_field": "en",
+      "contains": "existential there",
+      "set": {
+        "en": "there"
+      }
+    },
+    {
+      "key": "flowers",
+      "if_field": "en",
+      "contains": "menses",
+      "set": {
+        "en": "flowers; blossoms",
+        "pt": "flores; floradas",
+        "es": "flores; floraciones",
+        "id": "bunga-bunga"
+      }
+    },
+    {
+      "key": "flowers",
+      "if_field": "id",
+      "contains": "haid",
+      "set": {
+        "en": "flowers; blossoms",
+        "pt": "flores; floradas",
+        "es": "flores; floraciones",
+        "id": "bunga-bunga"
+      }
+    },
+    {
+      "key": "cannot",
+      "if_field": "pos",
+      "equals": "AUX+PART",
+      "set": {
+        "pos": "AUX"
+      }
+    },
+    {
+      "key": "receive",
+      "if_field": "id",
+      "equals": "mendapat",
+      "set": {
+        "id": "menerima"
+      }
+    },
+    {
+      "key": "pursue",
+      "if_field": "id",
+      "equals": "menganiaya",
+      "set": {
+        "id": "mengejar"
+      }
+    },
+    {
+      "key": "forest",
+      "if_field": "id",
+      "equals": "lompatan",
+      "set": {
+        "id": "hutan"
+      }
+    },
+    {
+      "key": "snuffdishes",
+      "if_field": "pt",
+      "contains": "cinzeiros",
+      "set": {
+        "pt": "apagadores; bandejas de cinza",
+        "es": "despabiladeras; ceniceros",
+        "id": "sepit; wadah dupa",
+        "en": "snuffdishes; ash pans"
+      }
+    },
+    {
+      "key": "signs",
+      "if_field": "es",
+      "equals": "gestos",
+      "set": {
+        "es": "señales"
+      }
+    },
+    {
+      "key": "tokens",
+      "if_field": "es",
+      "equals": "gestos",
+      "set": {
+        "es": "señales"
+      }
+    },
+    {
+      "key": "world",
+      "if_field": "es",
+      "equals": "mundo habitado; mundo",
+      "set": {
+        "es": "mundo"
+      }
+    },
+    {
+      "key": "point",
+      "if_field": "pt",
+      "equals": "ponta; estilete; apontar",
+      "set": {
+        "pt": "ponto; ponta; à beira de",
+        "es": "punto; punta",
+        "id": "titik; ujung",
+        "en": "point; tip"
+      }
+    },
+    {
+      "key": "taste",
+      "if_field": "pt",
+      "equals": "gosto; sabor; discernimento",
+      "set": {
+        "pt": "provar; experimentar; gosto; sabor",
+        "es": "probar; experimentar; gusto; sabor",
+        "id": "mengecap; merasakan; rasa",
+        "en": "taste; experience; flavor"
+      }
     }
   ],
   "book_overrides": {
@@ -269,6 +413,80 @@
         "es": "ley; (en compuesto: nuera, suegro/a)",
         "id": "hukum; (dalam gabungan: menantu perempuan, mertua)",
         "en": "law; (in compounds: daughter-in-law, parent-in-law)"
+      },
+      "rosh": {
+        "root": "Rosh",
+        "translit": "Rosh",
+        "pos": "PROPN",
+        "proper": true,
+        "pt": "Rôs",
+        "es": "Ros",
+        "id": "Rosy",
+        "en": "Rosh"
+      },
+      "hardly": {
+        "pt": "duramente; asperamente; dificilmente",
+        "es": "duramente; ásperamente; difícilmente",
+        "id": "dengan keras; sukar sekali",
+        "en": "harshly; with difficulty; hardly"
+      },
+      "surety": {
+        "pt": "certeza; fiador; garantia",
+        "es": "certeza; fiador; garantía",
+        "id": "kepastian; jaminan; penjamin",
+        "en": "certainty; guarantor; surety"
+      },
+      "Zohar": {
+        "proper": true,
+        "pt": "Zoar; Sohar",
+        "es": "Zohar; Zoar",
+        "id": "Zohar",
+        "en": "Zohar"
+      },
+      "zohar": {
+        "proper": true,
+        "translit": "zohar",
+        "pt": "Zoar; Sohar",
+        "es": "Zohar; Zoar",
+        "id": "Zohar",
+        "en": "Zohar"
+      },
+      "state": {
+        "id": "keadaan"
+      },
+      "sustained": {
+        "id": "memelihara; menopang"
+      },
+      "pursue": {
+        "id": "mengejar"
+      },
+      "integrity": {
+        "id": "ketulusan"
+      },
+      "Job": {
+        "proper": true,
+        "id": "Ayub; Yob"
+      },
+      "grew": {
+        "root": "grow"
+      },
+      "menservants": {
+        "root": "manservant"
+      },
+      "sheaves": {
+        "root": "sheaf"
+      },
+      "hiddekel": {
+        "proper": true
+      },
+      "tidal": {
+        "proper": true
+      },
+      "emims": {
+        "proper": true
+      },
+      "sered": {
+        "proper": true
       }
     },
     "2": {
@@ -277,6 +495,62 @@
         "es": "estacas; clavijas; alfileres",
         "id": "patok; paku kemah",
         "en": "tent pegs; stakes; pins"
+      },
+      "snuffdishes": {
+        "pt": "apagadores; despabiladores",
+        "es": "despabiladeras; ceniceros",
+        "id": "sepit; penadah abu",
+        "en": "snuffdishes; firepans"
+      },
+      "shaft": {
+        "pt": "haste; pedestal; flecha",
+        "es": "asta; fuste; flecha",
+        "id": "batang; alas; anak panah",
+        "en": "shaft; stem; pedestal"
+      },
+      "lighted": {
+        "pt": "acendeu; desceu; apeou",
+        "es": "encendió; se apeó; descendió",
+        "id": "menyalakan; turun",
+        "en": "lit; kindled; alighted"
+      },
+      "loops": {
+        "pt": "laçadas; presilhas",
+        "es": "lazadas; presillas",
+        "id": "tali jerat; kaitan",
+        "en": "loops"
+      },
+      "flowers": {
+        "en": "flowers; blossoms",
+        "pt": "flores; floradas",
+        "es": "flores; floraciones",
+        "id": "bunga-bunga"
+      },
+      "grate": {
+        "pt": "crivo; grelha; grade",
+        "es": "rejilla; enrejado",
+        "id": "kisi-kisi; jeruji",
+        "en": "grate; grating"
+      },
+      "hearted": {
+        "pt": "de coração",
+        "es": "de corazón",
+        "id": "hati; berhati",
+        "en": "hearted"
+      },
+      "diamond": {
+        "id": "intan; berlian"
+      },
+      "topaz": {
+        "id": "topas"
+      },
+      "coupleth": {
+        "root": "couple",
+        "es": "une; acopla",
+        "id": "menyambungkan; merangkaikan"
+      },
+      "cannot": {
+        "pos": "AUX"
       }
     },
     "3": {
@@ -285,6 +559,67 @@
         "es": "siega total; limpia completa; exterminio",
         "id": "menuai sampai habis; membersihkan sama sekali",
         "en": "clean clearance; total harvest; utter removal"
+      },
+      "parched": {
+        "pt": "tostado; torrado; ressequido",
+        "es": "tostado; reseco",
+        "id": "panggang; kering; sangrai",
+        "en": "parched; roasted; dried"
+      },
+      "beaten": {
+        "root": "beat",
+        "pt": "moído; batido; espancado",
+        "es": "molido; batido; golpeado",
+        "id": "ditumbuk; dipukul",
+        "en": "beaten; pounded; struck"
+      },
+      "playing": {
+        "pt": "prostituindo-se (playing the whore); brincando",
+        "es": "prostituyéndose; jugando",
+        "id": "bersundal; bermain",
+        "en": "playing; engaging in"
+      },
+      "pine": {
+        "pt": "definhar; pinheiro",
+        "es": "consumirse; pino",
+        "id": "merana; pohon pinus",
+        "en": "waste away; pine tree"
+      },
+      "estimation": {
+        "pt": "avaliação; valor; estimação",
+        "es": "valoración; estimación",
+        "id": "penilaian; taksiran",
+        "en": "valuation; estimation"
+      },
+      "feasts": {
+        "root": "feast",
+        "pt": "festas; solenidades; banquetes",
+        "es": "fiestas; solemnidades; banquetes",
+        "id": "hari raya; pesta; perjamuan",
+        "en": "feasts; appointed festivals"
+      },
+      "dibri": {
+        "root": "Dibri",
+        "translit": "dibri",
+        "proper": true,
+        "pt": "Dibri",
+        "es": "Dibri",
+        "id": "Dibri",
+        "en": "Dibri"
+      },
+      "chase": {
+        "id": "mengejar"
+      },
+      "aunt": {
+        "es": "tía",
+        "id": "bibi"
+      },
+      "cannot": {
+        "pos": "AUX"
+      },
+      "vomiteth": {
+        "root": "vomit",
+        "es": "vomita"
       }
     },
     "4": {
@@ -292,13 +627,89 @@
         "pt": "Noá (filha de Zelofeade); Noé",
         "es": "Noá; Noé",
         "id": "Noa; Nuh",
-        "en": "Noah (daughter of Zelophehad); Noah (patriarch)"
+        "en": "Noah (daughter of Zelophehad); Noah (patriarch)",
+        "proper": true
       },
       "noah": {
         "pt": "Noá (filha de Zelofeade); Noé",
         "es": "Noá; Noé",
         "id": "Noa; Nuh",
-        "en": "Noah (daughter of Zelophehad); Noah (patriarch)"
+        "en": "Noah (daughter of Zelophehad); Noah (patriarch)",
+        "proper": true
+      },
+      "Sarah": {
+        "proper": true,
+        "pt": "Sera; Sara",
+        "es": "Sera; Sara",
+        "id": "Serah; Sara",
+        "en": "Sarah; Serah"
+      },
+      "sarah": {
+        "proper": true,
+        "pt": "Sera; Sara",
+        "es": "Sera; Sara",
+        "id": "Serah; Sara",
+        "en": "Sarah; Serah"
+      },
+      "tarah": {
+        "proper": true,
+        "pt": "Tera",
+        "es": "Tera",
+        "id": "Terah",
+        "en": "Tarah; Terah"
+      },
+      "michael": {
+        "proper": true,
+        "pt": "Micael; Miguel",
+        "es": "Micael; Miguel",
+        "id": "Mikhael",
+        "en": "Michael"
+      },
+      "ahiram": {
+        "proper": true,
+        "pt": "Airã",
+        "es": "Ahiram",
+        "id": "Ahiram",
+        "en": "Ahiram"
+      },
+      "Nethaneel": {
+        "proper": true,
+        "pt": "Netanel",
+        "es": "Natanael",
+        "id": "Netaneel",
+        "en": "Nethaneel; Nethanel"
+      },
+      "jesuites": {
+        "root": "Jesuite",
+        "proper": true,
+        "pt": "jisvitas",
+        "es": "jesuitas; jisvitas",
+        "id": "orang Yiswi",
+        "en": "Jesuites"
+      },
+      "snuffdishes": {
+        "pt": "apagadores; bandeja de cinza",
+        "es": "despabiladeras; ceniceros",
+        "id": "sepit; wadah dupa",
+        "en": "snuffdishes; firepans"
+      },
+      "direction": {
+        "es": "dirección"
+      },
+      "iim": {
+        "root": "Iim",
+        "proper": true,
+        "pt": "Iim",
+        "es": "Iim",
+        "id": "Iim",
+        "en": "Iim"
+      },
+      "mixt": {
+        "root": "mix",
+        "en": "mixed; mingled"
+      },
+      "lign": {
+        "pos": "NOUN"
       }
     },
     "5": {
@@ -313,6 +724,52 @@
         "es": "Sión (Hermón); Sion",
         "id": "Sion (Hermon); Sion",
         "en": "Sion (Mount Hermon); Zion"
+      },
+      "bethpeor": {
+        "root": "Bethpeor",
+        "proper": true,
+        "pt": "Bete-Peor",
+        "es": "Bet-peor",
+        "id": "Bet-Peor",
+        "en": "Bethpeor"
+      },
+      "lot": {
+        "pt": "Ló; sorte; lote; porção",
+        "es": "Lot; suerte; porción",
+        "id": "Lot; undi; bagian",
+        "en": "Lot; lot; portion"
+      },
+      "kicked": {
+        "pt": "deu coices; recalcitrou",
+        "es": "dio coces; pateó",
+        "id": "menendang; memberontak",
+        "en": "kicked"
+      },
+      "plea": {
+        "pt": "causa; pleito; apelo",
+        "es": "causa; litigio; pleito",
+        "id": "perkara; pendakwaan",
+        "en": "plea; lawsuit"
+      },
+      "witch": {
+        "pt": "feiticeiro; bruxa",
+        "es": "hechicero; bruja",
+        "id": "ahli sihir; tukang sihir",
+        "en": "witch; sorcerer"
+      },
+      "tokens": {
+        "es": "señales"
+      },
+      "pygarg": {
+        "id": "kijang; antílope"
+      },
+      "emims": {
+        "proper": true
+      },
+      "forgot": {
+        "root": "forget",
+        "es": "olvidó; olvides",
+        "id": "lupa; melupakan"
       }
     },
     "6": {
@@ -321,13 +778,98 @@
         "es": "Irón (ciudad); hierro",
         "id": "Yiron (kota); besi",
         "en": "Iron (city in Naphtali); iron",
-        "pos": "PROPN/NOUN"
+        "pos": "PROPN/NOUN",
+        "root": "Iron",
+        "translit": "Iron",
+        "proper": true
       },
       "iron": {
         "pt": "ferro; Irom (cidade em Naftali)",
         "es": "hierro; Irón",
         "id": "besi; Yiron",
         "en": "iron; Iron (city in Naphtali)"
+      },
+      "adam": {
+        "proper": true,
+        "pt": "Adã; Adão",
+        "es": "Adam; Adán",
+        "id": "Adam",
+        "en": "Adam"
+      },
+      "sheba": {
+        "proper": true,
+        "pt": "Seba; Sabá",
+        "es": "Seba; Sabá",
+        "id": "Syeba",
+        "en": "Sheba"
+      },
+      "cain": {
+        "proper": true,
+        "pt": "Caim (cidade)",
+        "es": "Caín",
+        "id": "Kain",
+        "en": "Cain"
+      },
+      "ed": {
+        "proper": true,
+        "pt": "Ede",
+        "es": "Ed",
+        "id": "Ed",
+        "en": "Ed"
+      },
+      "iim": {
+        "root": "Iim",
+        "proper": true,
+        "pt": "Iim",
+        "es": "Iim",
+        "id": "Iim",
+        "en": "Iim"
+      },
+      "gazathites": {
+        "root": "Gazathite",
+        "proper": true,
+        "pt": "gazeus",
+        "es": "gaceos",
+        "id": "orang Gaza",
+        "en": "Gazathites"
+      },
+      "lasharon": {
+        "root": "Lasharon",
+        "proper": true,
+        "pt": "Lasarom",
+        "es": "Lasarón",
+        "id": "Lasaron",
+        "en": "Lasharon"
+      },
+      "anab": {
+        "root": "Anab",
+        "proper": true,
+        "pt": "Anabe",
+        "es": "Anab",
+        "id": "Anab",
+        "en": "Anab"
+      },
+      "bethpeor": {
+        "root": "Bethpeor",
+        "proper": true,
+        "pt": "Bete-Peor",
+        "es": "Bet-peor",
+        "id": "Bet-Peor",
+        "en": "Bethpeor"
+      },
+      "keilah": {
+        "proper": true,
+        "pt": "Queila",
+        "es": "Keila",
+        "id": "Kehila",
+        "en": "Keilah"
+      },
+      "ark": {
+        "id": "tabut"
+      },
+      "passover": {
+        "proper": true,
+        "pos": "PROPN"
       }
     },
     "8": {
@@ -337,6 +879,42 @@
         "id": "Ram (anak Hezron); domba jantan",
         "en": "Ram (son of Hezron); ram",
         "pos": "PROPN/NOUN"
+      },
+      "ram": {
+        "pt": "Rão; carneiro",
+        "es": "Ram; carnero",
+        "id": "Ram; domba jantan",
+        "en": "Ram; ram"
+      },
+      "risen": {
+        "pt": "levantado; erguido",
+        "es": "levantado",
+        "id": "bangkit; bangun",
+        "en": "risen; arisen"
+      },
+      "skirt": {
+        "pt": "aba do manto; orla; bainha",
+        "es": "manto; borde; orla",
+        "id": "punca jubah; tepi",
+        "en": "skirt; corner of garment; hem"
+      },
+      "sheaves": {
+        "root": "sheaf"
+      },
+      "kinsmen": {
+        "root": "kinsman"
+      },
+      "Pharez": {
+        "proper": true
+      },
+      "Amminadab": {
+        "proper": true
+      },
+      "Nahshon": {
+        "proper": true
+      },
+      "Hezron": {
+        "proper": true
       }
     },
     "9": {
@@ -345,6 +923,71 @@
         "es": "dar coces; patear; despreciar",
         "id": "menendang; menginjak-injak; memandang hina",
         "en": "kick at; spurn; despise"
+      },
+      "saul": {
+        "proper": true,
+        "pt": "Saul",
+        "es": "Saúl",
+        "id": "Saul",
+        "en": "Saul"
+      },
+      "saul's": {
+        "pos": "PROPN",
+        "proper": true,
+        "pt": "de Saul",
+        "es": "de Saúl",
+        "id": "milik Saul",
+        "en": "Saul's"
+      },
+      "lightly": {
+        "pt": "desprezado; em pouca conta; levemente",
+        "es": "en poco; ligeramente",
+        "id": "dengan enteng; ringan",
+        "en": "lightly; of little account"
+      },
+      "coulter": {
+        "pt": "sega; relha de arado",
+        "es": "reja de arado",
+        "id": "mata bajak",
+        "en": "coulter; plowshare"
+      },
+      "ephesdammim": {
+        "root": "Ephesdammim",
+        "proper": true,
+        "pt": "Efes-Damim",
+        "es": "Efes-damim",
+        "id": "Efes-Damim",
+        "en": "Ephesdammim"
+      },
+      "eshtemoa": {
+        "proper": true,
+        "pt": "Estemoa",
+        "es": "Estemoa",
+        "id": "Esytemoa",
+        "en": "Eshtemoa"
+      },
+      "axes": {
+        "id": "kapak"
+      },
+      "debt": {
+        "id": "utang"
+      },
+      "forest": {
+        "id": "hutan"
+      },
+      "acre": {
+        "es": "acre; yugada",
+        "id": "ekar"
+      },
+      "bundle": {
+        "id": "bungkusan"
+      },
+      "cakes": {
+        "root": "cake"
+      },
+      "executedst": {
+        "root": "execute",
+        "es": "ejecutaste"
       }
     },
     "10": {
@@ -352,13 +995,100 @@
         "pt": "Seba (filho de Bicri); Sabá",
         "es": "Seba (hijo de Bicri); Sabá",
         "id": "Syeba",
-        "en": "Sheba (son of Bichri); Sheba"
+        "en": "Sheba (son of Bichri); Sheba",
+        "proper": true
       },
       "sheba": {
         "pt": "Seba (filho de Bicri); Sabá",
         "es": "Seba; Sabá",
         "id": "Syeba",
         "en": "Sheba (son of Bichri); Sheba"
+      },
+      "agee": {
+        "proper": true,
+        "pt": "Agé",
+        "es": "Agé",
+        "id": "Agee",
+        "en": "Agee"
+      },
+      "zalmon": {
+        "proper": true,
+        "pt": "Zalmom",
+        "es": "Zalmón",
+        "id": "Zalmon",
+        "en": "Zalmon"
+      },
+      "Ashurites": {
+        "proper": true,
+        "pt": "assuritas",
+        "es": "asuritas",
+        "id": "orang Asyur",
+        "en": "Ashurites"
+      },
+      "gittite": {
+        "proper": true,
+        "pt": "geteu",
+        "es": "geteo",
+        "id": "orang Gat",
+        "en": "Gittite"
+      },
+      "Gittite": {
+        "proper": true,
+        "pt": "geteu",
+        "es": "geteo",
+        "id": "orang Gat",
+        "en": "Gittite"
+      },
+      "amnon": {
+        "proper": true,
+        "pt": "Amnom",
+        "es": "Amnón",
+        "id": "Amnon",
+        "en": "Amnon"
+      },
+      "Amnon": {
+        "proper": true,
+        "pt": "Amnom",
+        "es": "Amnón",
+        "id": "Amnon",
+        "en": "Amnon"
+      },
+      "suit": {
+        "pt": "petição; causa; pleito",
+        "es": "petición; pleito; causa",
+        "id": "permohonan; perkara",
+        "en": "suit; petition; case"
+      },
+      "health": {
+        "pt": "saúde; paz; bem-estar",
+        "es": "salud; paz; bienestar",
+        "id": "kesehatan; kesejahteraan",
+        "en": "health; well-being"
+      },
+      "bank": {
+        "pt": "rampa de cerco; terrapleno; margem",
+        "es": "terraplén; rampa de asedio; orilla",
+        "id": "tanggul pengepungan; tepi",
+        "en": "siege ramp; embankment; bank"
+      },
+      "tare": {
+        "pt": "rasgou; despedaçou",
+        "es": "rasgó; desgarró",
+        "id": "mengoyak; mengoyakkan",
+        "en": "tore; rent"
+      },
+      "oracle": {
+        "pt": "oráculo; palavra; santuário interior",
+        "es": "oráculo; palabra; santuario interior",
+        "id": "firman; ruang maha kudus",
+        "en": "oracle; inner sanctuary"
+      },
+      "abel": {
+        "proper": true,
+        "id": "Abel"
+      },
+      "recorder": {
+        "id": "panitera; pencatat sejarah"
       }
     },
     "11": {
@@ -367,6 +1097,57 @@
         "es": "amigo; aliado; amante",
         "id": "sahabat; kekasih",
         "en": "friend; ally; lover"
+      },
+      "flowers": {
+        "en": "flowers; blossoms",
+        "pt": "flores; floradas",
+        "es": "flores; floraciones",
+        "id": "bunga-bunga"
+      },
+      "yearned": {
+        "pt": "comoveram-se; ansiou",
+        "es": "se conmovieron",
+        "id": "belas kasihan",
+        "en": "yearned; was moved"
+      },
+      "casting": {
+        "pt": "fundição; lançando",
+        "es": "fundición; lanzando",
+        "id": "tuangan; melemparkan",
+        "en": "casting; molding"
+      },
+      "deputy": {
+        "en": "deputy; governor",
+        "pt": "governador; intendente",
+        "es": "gobernador; intendente",
+        "id": "gubernur; wakil",
+        "pos": "NOUN"
+      },
+      "rehoboam": {
+        "proper": true,
+        "pt": "Roboão",
+        "es": "Roboam",
+        "id": "Rehoboam",
+        "en": "Rehoboam"
+      },
+      "cabul": {
+        "proper": true,
+        "id": "Kabul"
+      },
+      "forest": {
+        "id": "hutan"
+      },
+      "petition": {
+        "id": "permohonan"
+      },
+      "knops": {
+        "id": "buah labu; tombol hiasan"
+      },
+      "eighteenth": {
+        "id": "kedelapan belas"
+      },
+      "affinity": {
+        "id": "perbesanan"
       }
     },
     "12": {
@@ -375,6 +1156,67 @@
         "es": "mudas (de ropa); cambios",
         "id": "persalinan (pakaian); perubahan",
         "en": "changes (of garments); alterations"
+      },
+      "played": {
+        "pt": "tocou; agiu; portou-se",
+        "es": "tocó; actuó",
+        "id": "memainkan; berlaku",
+        "en": "played; acted"
+      },
+      "college": {
+        "pt": "segundo bairro; colégio",
+        "es": "segundo barrio; colegio",
+        "id": "perkampungan baru",
+        "en": "second quarter; college"
+      },
+      "box": {
+        "pt": "vaso; frasco; caixa",
+        "es": "frasco; vaso; caja",
+        "id": "buli-buli; kotak",
+        "en": "flask; vial; box"
+      },
+      "Tartan": {
+        "proper": true,
+        "pt": "Tartã (comandante-chefe)",
+        "es": "Tartán (comandante en jefe)",
+        "id": "Panglima; Tartan",
+        "en": "Tartan (commander-in-chief)"
+      },
+      "Rabsaris": {
+        "proper": true,
+        "pt": "Rabe-Saris (chefe dos eunucos)",
+        "es": "Rabsaris (jefe de eunucos)",
+        "id": "Kepala Pegawai; Rabsaris",
+        "en": "Rabsaris (chief officer)"
+      },
+      "Rabshakeh": {
+        "proper": true,
+        "pt": "Rabsaqué (copeiro-mor)",
+        "es": "Rabsaces (copero mayor)",
+        "id": "Juru Minuman Agung; Rabsakhe",
+        "en": "Rabshakeh (chief cupbearer)"
+      },
+      "Nehushtan": {
+        "proper": true,
+        "pt": "Neustã",
+        "es": "Nehustán",
+        "id": "Nehustan",
+        "en": "Nehushtan"
+      },
+      "threw": {
+        "root": "throw",
+        "id": "melemparkan"
+      },
+      "debt": {
+        "id": "utang"
+      },
+      "slingers": {
+        "root": "slinger",
+        "es": "honderos",
+        "id": "pengumban"
+      },
+      "exacted": {
+        "id": "memungut"
       }
     },
     "13": {
@@ -382,13 +1224,79 @@
         "pt": "Malcã (filho de Saaraim); Milcom",
         "es": "Malcam (hijo de Saharaim); Milcom",
         "id": "Malkam; Milkom",
-        "en": "Malcham (son of Shaharaim); Milcom"
+        "en": "Malcham (son of Shaharaim); Milcom",
+        "proper": true
       },
       "malcham": {
         "pt": "Malcã (filho de Saaraim); Milcom",
         "es": "Malcam; Milcom",
         "id": "Malkam; Milkom",
         "en": "Malcham (son of Shaharaim); Milcom"
+      },
+      "eliah": {
+        "proper": true,
+        "pt": "Elia",
+        "es": "Elía",
+        "id": "Elia",
+        "en": "Eliah"
+      },
+      "rephael": {
+        "proper": true,
+        "pt": "Refael",
+        "es": "Refael",
+        "id": "Refael",
+        "en": "Rephael"
+      },
+      "athaliah": {
+        "proper": true,
+        "pt": "Atalias; Atalia",
+        "es": "Atalías; Atalía",
+        "id": "Atalya",
+        "en": "Athaliah"
+      },
+      "Nethaneel": {
+        "proper": true,
+        "pt": "Netanel",
+        "es": "Natanael",
+        "id": "Netaneel",
+        "en": "Nethaneel; Nethanel"
+      },
+      "joshaphat": {
+        "root": "Joshaphat",
+        "proper": true,
+        "pt": "Josafá",
+        "es": "Josafat",
+        "id": "Yosafat",
+        "en": "Joshaphat"
+      },
+      "put": {
+        "proper": true,
+        "pt": "Pute; pôr",
+        "es": "Fut; poner",
+        "id": "Put; menaruh",
+        "en": "Put; put"
+      },
+      "ephah": {
+        "pt": "efa; Efá",
+        "es": "efa; Efa",
+        "id": "efa; Efa",
+        "en": "ephah; Ephah"
+      },
+      "shamed": {
+        "proper": true,
+        "pt": "Semede; envergonhado",
+        "es": "Semed; avergonzado",
+        "id": "Syamed; dipermalukan",
+        "en": "Shamed; shamed"
+      },
+      "reckoned": {
+        "pt": "contado; registrado; calculado",
+        "es": "contado; registrado",
+        "id": "dicatat; dihitung",
+        "en": "reckoned; registered"
+      },
+      "ark": {
+        "id": "tabut"
       }
     },
     "43": {
@@ -398,6 +1306,76 @@
         "id": "minum; diminum; mabuk",
         "en": "drunk (past participle of drink); intoxicated",
         "pos": "VERB/ADJ"
+      },
+      "become": {
+        "pt": "tornar-se; feito",
+        "es": "llegar a ser; hecho"
+      },
+      "abode": {
+        "pt": "permaneceu; ficou; morada"
+      },
+      "drew": {
+        "pt": "tirou; desembainhou; aproximou-se"
+      },
+      "draw": {
+        "pt": "tirar; puxar; atrair"
+      },
+      "point": {
+        "pt": "à beira de; ponto"
+      },
+      "tell": {
+        "pt": "dizer; contar"
+      },
+      "mean": {
+        "pt": "entretanto; significar"
+      },
+      "taste": {
+        "pt": "provar; gosto"
+      },
+      "grave": {
+        "pt": "sepultura; túmulo"
+      },
+      "pound": {
+        "pt": "libra"
+      },
+      "title": {
+        "pt": "título; inscrição"
+      },
+      "nails": {
+        "root": "nail",
+        "pt": "pregos; unhas"
+      },
+      "breathed": {
+        "pt": "soprou; respirou"
+      },
+      "levites": {
+        "root": "Levite",
+        "translit": "levites",
+        "pt": "levitas",
+        "es": "levitas",
+        "id": "orang Lewi",
+        "pos": "NOUN",
+        "proper": null
+      },
+      "world": {
+        "es": "mundo"
+      },
+      "testimony": {
+        "id": "kesaksian"
+      },
+      "pharisees": {
+        "pos": "NOUN",
+        "proper": null
+      },
+      "jews": {
+        "pos": "NOUN",
+        "proper": null
+      },
+      "jona": {
+        "root": "Jona",
+        "translit": "jona",
+        "proper": true,
+        "en": "Jona; Jonah"
       }
     },
     "44": {
@@ -407,6 +1385,81 @@
         "id": "menghalangi; menahan",
         "en": "hinder; prevent; impede",
         "pos": "VERB"
+      },
+      "wound": {
+        "pt": "envolveram; enfaixaram; ferida"
+      },
+      "corner": {
+        "pt": "ângulo; pedra angular; canto"
+      },
+      "temples": {
+        "pt": "templos"
+      },
+      "kick": {
+        "pt": "recalcitrar; dar coices"
+      },
+      "course": {
+        "pt": "carreira; curso; turno"
+      },
+      "stock": {
+        "pt": "linhagem; descendência; tronco"
+      },
+      "affirmed": {
+        "pt": "afirmava; afirmou"
+      },
+      "ware": {
+        "pt": "cientes; avisados"
+      },
+      "affected": {
+        "pt": "indispostos; com má disposição"
+      },
+      "praises": {
+        "pt": "louvores"
+      },
+      "sort": {
+        "pt": "gente; tipo; modo"
+      },
+      "upside": {
+        "pt": "de pernas para o ar; transtornaram"
+      },
+      "opposed": {
+        "pt": "opuseram-se; oposto"
+      },
+      "craft": {
+        "pt": "ofício; arte; astúcia"
+      },
+      "school": {
+        "pt": "escola"
+      },
+      "curious": {
+        "pt": "mágicas; curiosas; esmerado"
+      },
+      "appii": {
+        "root": "Appii",
+        "proper": true,
+        "pt": "Ápio",
+        "es": "Apio",
+        "id": "Apius",
+        "en": "Appii"
+      },
+      "taverns": {
+        "pt": "Três Vendas (Three Taverns); tavernas"
+      },
+      "unworthy": {
+        "es": "indignos"
+      },
+      "assaulted": {
+        "es": "asaltaron; atacaron"
+      },
+      "appeal": {
+        "id": "naik banding; memohon"
+      },
+      "crimes": {
+        "id": "kejahatan; tuduhan"
+      },
+      "mars": {
+        "pos": "PROPN",
+        "proper": true
       }
     },
     "45": {
@@ -415,6 +1468,73 @@
         "es": "jactanciosos; fanfarrones",
         "id": "pembual; sombong",
         "en": "boasters; braggarts"
+      },
+      "commendeth": {
+        "pt": "prova; demonstra; recomenda"
+      },
+      "casting": {
+        "pt": "rejeição; lançando"
+      },
+      "yielded": {
+        "pt": "apresentar; oferecer; entregar; produziu"
+      },
+      "bear": {
+        "pt": "dar; levar; suportar",
+        "es": "dar; llevar; soportar",
+        "id": "menanggung; membawa; melahirkan",
+        "en": "to bear; to carry; to give birth"
+      },
+      "host": {
+        "pt": "hospedeiro; anfitrião"
+      },
+      "breaker": {
+        "pt": "transgressor"
+      },
+      "bearing": {
+        "pt": "dando testemunho; levando"
+      },
+      "holden": {
+        "pt": "sustentado; firme; mantido"
+      },
+      "feed": {
+        "pt": "alimentar; dar de comer"
+      },
+      "oldness": {
+        "pt": "antiguidade; velhice da letra"
+      },
+      "earnest": {
+        "pt": "ardente; fervoroso"
+      },
+      "length": {
+        "pt": "finalmente; comprimento"
+      },
+      "short": {
+        "pt": "aquém; destituído; curto"
+      },
+      "round": {
+        "id": "sekeliling; sekitar"
+      },
+      "junia": {
+        "pt": "Júnia",
+        "es": "Junias",
+        "id": "Yunias"
+      },
+      "world": {
+        "es": "mundo"
+      },
+      "malignity": {
+        "es": "malignidad"
+      },
+      "simplicity": {
+        "id": "ketulusan; kesederhanaan"
+      },
+      "aristobulus": {
+        "pos": "PROPN",
+        "proper": true
+      },
+      "Mark": {
+        "pt": "Marcos; marca; sinal; marcar",
+        "es": "Marcos; marca; señal; marcar"
       }
     },
     "46": {
@@ -424,6 +1544,53 @@
         "id": "membeli; dibeli; ditebus",
         "en": "bought; purchased; redeemed",
         "pos": "VERB"
+      },
+      "quit": {
+        "pt": "portai-vos; portar-se"
+      },
+      "tempered": {
+        "pt": "combinou; harmonizou; misturado"
+      },
+      "earthy": {
+        "pt": "terreno; terrestre"
+      },
+      "possessed": {
+        "pt": "possuíssem; possuía"
+      },
+      "base": {
+        "pt": "vis; humildes; base"
+      },
+      "abusers": {
+        "root": "abuser",
+        "pt": "sodomitas; abusadores"
+      },
+      "rose": {
+        "pt": "levantou-se; ressuscitou",
+        "es": "se levantó; resucitó",
+        "id": "bangkit",
+        "en": "rose; arose"
+      },
+      "confusion": {
+        "id": "kekacauan"
+      },
+      "let": {
+        "pt": "deixar; permitir"
+      },
+      "cover": {
+        "pt": "cobrir"
+      },
+      "common": {
+        "pt": "comum"
+      },
+      "benevolence": {
+        "es": "benevolencia; deber"
+      },
+      "cases": {
+        "es": "casos"
+      },
+      "timotheus": {
+        "root": "Timotheus",
+        "proper": true
       }
     },
     "47": {
@@ -432,6 +1599,91 @@
         "es": "astucia; engaño; sutileza",
         "id": "kelicikan; tipu daya",
         "en": "craftiness; deceit; cunning; subtlety"
+      },
+      "lightness": {
+        "pt": "leviandade"
+      },
+      "purpose": {
+        "pt": "propor; propósito"
+      },
+      "minded": {
+        "pt": "decidido; tencionava; inclinado"
+      },
+      "faint": {
+        "pt": "desfalecer; desanimar"
+      },
+      "commending": {
+        "pt": "recomendando"
+      },
+      "blinded": {
+        "pt": "cegado; cegou"
+      },
+      "approving": {
+        "root": "approve",
+        "pt": "recomendando-nos; aprovando"
+      },
+      "dearly": {
+        "pt": "muito; carinhosamente"
+      },
+      "accord": {
+        "pt": "por iniciativa própria; acordo"
+      },
+      "forward": {
+        "pt": "pronto; disposto"
+      },
+      "providing": {
+        "root": "provide",
+        "pt": "procurando; cuidando de"
+      },
+      "line": {
+        "pt": "campo; limite; linha"
+      },
+      "foolishly": {
+        "pt": "tolamente; loucamente"
+      },
+      "imputing": {
+        "root": "impute",
+        "id": "memperhitungkan"
+      },
+      "image": {
+        "id": "gambar; rupa"
+      },
+      "absent": {
+        "id": "jauh; tidak hadir"
+      },
+      "advantage": {
+        "id": "keuntungan"
+      },
+      "occasion": {
+        "id": "kesempatan"
+      },
+      "approved": {
+        "id": "terbukti; diperkenankan"
+      },
+      "diligent": {
+        "id": "tekun; bersungguh-sungguh"
+      },
+      "terrify": {
+        "es": "aterrorizar",
+        "id": "menakut-nakuti"
+      },
+      "bountifully": {
+        "es": "generosamente"
+      },
+      "frequent": {
+        "es": "frecuente",
+        "id": "sering kali"
+      },
+      "signs": {
+        "es": "señales"
+      },
+      "countrymen": {
+        "es": "compatriotas",
+        "id": "saudara sebangsa"
+      },
+      "fellowhelper": {
+        "es": "colaborador",
+        "id": "rekan sekerja"
       }
     },
     "49": {
@@ -441,6 +1693,36 @@
         "id": "berakar",
         "en": "rooted; deeply established",
         "pos": "ADJ/VERB"
+      },
+      "tenderhearted": {
+        "pt": "compassivos; misericordiosos",
+        "id": "berbelas kasihan"
+      },
+      "grounded": {
+        "pt": "fundados; firmados"
+      },
+      "cunning": {
+        "pt": "astúcia; ardiloso"
+      },
+      "kind": {
+        "pt": "bondosos; benignos"
+      },
+      "master": {
+        "pt": "senhor; mestre",
+        "id": "tuan"
+      },
+      "masters": {
+        "pt": "senhores; mestres",
+        "id": "tuan-tuan"
+      },
+      "bow": {
+        "pt": "dobro; curvo; inclino"
+      },
+      "light": {
+        "pt": "luz"
+      },
+      "acceptable": {
+        "pt": "agradável; aceitável"
       }
     },
     "51": {
@@ -458,6 +1740,18 @@
         "id": "menahan; menghalangi",
         "en": "restrains; hinders; holds back",
         "translit": "letteth"
+      },
+      "let": {
+        "pt": "impedir; deter; deixar"
+      },
+      "nought": {
+        "pt": "de graça; gratuitamente; nada"
+      },
+      "unreasonable": {
+        "pt": "insensatos; absurdos; perversos"
+      },
+      "working": {
+        "id": "pekerjaan; kegiatan; bekerja"
       }
     },
     "54": {
@@ -466,6 +1760,29 @@
         "es": "atavío; vestimenta; adorno",
         "id": "pakaian; perhiasan",
         "en": "attire; apparel; adornment; array"
+      },
+      "wax": {
+        "pt": "tornar-se; crescer"
+      },
+      "attendance": {
+        "pt": "dedicação; aplicação; assistência"
+      },
+      "neglect": {
+        "pt": "negligenciar; descuidar"
+      },
+      "devil": {
+        "pt": "diabo"
+      },
+      "lawfully": {
+        "id": "dengan sah"
+      },
+      "tattlers": {
+        "id": "peleter; penggosip"
+      },
+      "Iron": {
+        "root": "Iron",
+        "translit": "Iron",
+        "proper": true
       }
     },
     "58": {
@@ -481,6 +1798,48 @@
         "id": "terkulai; menggantung",
         "en": "hang down; droop; suspend",
         "translit": "hang"
+      },
+      "evidence": {
+        "pt": "prova; convicção; evidência"
+      },
+      "saving": {
+        "pt": "salvação; salvar"
+      },
+      "proper": {
+        "pt": "formoso; belo; próprio"
+      },
+      "flight": {
+        "pt": "fuga"
+      },
+      "occupied": {
+        "pt": "ocupados; empregados"
+      },
+      "fold": {
+        "pt": "dobrar; enrolar"
+      },
+      "surety": {
+        "pt": "fiador; garantia"
+      },
+      "figures": {
+        "pt": "figuras; cópias; símbolos"
+      },
+      "manners": {
+        "pt": "maneiras; costumes"
+      },
+      "rule": {
+        "pt": "governo; guiar; governar"
+      },
+      "wise": {
+        "pt": "modo; maneira; sábio"
+      },
+      "taste": {
+        "pt": "provar; experimentar; gosto"
+      },
+      "pot": {
+        "pt": "vaso; jarro"
+      },
+      "receive": {
+        "id": "menerima"
       }
     },
     "60": {
@@ -489,6 +1848,22 @@
         "es": "supervisión; cuidado pastoral",
         "id": "pengawasan; pemeliharaan rohani",
         "en": "oversight; superintendence; pastoral care"
+      },
+      "arm": {
+        "pt": "armar-se; braço"
+      },
+      "disallowed": {
+        "pt": "rejeitado; desaprovado"
+      },
+      "settle": {
+        "pt": "firmar; estabelecer"
+      },
+      "former": {
+        "pt": "anterior; antigo"
+      },
+      "christian": {
+        "pos": "NOUN",
+        "proper": null
       }
     },
     "61": {
@@ -498,6 +1873,31 @@
         "id": "babi betina; menabur",
         "en": "female pig; sow; to sow seed",
         "pos": "NOUN/VERB"
+      },
+      "lot": {
+        "root": "Lot",
+        "proper": true,
+        "pos": "PROPN",
+        "pt": "Ló",
+        "es": "Lot",
+        "id": "Lot",
+        "en": "Lot"
+      },
+      "divine": {
+        "pt": "divino",
+        "id": "ilahi"
+      },
+      "swelling": {
+        "pt": "arrogantes; soberbas; inchaço"
+      },
+      "sporting": {
+        "pt": "folgando; divertindo-se"
+      },
+      "moved": {
+        "pt": "movidos; impelidos"
+      },
+      "elements": {
+        "id": "unsur-unsur"
       }
     },
     "63": {
@@ -506,6 +1906,12 @@
         "es": "saludar; desear buen éxito; prosperidad; prisa",
         "id": "memberi salam; keberhasilan; kecepatan",
         "en": "good speed; Godspeed; success; haste"
+      },
+      "bid": {
+        "pt": "saudar; desejar; ordenar"
+      },
+      "there": {
+        "en": "there"
       }
     },
     "66": {
@@ -519,13 +1925,98 @@
         "pt": "venceu",
         "es": "venció",
         "id": "mengalahkan",
-        "en": "overcame"
+        "en": "overcame",
+        "root": "overcome"
       },
       "miserable": {
         "pt": "miserável; desgraçado",
         "es": "miserable; desdichado",
         "id": "malang; sengsara",
         "en": "miserable; wretched"
+      },
+      "lightened": {
+        "pt": "iluminada; iluminou"
+      },
+      "burning": {
+        "pt": "ardente; em chamas"
+      },
+      "glass": {
+        "pt": "vidro; cristal"
+      },
+      "grievous": {
+        "pt": "maligna; dolorosa"
+      },
+      "exerciseth": {
+        "root": "exercise",
+        "pt": "exerce"
+      },
+      "alas": {
+        "pt": "ai!"
+      },
+      "ready": {
+        "pt": "prestes a; pronto",
+        "en": "about to; ready"
+      },
+      "admiration": {
+        "pt": "espanto; admiração"
+      },
+      "adorned": {
+        "pt": "adornada; enfeitada"
+      },
+      "reached": {
+        "pt": "alcançaram; chegaram"
+      },
+      "beryl": {
+        "pt": "berilo",
+        "id": "beril"
+      },
+      "tenth": {
+        "pt": "décimo; décima parte"
+      },
+      "trumpet": {
+        "pt": "trombeta",
+        "en": "trumpet"
+      },
+      "bottomless": {
+        "es": "sin fondo; abismo",
+        "id": "jurang maut; tanpa dasar"
+      },
+      "knock": {
+        "es": "llamar",
+        "id": "mengetuk"
+      },
+      "bride": {
+        "id": "mempelai perempuan"
+      },
+      "thrones": {
+        "es": "tronos",
+        "id": "takhta-takhta"
+      },
+      "martyr": {
+        "es": "mártir",
+        "id": "martir"
+      },
+      "topaz": {
+        "id": "topas"
+      },
+      "palms": {
+        "id": "daun palem"
+      },
+      "tree": {
+        "en": "tree; wood",
+        "id": "pohon"
+      },
+      "ointments": {
+        "id": "minyak wangi"
+      },
+      "angels": {
+        "root": "angel"
+      },
+      "hebrew": {
+        "proper": true
+      },
+      "greek": {
+        "proper": true
       }
     },
     "14": {
@@ -940,6 +2431,219 @@
         "en": "Ninevites",
         "proper": true
       }
+    },
+    "7": {
+      "micah": {
+        "proper": true,
+        "pt": "Mica",
+        "es": "Micá",
+        "id": "Mikha",
+        "en": "Micah"
+      },
+      "chemosh": {
+        "root": "Chemosh",
+        "proper": true,
+        "pt": "Quemos",
+        "es": "Quemos",
+        "id": "Kamos",
+        "en": "Chemosh"
+      },
+      "shibboleth": {
+        "pt": "Chibolete",
+        "es": "Chibolete",
+        "id": "Syibolet",
+        "en": "Shibboleth"
+      },
+      "ephraimite": {
+        "root": "Ephraimite",
+        "proper": true,
+        "pt": "efraimita",
+        "es": "efraimita",
+        "id": "orang Efraim",
+        "en": "Ephraimite"
+      },
+      "meonenim": {
+        "root": "Meonenim",
+        "proper": true,
+        "pt": "Meonenim",
+        "es": "Meonenim",
+        "id": "Meonenim",
+        "en": "Meonenim"
+      },
+      "withs": {
+        "root": "with"
+      }
+    },
+    "48": {
+      "bearest": {
+        "pt": "dás à luz; geras",
+        "es": "das a luz",
+        "id": "melahirkan"
+      },
+      "bond": {
+        "pt": "escravo; servo; vínculo"
+      },
+      "fast": {
+        "pt": "firmes; firme"
+      },
+      "children": {
+        "pt": "filhos"
+      },
+      "art": {
+        "pt": "és; estás"
+      },
+      "saw": {
+        "pt": "viu; vi",
+        "es": "vio; vi",
+        "id": "melihat",
+        "en": "saw"
+      }
+    },
+    "50": {
+      "philippians": {
+        "pt": "Filipenses",
+        "es": "Filipenses"
+      }
+    },
+    "52": {
+      "suffer": {
+        "pt": "sofrer; padecer; permitir"
+      },
+      "thereunto": {
+        "pt": "para isso"
+      },
+      "sounded": {
+        "pt": "ressoou; divulgou-se; soou"
+      },
+      "election": {
+        "id": "pilihan"
+      },
+      "pray": {
+        "id": "berdoa; memohon"
+      }
+    },
+    "55": {
+      "ware": {
+        "pt": "acautela-te; atento"
+      },
+      "crowned": {
+        "pt": "coroado"
+      },
+      "endure": {
+        "pt": "suportar; sofrer"
+      },
+      "dearly": {
+        "pt": "muito; carinhosamente"
+      },
+      "husbandman": {
+        "pt": "lavrador"
+      },
+      "youthful": {
+        "id": "masa muda"
+      },
+      "erastus": {
+        "proper": true
+      },
+      "eubulus": {
+        "proper": true
+      }
+    },
+    "56": {
+      "becometh": {
+        "pt": "convém; é próprio de"
+      },
+      "careful": {
+        "pt": "cuidadosos; diligentes"
+      },
+      "keepers": {
+        "pt": "que cuidam da casa; guardas"
+      }
+    },
+    "57": {
+      "philemon": {
+        "es": "Filemón",
+        "id": "Filemon"
+      },
+      "receive": {
+        "id": "menerima"
+      }
+    },
+    "59": {
+      "point": {
+        "pt": "ponto; ponta"
+      },
+      "intreated": {
+        "pt": "tratável; conciliador; suplicado"
+      },
+      "earth": {
+        "id": "bumi"
+      },
+      "descendeth": {
+        "root": "descend",
+        "en": "descends; comes down"
+      },
+      "converteth": {
+        "root": "convert",
+        "en": "converts; turns back"
+      }
+    },
+    "62": {
+      "seduce": {
+        "pt": "enganar; desviar"
+      },
+      "bestowed": {
+        "pt": "concedeu; deu"
+      },
+      "deed": {
+        "pt": "obra; ação"
+      },
+      "sinned": {
+        "pt": "pecou; tem pecado"
+      },
+      "there": {
+        "en": "there"
+      }
+    },
+    "64": {
+      "taking": {
+        "pt": "tomando; recebendo"
+      }
+    },
+    "65": {
+      "pulling": {
+        "pt": "arrebatando; tirando; puxando"
+      },
+      "spotted": {
+        "pt": "manchado",
+        "id": "ternoda"
+      },
+      "there": {
+        "en": "there"
+      }
     }
+  },
+  "book_remove_keys": {
+    "4": [
+      "AIN"
+    ],
+    "5": [
+      "Sion"
+    ],
+    "6": [
+      "AIN"
+    ],
+    "10": [
+      "Shamed",
+      "handed"
+    ],
+    "12": [
+      "selah"
+    ],
+    "13": [
+      "AIN"
+    ],
+    "15": [
+      "cheeneth"
+    ]
   }
 }
